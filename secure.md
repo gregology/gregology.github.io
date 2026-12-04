@@ -27,7 +27,7 @@ Note: my phone number does not work for regular phone calls or sms<br>
 
 Given the chatter about possible breaking of RSA and elliptic curves I am upgrading my public key to use `SLH-DSA-SHAKE-256s`.
 
-This is my new public key. I will be resigning all of the content on gregology.net shortly.
+All posts and some pages (including this one) are signed with this key. My [key transition statement](/key-transition-2026-12-04.txt) explains the change. It is signed with both this key ([signature](/key-transition-2026-12-04.txt.sig)) and my previous PGP key ([signature](/key-transition-2026-12-04.txt.asc)).
 
 ```
 -----BEGIN PUBLIC KEY-----
@@ -36,9 +36,11 @@ MFAwCwYJYIZIAWUDBAMeA0EA928OsXwwE80rmOzHm2yVVQtwA3HrQ7tvFNBXa0VO
 -----END PUBLIC KEY-----
 ```
 
+This public key is also available at [gregology.net/public_key.pem](/public_key.pem).
+
 ### GPG Keychain
 
-All posts and some pages (including this one) are signed with this key. This public key is also avaliable at [gregology.crypto](https://gregology.crypto).
+I signed my posts and some pages with this key from 2022-02-02 until 2026-12-04. It still signs my git commits. This public key is also avaliable at [gregology.crypto](https://gregology.crypto).
 
 ```
 {% include_relative public_key.asc %}

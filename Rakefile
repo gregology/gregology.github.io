@@ -153,7 +153,12 @@ task :reddit do
 end
 
 
-desc 'clear-sign posts and pages marked signed: true'
+desc 'sign posts and pages marked signed: true that have no valid signature'
 task :sign do
   sh 'script/sign_content.sh'
+end
+
+desc 'sign every post and signed page again'
+task :resign do
+  sh 'script/sign_content.sh --resign'
 end
