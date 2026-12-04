@@ -31,7 +31,7 @@ Moon Blasters is the space version. We drive a moon buggy around the solar syste
 
 ## Feeling safe
 
-All she has to do is sit, look around, and squirt or blast. I do the driving. She's sitting down, so she can't fall over or walk into anything. My character in the game sits exactly where I sit in real life, so when she reaches out to me in VR, she finds me. I'm right next to her in the game and in the room, so nothing gets too scary.
+All she has to do is sit, look around, and squirt or blast. I do the driving. She's sitting down, so she can't fall over or walk into anything. My character in the game sits exactly where I sit in real life, so when she reaches out to me in VR, she finds me. I'm right next to her in the game and in the room so nothing gets too scary.
 
 ## The solar system at its real scale
 
