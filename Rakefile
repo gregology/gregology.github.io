@@ -151,3 +151,9 @@ task :reddit do
     file.puts posts.to_json
   end
 end
+
+
+desc 'clear-sign posts and pages marked signed: true'
+task :sign do
+  sh 'script/sign_content.sh'
+end

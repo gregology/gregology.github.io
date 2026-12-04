@@ -98,6 +98,7 @@ exclude:
   - "*.asc"
   - "public_key_site"
   - vendor
+  - script
 
 prose:
   rooturl: '_posts'

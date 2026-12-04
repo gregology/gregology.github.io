@@ -2,7 +2,7 @@
 # Clear-signs all posts and every page with `signed: true` in its front matter.
 # A file is (re)signed when it has no .asc yet or its content has changed since it was signed.
 
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/.." || exit 1
 
 # Clear-signing drops trailing whitespace, so strip it before comparing
 normalize() {
