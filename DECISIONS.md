@@ -16,13 +16,19 @@ On 30 test queries (titles, typos, accents, plurals and words only in a page's b
 
 The index leaves out body text. It is 17 KB gzipped against 407 KB with full text, and only 1 of the 30 queries needed the body. Body text would also need a `:post_render` hook, for the same render-order reason as `llms-full.txt` above. Words a visitor might search for that aren't in the title, description or tags go in `search_terms` in front matter instead; for a signed file, that means re-signing it. With about 34 terms on every post, the index is 69 KB gzipped, still a sixth of the full-text size.
 
-## Signatures are published beside each page's .md version
+## Signatures are detached files, published with the source they sign
 
-`_plugins/signature_files.rb` copies each post's and each `signed: true` page's `.asc` into the site unchanged, at the page's URL with `.md.asc` in place of the trailing slash: `/2026/11/dashcam-footage-to-3d-driving-game.md.asc`. `_includes/signature.html` links to it and uses it in the `gpg --verify` example.
+`script/sign_content.sh` (`rake sign`) signs each post and each `signed: true` page with an SLH-DSA-SHAKE-256s key and writes the signature beside the source as `<file>.md.sig`. The key replaced an RSA-4096 PGP key on 2026-12-04, so that the signatures survive a break of RSA and elliptic curves; `key-transition-2026-12-04.txt` is the signed statement of that change.
 
-They used to be served from `raw.gregology.net`, a proxy of the GitHub repo's raw files. Publishing them with the site removes that dependency, and makes the link's `download` attribute work, because browsers ignore it on links to another domain.
+`_plugins/signature_files.rb` copies two files into the site unchanged, at the page's URL with the trailing slash replaced: the source as `.source.md` and its signature as `.source.md.sig`, for example `/2026/11/dashcam-footage-to-3d-driving-game.source.md`. `_includes/signature.html` links to both and uses them in its `openssl pkeyutl -verify` example.
 
-The signature covers the source file in `_posts/` (or the page's `.md`), front matter included, not the generated `.md` beside it, which has its front matter replaced by a heading and its Liquid rendered. A clear-signed file carries its own copy of the text, so `gpg --verify` needs only the `.asc`. Serving it at the source path (`/_posts/2026-11-04-...md.asc`) was rejected as less tidy.
+The source file is published because the signature is useless without the exact bytes it covers. The PGP signatures were clear-signed `.md.asc` files that carried their own copy of the text, but OpenSSL has no clear-signing. The generated `.md` beside the page can't stand in: its front matter is replaced by a heading and its Liquid is rendered, and the signature covers the source in `_posts/` (or the page's `.md`), front matter included.
+
+The page no longer shows the signature. It is 29,792 bytes of binary, more than most posts, so the page links to it instead.
+
+One signature per file was chosen over a single signed list of hashes. The list would take 30 KB in the repo instead of about 12 MB, but checking a post would take two steps, and every new post would replace the one signed file.
+
+Signatures used to be served from `raw.gregology.net`, a proxy of the GitHub repo's raw files. Publishing them with the site removes that dependency, and makes the links' `download` attribute work, because browsers ignore it on links to another domain. Serving them at the source path (`/_posts/2026-11-04-...md.sig`) was rejected as less tidy.
 
 ## The timeline stays markdown and is laid out in the browser
 
