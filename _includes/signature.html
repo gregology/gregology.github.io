@@ -1,21 +1,19 @@
-<p><br></p>
-<hr>
-<p>
+{% if page.signature_url %}
+  {% assign signed_file = page.signed_source_url | split: '/' | last %}
+  <p><br></p>
+  <hr>
   <h2 id="signature">Signature</h2>
-  {% assign filename = page.path | replace: '_posts/', '' %}
-  {% assign signature = filename | replace: '.md', '.md.asc' %}
-
-  {% capture signature_content -%}
-{% include_relative {{ signature }} %}
-  {%- endcapture %}
-
-  <div class="language-plaintext highlighter-rouge" style="max-height:200px;overflow-y:auto;"><pre class="highlight"><code>{{ signature_content | escape }}</code></pre></div>
-  <a href="{{ page.signature_url | relative_url }}" download>download</a>
+  <p>
+    The <a href="{{ page.signed_source_url | relative_url }}" download>source of this page</a> is signed with my <a href="{{ '/secure/' | relative_url }}">public key</a>. Download the <a href="{{ page.signature_url | relative_url }}" download>signature</a> to check it.
+  </p>
 
   <h3 id="verify">Verify</h3>
 
-  <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
-curl https://gregology.net/public_key | gpg --import
-curl {{ page.signature_url | absolute_url }} | gpg --verify
-  </code></pre></div></div>
-</p>
+  <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl -O {{ '/public_key.pem' | absolute_url }}
+curl -O {{ page.signed_source_url | absolute_url }}
+curl -O {{ page.signature_url | absolute_url }}
+openssl pkeyutl -verify -pubin -inkey public_key.pem -in {{ signed_file }} -sigfile {{ signed_file }}.sig</code></pre></div></div>
+  <p>
+    This needs OpenSSL 3.5 or later, and prints <code>Signature Verified Successfully</code>.
+  </p>
+{% endif %}

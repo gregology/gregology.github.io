@@ -96,6 +96,7 @@ exclude:
   - CNAME
   - Vagrantfile
   - "*.md.asc"
+  - "*.md.sig"
   - public_key.asc
   - "public_key_site"
   - vendor
