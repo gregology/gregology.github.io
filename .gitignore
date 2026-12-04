@@ -7,3 +7,6 @@ links.txt
 _creds.yml
 __pycache__/
 *.pyc
+
+# The private signing key is kept outside the repo; this guards against a copy landing here
+*.key
