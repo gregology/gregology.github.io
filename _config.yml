@@ -95,7 +95,8 @@ exclude:
   - DECISIONS.md
   - CNAME
   - Vagrantfile
-  - "*.asc"
+  - "*.md.asc"
+  - public_key.asc
   - "public_key_site"
   - vendor
   - script
