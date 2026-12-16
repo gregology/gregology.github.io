@@ -67,6 +67,12 @@ A page or post's `redirect_from` lists old paths that should lead to it. GitHub 
 - An old path that is already a page is skipped with a warning. Paths are case-sensitive on GitHub Pages, so `/Gazillion` and `/gazillion` each need their own entry.
 - The plugin also wrote `/redirects.json`, a list of every redirect. Nothing read it, so it is gone.
 
+## The sitemap and robots.txt are templates
+
+`sitemap.xml` lists every post (with `last_modified_at`, else its date), every HTML page and the PDFs. A page, post or generated page with `sitemap: false` is left out: redirect pages, the search page, the 404 page and `tmp.md`. `robots.txt` points crawlers at it. They replaced jekyll-sitemap, which listed the search page and `tmp.md`, and dated the PDFs with their file times, which on GitHub's builders are just when the repo was checked out.
+
+`search: false` is a separate flag, for site search only: the home page has it but belongs in the sitemap.
+
 ## Comments are JSON files rendered at build time
 
 Disqus's ads are terrible now so I'm getting rid of it. I use ad blockers so I had no idea how bad it is. There are loads of AI slop ads on my site.

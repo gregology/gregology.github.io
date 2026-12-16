@@ -1,0 +1,34 @@
+---
+layout: none
+sitemap: false
+---
+{%- comment -%}
+Every post, every HTML page except those marked `sitemap: false` (redirect pages are marked
+by _plugins/redirects.rb), and the PDFs.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for post in site.posts %}
+  {%- unless post.sitemap == false %}
+  <url>
+    <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endunless %}
+{%- endfor %}
+{%- assign pages = site.html_pages | where_exp: "p", "p.sitemap != false" | sort: "url" %}
+{%- for page in pages %}
+  <url>
+    <loc>{{ page.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
+    {%- if page.last_modified_at %}
+    <lastmod>{{ page.last_modified_at | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endfor %}
+{%- assign pdfs = site.static_files | where: "extname", ".pdf" %}
+{%- for file in pdfs %}
+  <url>
+    <loc>{{ file.path | remove_first: site.source | uri_escape | absolute_url | xml_escape }}</loc>
+  </url>
+{%- endfor %}
+</urlset>
