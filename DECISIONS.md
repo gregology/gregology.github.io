@@ -47,6 +47,16 @@ A post with a video loaded about 2 MB of third-party script before the reader sc
 - Google Fonts load with `display=swap`, so text shows in a fallback font until the web font arrives instead of being hidden for up to 3 seconds. Self-hosting the fonts would avoid the swap but was rejected: GitHub Pages caches every file for 10 minutes, while Google caches font files for a year.
 - The fallback fonts are Times New Roman and Arial, stretched to the width and line height of Lora and Open Sans (the "fallback" faces at the top of `css/main.css`). Unstretched, Lora is 14% wider than Times New Roman, so paragraphs rewrapped when it arrived and the page jumped. A new weight of either font needs its own fallback face, measured the same way.
 
+## Search and link-preview tags come from an include, not jekyll-seo-tag
+
+`_includes/seo.html`, included from `_includes/head.html`, writes each page's title, description, canonical link, Open Graph tags and structured data (JSON-LD). It replaced jekyll-seo-tag, whose output had several faults: it was printed after `</head>`, every post had two conflicting `BlogPosting` blocks (the plugin's, with the author "Greg" and an Organization called "Greg" as publisher, and one in `_layouts/post.html`), and it advertised the Jekyll version.
+
+- Titles, descriptions and canonical links are worked out the way the plugin did, so search results don't change: "Title | Gregology", or "Gregology | <site description>" for a page with no title of its own; the `description`, else the post's excerpt, else the site description. On all 484 pages they came out identical.
+- Posts get one `BlogPosting`, with Greg as a Person. The About page is a `ProfilePage` whose Person lists Greg's profiles in `sameAs`, so search engines can tie them together. The home page is a `WebSite`, other pages a `WebPage`.
+- A page without an `image` uses `logo.jpg` as its preview, as a small "summary" card; with one, it gets a large card. Only 20 of 389 posts set `image`. `image_alt` describes it.
+- `fediverse:creator` credits `@greg@clar.ke` when a post is shared on Mastodon. Mastodon only shows it if the account's settings allow gregology.net under author attribution.
+- Posts also get `article:modified_time` (from `last_modified_at`) and an `article:tag` per tag. The Twitter-only title and image tags were dropped: X reads the Open Graph ones.
+
 ## Comments are JSON files rendered at build time
 
 Disqus's ads are terrible now so I'm getting rid of it. I use ad blockers so I had no idea how bad it is. There are loads of AI slop ads on my site.

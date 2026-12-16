@@ -48,8 +48,6 @@ GEM
       jekyll (>= 3.3, < 5.0)
     jekyll-sass-converter (3.1.0)
       sass-embedded (~> 1.75)
-    jekyll-seo-tag (2.8.0)
-      jekyll (>= 3.8, < 5.0)
     jekyll-sitemap (1.4.0)
       jekyll (>= 3.7, < 5.0)
     jekyll-watch (2.2.1)
@@ -103,11 +101,10 @@ DEPENDENCIES
   bigdecimal
   jekyll (~> 4.4)
   jekyll-redirect-from (~> 0.16)
-  jekyll-seo-tag (~> 2.8)
   jekyll-sitemap (~> 1.4)
   nokogiri (>= 1.19.3)
   rake (~> 13.3)
   webrick (~> 1.9)
 
 BUNDLED WITH
-   2.5.3
+  4.0.20

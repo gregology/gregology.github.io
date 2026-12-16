@@ -32,6 +32,7 @@ author:
   name: Greg Clarke
   github: gregology
   mastodon: https://clar.ke
+  fediverse: "@greg@clar.ke"
   reddit: gregologynet
   linkedin: gregology
   stackoverflow: 1142113/gregology
@@ -147,5 +148,4 @@ prose:
 
 plugins:
   - jekyll-redirect-from
-  - jekyll-seo-tag
   - jekyll-sitemap
