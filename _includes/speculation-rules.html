@@ -1,0 +1,47 @@
+{% comment %}
+  Loads linked pages before they are clicked, so navigating feels instant.
+  Chrome and Edge read these rules; other browsers ignore them.
+  - The navbar's pages are prerendered (fully drawn in the background) as soon as the page loads.
+  - Any other page link is prerendered once the pointer rests on it.
+  - The HTML of other page links is prefetched straight away (Chrome stops at 50 a page).
+  Files that aren't pages (signatures, sources, PDFs, images, feeds, keys) are never fetched.
+  See DECISIONS.md, "Pages are loaded before they are clicked".
+{% endcomment %}
+<script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": { "and": [
+        { "selector_matches": "#main-navbar a" },
+        { "href_matches": "/*" },
+        { "not": { "selector_matches": "[download]" } }
+      ] },
+      "eagerness": "immediate"
+    },
+    {
+      "where": { "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": [
+          "/*.sig", "/*.md", "/*.pdf", "/*.PDF", "/*.zip", "/*.xml", "/*.txt", "/*.json", "/*.asc", "/*.pem",
+          "/*.jpg", "/*.JPG", "/*.jpeg", "/*.png", "/*.PNG", "/*.gif", "/*.webp", "/*.svg", "/*.mp4", "/*.mp3"
+        ] } },
+        { "not": { "selector_matches": "[download], [target=_blank], [rel~=nofollow]" } }
+      ] },
+      "eagerness": "moderate"
+    }
+  ],
+  "prefetch": [
+    {
+      "where": { "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": [
+          "/*.sig", "/*.md", "/*.pdf", "/*.PDF", "/*.zip", "/*.xml", "/*.txt", "/*.json", "/*.asc", "/*.pem",
+          "/*.jpg", "/*.JPG", "/*.jpeg", "/*.png", "/*.PNG", "/*.gif", "/*.webp", "/*.svg", "/*.mp4", "/*.mp3"
+        ] } },
+        { "not": { "selector_matches": "[download], [target=_blank], [rel~=nofollow]" } }
+      ] },
+      "eagerness": "immediate"
+    }
+  ]
+}
+</script>
