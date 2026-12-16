@@ -85,7 +85,7 @@ task :reddit do
   max_tries = 50
   max_tries.times do
     url = "https://www.reddit.com/user/gregologynet.json" + (after.nil? ? '' : "?after=#{after}")
-    response = open(url, 'User-Agent' => useragent).read
+    response = URI.open(url, 'User-Agent' => useragent).read
     new_posts = JSON.parse(response)
 
     puts "collected #{new_posts['data']['children'].count} posts from #{url}"
