@@ -1,70 +1,67 @@
-// Dean Attali / Beautiful Jekyll 2016
+// Navbar behaviour, from Dean Attali's Beautiful Jekyll (2016), without jQuery
 
-var main = {
-
-  init : function() {
-    // Shorten the navbar after scrolling a little bit down
-    $(window).scroll(function() {
-        if ($(".navbar").offset().top > 50) {
-            $(".navbar").addClass("top-nav-short");
-        } else {
-            $(".navbar").removeClass("top-nav-short");
-        }
-    });
-    
-    // On mobile, hide the avatar when expanding the navbar menu
+(function () {
+  function init() {
+    var navbar = document.querySelector('.navbar');
     var mainNavbar = document.getElementById('main-navbar');
-    if (mainNavbar) {
-      mainNavbar.addEventListener('show.bs.collapse', function () {
-        $(".navbar").addClass("top-nav-expanded");
-      });
-      mainNavbar.addEventListener('hidden.bs.collapse', function () {
-        $(".navbar").removeClass("top-nav-expanded");
-      });
+    if (!navbar) { return; }
+
+    // Shorten the navbar after scrolling a little bit down
+    function shortenNavbar() {
+      navbar.classList.toggle('top-nav-short', window.scrollY > 50);
     }
-	
-    // On mobile, when clicking on a multi-level navbar menu, show the child links
-    $('#main-navbar').on("click", ".navlinks-parent", function(e) {
-      var target = e.target;
-      $.each($(".navlinks-parent"), function(key, value) {
-        if (value == target) {
-          $(value).parent().toggleClass("show-children");
+    window.addEventListener('scroll', shortenNavbar, { passive: true });
+    shortenNavbar();
+
+    if (!mainNavbar) { return; }
+
+    // On mobile, hide the avatar when expanding the navbar menu
+    mainNavbar.addEventListener('show.bs.collapse', function () {
+      navbar.classList.add('top-nav-expanded');
+    });
+    mainNavbar.addEventListener('hidden.bs.collapse', function () {
+      navbar.classList.remove('top-nav-expanded');
+    });
+
+    // On mobile, clicking a multi-level menu shows its child links and hides any other menu's
+    mainNavbar.addEventListener('click', function (e) {
+      var clicked = e.target.closest('.navlinks-parent');
+      if (!clicked) { return; }
+      mainNavbar.querySelectorAll('.navlinks-parent').forEach(function (parent) {
+        if (parent === clicked) {
+          parent.parentElement.classList.toggle('show-children');
         } else {
-          $(value).parent().removeClass("show-children");
+          parent.parentElement.classList.remove('show-children');
         }
       });
     });
-    
-    // Ensure nested navbar menus are not longer than the menu header
-    var menus = $(".navlinks-container");
-    if (menus.length > 0) {
-      var navbar = $("#main-navbar ul");
-      var fakeMenuHtml = "<li class='fake-menu' style='display:none;'><a></a></li>";
-      navbar.append(fakeMenuHtml);
-      var fakeMenu = $(".fake-menu");
 
-      $.each(menus, function(i) {
-        var parent = $(menus[i]).find(".navlinks-parent");
-        var children = $(menus[i]).find(".navlinks-children a");
-        var words = [];
-        $.each(children, function(idx, el) { words = words.concat($(el).text().trim().split(/\s+/)); });
-        var maxwidth = 0;
-        $.each(words, function(id, word) {
-          fakeMenu.html("<a>" + word + "</a>");
-          var width =  fakeMenu.width();
-          if (width > maxwidth) {
-            maxwidth = width;
-          }
+    // Make each nested menu at least as wide as the longest word in its links
+    var menus = mainNavbar.querySelectorAll('.navlinks-container');
+    var list = mainNavbar.querySelector('ul');
+    if (menus.length === 0 || !list) { return; }
+
+    // Measured hidden but laid out, as jQuery's width() did for an element with display: none
+    var fakeMenu = document.createElement('li');
+    fakeMenu.className = 'fake-menu';
+    fakeMenu.style.cssText = 'display: block; position: absolute; visibility: hidden;';
+    var fakeLink = document.createElement('a');
+    fakeMenu.appendChild(fakeLink);
+    list.appendChild(fakeMenu);
+
+    menus.forEach(function (menu) {
+      var maxWidth = 0;
+      menu.querySelectorAll('.navlinks-children a').forEach(function (link) {
+        link.textContent.trim().split(/\s+/).forEach(function (word) {
+          fakeLink.textContent = word;
+          maxWidth = Math.max(maxWidth, parseFloat(getComputedStyle(fakeMenu).width));
         });
-        $(menus[i]).css('min-width', maxwidth + 'px')
       });
+      menu.style.minWidth = maxWidth + 'px';
+    });
 
-      fakeMenu.remove();
-    }        
-
+    fakeMenu.remove();
   }
-};
 
-// 2fc73a3a967e97599c9763d05e564189
-
-document.addEventListener('DOMContentLoaded', main.init);
+  document.addEventListener('DOMContentLoaded', init);
+})();
