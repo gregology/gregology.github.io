@@ -1,19 +1,18 @@
-require 'cgi'
 require 'json'
 require 'nokogiri'
 require 'set'
-require 'uri'
 
-# Comments imported from Disqus live in comments/<page path>.json, one file per page
-# (see script/import_disqus.rb). They are published as they are, so other code can fetch
-# them, and rendered into the page at build time by _includes/comments.html.
+# A page's comments live in comments/<page path>.json. The files are published as they are,
+# so other code can fetch them, and rendered into the page at build time by
+# _includes/comments.html. Images posted with comments are in img/comments/.
 module ArchivedComments
   DIR = 'comments'.freeze
 
   # Deeper replies are indented no further than this
   MAX_DEPTH = 3
 
-  ALLOWED_TAGS = %w[p br a b strong i em u s del blockquote code pre ul ol li].to_set.freeze
+  ALLOWED_TAGS = %w[p br a img b strong i em u s del blockquote code pre ul ol li].to_set.freeze
+  IMAGE_SRC = %r{\A/img/comments/[\w-]+\.(png|jpe?g|gif|webp)\z}
   # Removed with everything inside them; any other tag is unwrapped, keeping its text
   DROPPED_TAGS = %w[script style iframe frame object embed form input textarea select button
                     svg math template noscript head title link meta base].to_set.freeze
@@ -25,8 +24,8 @@ module ArchivedComments
     File.join(DIR, "#{path}.json")
   end
 
-  # Disqus stores comments as HTML. Keep only formatting and http(s)/mailto links, so a
-  # comment can't run script or restyle the page however the JSON was made.
+  # Comments are stored as HTML. Keep only formatting, http(s)/mailto links and images in
+  # img/comments/, so a comment can't run script or restyle the page however the JSON was made.
   def self.sanitize(html)
     fragment = Nokogiri::HTML5.fragment(html.to_s)
     clean_children(fragment)
@@ -50,12 +49,13 @@ module ArchivedComments
 
   def self.clean_element(element)
     name = element.name.downcase
-    href = element['href']
+    href = element['href'].to_s.strip
+    src = element['src'].to_s.strip
     element.attribute_nodes.each(&:remove)
     return element.replace(element.children) unless ALLOWED_TAGS.include?(name)
+    return clean_image(element, src) if name == 'img'
     return unless name == 'a'
 
-    href = unwrap_disqus_link(href.to_s.strip)
     if href.match?(/\A(https?:|mailto:)/i)
       element['href'] = href
       element['rel'] = 'nofollow ugc noopener'
@@ -64,15 +64,12 @@ module ArchivedComments
     end
   end
 
-  # Disqus sends outbound links through disq.us/url?url=<link>:<hash> to track clicks
-  def self.unwrap_disqus_link(href)
-    uri = URI.parse(href)
-    return href unless uri.host.to_s.downcase == 'disq.us' && uri.query
+  def self.clean_image(element, src)
+    return element.remove unless src.match?(IMAGE_SRC)
 
-    target = CGI.parse(uri.query)['url']&.first
-    target ? target.sub(/:[\w-]+\z/, '') : href
-  rescue URI::InvalidURIError
-    href
+    element['src'] = src
+    element['alt'] = 'Image posted with the comment'
+    element['loading'] = 'lazy'
   end
 
   # Replies follow the comment they answer, oldest first at each level

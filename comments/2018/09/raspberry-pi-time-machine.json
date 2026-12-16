@@ -1,19 +1,12 @@
 {
   "url": "/2018/09/raspberry-pi-time-machine/",
-  "source": "disqus",
-  "disqus_threads": [
-    {
-      "id": "6890634564",
-      "link": "https://gregology.net/2018/09/raspberry-pi-time-machine/"
-    }
-  ],
   "comments": [
     {
       "id": "4173589671",
       "parent": null,
       "created_at": "2018-11-01T16:34:45Z",
       "author": "Andreas P",
-      "message_html": "<p>Hi, thx for your guide.<br>My drive appears in my finder, but shows not up as a device for time machine.</p><p>I checked everything of your guide. Everything seams to be correct. I did every step.<br>Any idea?</p><p> <a href=\"https://uploads.disquscdn.com/images/5dbf663361b4155fb40245987ed97f5ddf649d8e3e2f90e553acfd443a7f3392.png\" rel=\"nofollow ugc noopener\">https://uploads.disquscdn.c...</a></p>"
+      "message_html": "<p>Hi, thx for your guide.<br>My drive appears in my finder, but shows not up as a device for time machine.</p><p>I checked everything of your guide. Everything seams to be correct. I did every step.<br>Any idea?</p><p> <img src=\"/img/comments/5dbf663361b4155fb40245987ed97f5ddf649d8e3e2f90e553acfd443a7f3392.png\" alt=\"Image posted with the comment\"></p>"
     },
     {
       "id": "4173597821",
@@ -986,7 +979,7 @@
       "parent": null,
       "created_at": "2021-01-10T17:51:46Z",
       "author": "Alessandro Marengo",
-      "message_html": "<p>Hi. Thanks for your guide.<br>I tried it several times unsuccessfully, though.<br>I always get the read-only issue, plus... I only see TimeMachine on raspberry.local, not a assigned-ip one. <a href=\"https://uploads.disquscdn.com/images/d1dbe527f78be600ce7144e2daf0700fb129a45373b540fe38bde267cfcc52f2.png\" rel=\"nofollow ugc noopener\">https://uploads.disquscdn.c...</a>  <a href=\"https://uploads.disquscdn.com/images/0404614218c950831aa0cfb0c9385fc9ee818e19fda61716de169e6c2b31caa2.png\" rel=\"nofollow ugc noopener\">https://uploads.disquscdn.c...</a> <br>Plus, there have been times in which I got access to an assigned-ip disk, but Time Machine couldn't find it in the end.<br>How can I fix this?</p>"
+      "message_html": "<p>Hi. Thanks for your guide.<br>I tried it several times unsuccessfully, though.<br>I always get the read-only issue, plus... I only see TimeMachine on raspberry.local, not a assigned-ip one. <img src=\"/img/comments/d1dbe527f78be600ce7144e2daf0700fb129a45373b540fe38bde267cfcc52f2.png\" alt=\"Image posted with the comment\">  <img src=\"/img/comments/0404614218c950831aa0cfb0c9385fc9ee818e19fda61716de169e6c2b31caa2.png\" alt=\"Image posted with the comment\"> <br>Plus, there have been times in which I got access to an assigned-ip disk, but Time Machine couldn't find it in the end.<br>How can I fix this?</p>"
     },
     {
       "id": "5243612691",

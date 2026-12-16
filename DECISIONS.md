@@ -47,21 +47,20 @@ A post with a video loaded about 2 MB of third-party script before the reader sc
 - Google Fonts load with `display=swap`, so text shows in a fallback font until the web font arrives instead of being hidden for up to 3 seconds. Self-hosting the fonts would avoid the swap but was rejected: GitHub Pages caches every file for 10 minutes, while Google caches font files for a year.
 - The fallback fonts are Times New Roman and Arial, stretched to the width and line height of Lora and Open Sans (the "fallback" faces at the top of `css/main.css`). Unstretched, Lora is 14% wider than Times New Roman, so paragraphs rewrapped when it arrived and the page jumped. A new weight of either font needs its own fallback face, measured the same way.
 
-## Disqus comments are archived as JSON and rendered at build time
+## Comments are JSON files rendered at build time
 
 Disqus's ads are terrible now so I'm getting rid of it. I use ad blockers so I had no idea how bad it is. There are loads of AI slop ads on my site.
 
-Disqus comments were exported and converted by `script/import_disqus.rb` (`rake "comments:import[export.xml.gz]"`) into one file per page, at the page's path under `comments/`: `/compass/` has `comments/compass.json`. `_plugins/archived_comments.rb` reads a page's file at build time and `_includes/comments.html` renders it, replies indented under the comment they answer, oldest first.
+Each page's comments are a JSON file at the page's path under `comments/`: `/2018/09/raspberry-pi-time-machine/` has `comments/2018/09/raspberry-pi-time-machine.json`. `_plugins/archived_comments.rb` reads a page's file at build time and `_includes/comments.html` renders it, replies indented under the comment they answer, oldest first.
 
 - Comments are part of the page's HTML, so they show without JavaScript, with no extra request, and in prerendered pages. Fetching the JSON in the browser was rejected for those reasons.
-- The JSON files are also published at the same paths (`/comments/compass.json`), and the comments section carries `data-thread` (the page's path) and `data-archive` (its file), so a comment service can add newer comments after the archived ones.
-- Each comment keeps its Disqus id, and its element is `id="comment-<id>"`, the anchor Disqus used, so old links to a comment still land on it. Newer comments need ids that can't collide with Disqus's, which are all numbers.
-- Disqus stores comments as HTML. Only formatting tags and http(s)/mailto links are kept, both when importing and again when building, so a hand-edited file can't add script. Links Disqus routed through `disq.us` to count clicks point straight at their target again.
-- Spam isn't imported. A deleted comment is kept only when it has replies, as "This comment was deleted.", without its author or text. Commenters' email and IP addresses are never written, if an export includes them. Avatars and Disqus profile links are left out, because both loaded from Disqus.
-- A thread is matched to a page by its link's path on gregology.net or gregology.github.io, including old paths in a page's `redirect_from`. Old links that no longer lead to their page are mapped in `script/disqus_url_map.yml` rather than by adding `redirect_from`, which would mean re-signing the posts. The import lists threads it still couldn't match, with how many comments each has.
-- The December 2026 export had 598 comments on 69 pages, after 9 spam and 1,111 deleted comments (spam removed by hand, mostly 2013 to 2015). 29 comments, on 12 pages that no longer exist, such as the YOURLS script and the Kitten Cannon, are left out; the export itself isn't in the repo.
-- Comments carried into Disqus from WordPress had their character references escaped twice (`don&amp;#8217t`); the import restores them. Disqus mentions (`@username:disqus`) become `@` and the commenter's display name.
-- `comments: False` in front matter hides a page's comments, archived ones included.
+- The JSON files are also published at the same paths, and the comments section carries `data-thread` (the page's path) and `data-archive` (its file), so a comment service can add newer comments after these.
+- A comment's element is `id="comment-<id>"`, the anchor Disqus used, so old links to a comment still land on it. The existing ids are all numbers, so newer comments need ids that aren't.
+- Comments are stored as HTML. Only formatting tags, http(s)/mailto links and images in `img/comments/` are kept when building, so a hand-edited file can't add script or load anything from another site.
+- A deleted comment is kept only when it has replies, as "This comment was deleted.", without its author or text.
+- `comments: False` in front matter hides a page's comments.
+
+The files were converted once from the Disqus export of December 2026: 598 comments on 69 pages, after dropping spam and 1,111 deleted comments (spam removed by hand, mostly 2013 to 2015). The converter was then deleted, along with each file's record of its Disqus threads, so nothing refers to Disqus. Commenters' email and IP addresses, avatars and Disqus profile links were not kept. Eight images commenters had uploaded to Disqus were copied into `img/comments/`. 29 comments, on 12 pages that no longer exist, such as the YOURLS script and the Kitten Cannon, were left out.
 
 ## Pages are loaded before they are clicked
 

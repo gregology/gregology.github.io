@@ -239,6 +239,11 @@ img {
   margin-left: 0.5em;
 }
 
+.comment-body img {
+  display: block;
+  margin: 5px 0 15px;
+}
+
 .comment-body p,
 .comment-deleted {
   margin: 0 0 15px;
