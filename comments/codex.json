@@ -1,0 +1,40 @@
+{
+  "url": "/codex/",
+  "source": "disqus",
+  "disqus_threads": [
+    {
+      "id": "5824127861",
+      "link": "http://gregology.net/codex/"
+    }
+  ],
+  "comments": [
+    {
+      "id": "3424060514",
+      "parent": null,
+      "created_at": "2017-07-19T08:58:09Z",
+      "author": "Toughie Man",
+      "message_html": "<p>gregology?</p>"
+    },
+    {
+      "id": "4104047798",
+      "parent": "3424060514",
+      "created_at": "2018-09-19T18:44:26Z",
+      "author": "Gregology",
+      "message_html": "<p>Yes</p>"
+    },
+    {
+      "id": "5541672209",
+      "parent": null,
+      "created_at": "2021-09-20T14:01:28Z",
+      "author": "Mike",
+      "message_html": "<p>I learn more from failure <b>than</b> success<br>Here's to learning.</p>"
+    },
+    {
+      "id": "5541846296",
+      "parent": "5541672209",
+      "created_at": "2021-09-20T16:27:03Z",
+      "author": "Gregology",
+      "message_html": "<p>fixed, cheers Mike :)</p>"
+    }
+  ]
+}

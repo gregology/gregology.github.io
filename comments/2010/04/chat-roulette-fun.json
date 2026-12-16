@@ -1,0 +1,40 @@
+{
+  "url": "/2010/04/chat-roulette-fun/",
+  "source": "disqus",
+  "disqus_threads": [
+    {
+      "id": "4307941744",
+      "link": "http://gregology.net/2010/04/chat-roulette-fun/"
+    }
+  ],
+  "comments": [
+    {
+      "id": "2352793956",
+      "parent": null,
+      "created_at": "2010-05-03T05:24:21Z",
+      "author": "Aleesha Shimeld",
+      "message_html": "<p>I tried to comment on this on your blog but God doesn't like me. That is quite disturbing. I was reading an article a few weekends ago about an older woman who wanted to see if anyone would talk to her. She was feeling rather rejected that for a full hour most people clicked next immediately... until one of the people pointed out that she had not turned her webcam on so all they could see was a black screen :P</p>"
+    },
+    {
+      "id": "2352793967",
+      "parent": null,
+      "created_at": "2010-05-03T08:24:12Z",
+      "author": "Greg",
+      "message_html": "<p>thanks for the heads up, I've fixed the problem :) Thanks to facebook API's, any comment you make here goes to my blog too :) Yay for the future!</p>"
+    },
+    {
+      "id": "2352793970",
+      "parent": null,
+      "created_at": "2010-05-08T09:01:41Z",
+      "author": "Theo",
+      "message_html": "<p>I tried Chat Roulette once but was far too disturbed by all the old creepy naked men!</p>"
+    },
+    {
+      "id": "2352793969",
+      "parent": null,
+      "created_at": "2014-06-13T00:29:48Z",
+      "author": "khalid",
+      "message_html": "<p>morocco</p>"
+    }
+  ]
+}

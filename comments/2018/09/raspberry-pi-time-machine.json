@@ -1,0 +1,1118 @@
+{
+  "url": "/2018/09/raspberry-pi-time-machine/",
+  "source": "disqus",
+  "disqus_threads": [
+    {
+      "id": "6890634564",
+      "link": "https://gregology.net/2018/09/raspberry-pi-time-machine/"
+    }
+  ],
+  "comments": [
+    {
+      "id": "4173589671",
+      "parent": null,
+      "created_at": "2018-11-01T16:34:45Z",
+      "author": "Andreas P",
+      "message_html": "<p>Hi, thx for your guide.<br>My drive appears in my finder, but shows not up as a device for time machine.</p><p>I checked everything of your guide. Everything seams to be correct. I did every step.<br>Any idea?</p><p> <a href=\"https://uploads.disquscdn.com/images/5dbf663361b4155fb40245987ed97f5ddf649d8e3e2f90e553acfd443a7f3392.png\" rel=\"nofollow ugc noopener\">https://uploads.disquscdn.c...</a></p>"
+    },
+    {
+      "id": "4173597821",
+      "parent": null,
+      "created_at": "2018-11-01T16:40:12Z",
+      "author": "Andreas P",
+      "message_html": "<p>or maybe it is a mojave issue</p>"
+    },
+    {
+      "id": "4174991678",
+      "parent": "4173597821",
+      "created_at": "2018-11-02T14:12:39Z",
+      "author": "Gregology",
+      "message_html": "<p>:( I think you might be right. I haven't being using my TimeMachine since the update because I started using BackBlaze. Is anyone else having the same issue?</p>"
+    },
+    {
+      "id": "4225556173",
+      "parent": "4174991678",
+      "created_at": "2018-12-04T22:55:19Z",
+      "author": "Theo Bouwman",
+      "message_html": "<p>Jep, same issue.</p>"
+    },
+    {
+      "id": "4225879577",
+      "parent": "4225556173",
+      "created_at": "2018-12-05T04:29:25Z",
+      "author": "Gregology",
+      "message_html": "<p>Let me know if you work it out and I'll update the tutorial 👍</p>"
+    },
+    {
+      "id": "4265666978",
+      "parent": null,
+      "created_at": "2019-01-02T07:22:38Z",
+      "author": "Guy",
+      "message_html": "<p>I found the last comment on this thread solved it for me: <a href=\"https://arstechnica.com/civis/viewtopic.php?f=19&amp;t=1423885\" rel=\"nofollow ugc noopener\">https://arstechnica.com/civ...</a></p><p>tl;dr \"Fixed by removing /etc/avahi/services/afpd.service, as it was attempting a duplicate registration that netatalk was already taking care of.\"</p>"
+    },
+    {
+      "id": "4266133638",
+      "parent": "4265666978",
+      "created_at": "2019-01-02T16:14:14Z",
+      "author": "Gregology",
+      "message_html": "<p>Cheers Mate! I've remove the afpd.service step from the tutorial. It won't show up in finder but it'll actually work :+1: Thanks!</p>"
+    },
+    {
+      "id": "4266137577",
+      "parent": "4173589671",
+      "created_at": "2019-01-02T16:16:57Z",
+      "author": "Gregology",
+      "message_html": "<p>Hey @Andreas P, I think we have a solution. Can you remove `/etc/avahi/services/afpd.service` and see if that solves your issue. It will mean the time machine won't be visible in Finder but you can connect to your pi-machine with it's ip address</p>"
+    },
+    {
+      "id": "4286926947",
+      "parent": null,
+      "created_at": "2019-01-15T11:59:19Z",
+      "author": "John",
+      "message_html": "<p>I have followed the instructions twice. However I end up with a message that I don't have permission to access the disk. I can connect to it using command K, I can see the disk in the TimeMachine panel but get a permission error when I select the disk. Do I need to set up users &amp; groups with permissions?</p>"
+    },
+    {
+      "id": "4287079438",
+      "parent": "4286926947",
+      "created_at": "2019-01-15T14:12:54Z",
+      "author": "Gregology",
+      "message_html": "<p>`sudo chmod -R 777 /media/tm` should take care of that. Can you write files to the tm directory on the pi directly?</p>"
+    },
+    {
+      "id": "4287846506",
+      "parent": "4287079438",
+      "created_at": "2019-01-15T22:09:55Z",
+      "author": "John",
+      "message_html": "<p>Tried that and got:</p><p>pi@timemachine:~ $ sudo chmod -R 777 /media/tm<br>chmod: changing permissions of '/media/tm': Read-only file system</p><p>I run sudo fdisk -l</p><p>/dev/sda2  409640 976510983 976101344 465.5G Apple HFS/HFS+</p><p>Should I reformat sda2 to ext4 or something?</p>"
+    },
+    {
+      "id": "4287916224",
+      "parent": "4287846506",
+      "created_at": "2019-01-15T23:01:42Z",
+      "author": "Gregology",
+      "message_html": "<p>Well that's good news, it means it's an issue on the Raspberry Pi and not some annoying change that Apple has made :) Did you get any errors running `sudo mkfs.hfsplus /dev/sda2 -v timemachine` afaik, the drive has to be formatted to hfsplus for timemachine to work :(</p>"
+    },
+    {
+      "id": "4289137602",
+      "parent": "4287916224",
+      "created_at": "2019-01-16T18:25:17Z",
+      "author": "John",
+      "message_html": "<p>No errors reported just the following:<br>Initialized /dev/sda2 as a 465 GB HFS Plus volume<br>which what I would expect.</p><p>When I command K my raspberry pi a Time Machine icon appears on my desktop. Then I go into Time Machine Preferences select the drive and then a dialogue box asks me to use the original or the new one or both. I chose both. Then I have to put my pi login details in again. Another Time Machine icon appears but I get a box telling me that I don't have permission to write to the disk.</p>"
+    },
+    {
+      "id": "4300833099",
+      "parent": null,
+      "created_at": "2019-01-22T00:43:13Z",
+      "author": "getsgo83",
+      "message_html": "<p>For me, similar issue to the latest post but slightly different flavor maybe... I get a simple \"Connection Failed\" message in my finder window when trying to connect to my RPi (which DOES show up automatically under the \"Locations\" section of the Finder window). I've successfully used the RPi's old default version of Netatalk to connect to a different exFAT-formatted drive on the same RPi build, so upgrading to version 3.1.12 seems to have broken that :(  I am in fact using Mojave 10.14.2, btw.... Any suggestions?</p>"
+    },
+    {
+      "id": "4342780366",
+      "parent": null,
+      "created_at": "2019-02-18T09:18:29Z",
+      "author": "Robin Bergman",
+      "message_html": "<p>Will it be possible to plug the HDD direct to my macbook for a very first backup cycle, or will the mac not understand they're the same disk? A first full backup of my files will take me months over wifi.</p>"
+    },
+    {
+      "id": "4343029245",
+      "parent": "4342780366",
+      "created_at": "2019-02-18T13:52:21Z",
+      "author": "Gregology",
+      "message_html": "<p>How much are you backing up? I'm not sure if you can use USB for the initial backup</p>"
+    },
+    {
+      "id": "4345160386",
+      "parent": "4343029245",
+      "created_at": "2019-02-19T20:15:27Z",
+      "author": "Robin Bergman",
+      "message_html": "<p>Just tried it. It actually works! The mac thinks it another disk, but after accepting a replace, it just continues the current backup. It automatically constrained the file permissions though, so I had to change that back by right clicking &gt; Get info the .sparsebundle file and change to Read/Write in the bottom before putting it back into the pi again.</p>"
+    },
+    {
+      "id": "4345195561",
+      "parent": "4345160386",
+      "created_at": "2019-02-19T20:30:42Z",
+      "author": "Gregology",
+      "message_html": "<p>That's great news! Please let us know if you have any issues and feel free to update this document -&gt; <a href=\"https://github.com/gregology/gregology.github.io/blob/master/_posts/2018-09-03-raspberry-pi-time-machine.md\" rel=\"nofollow ugc noopener\">https://github.com/gregolog...</a></p>"
+    },
+    {
+      "id": "4345488627",
+      "parent": null,
+      "created_at": "2019-02-20T00:12:49Z",
+      "author": "Ro",
+      "message_html": "<p>I have an existing time machine usb backup. Can I connect it to the pi without formatting it?</p>"
+    },
+    {
+      "id": "4345526807",
+      "parent": "4345488627",
+      "created_at": "2019-02-20T00:49:48Z",
+      "author": "Gregology",
+      "message_html": "<p>@Robin Bergman had some success with an existing USB drive. Let us know how it goes :)</p>"
+    },
+    {
+      "id": "4349058086",
+      "parent": null,
+      "created_at": "2019-02-22T08:18:13Z",
+      "author": "Robin Bergman",
+      "message_html": "<p>What are the changes to make this work with a Pi Zero?</p>"
+    },
+    {
+      "id": "4349595562",
+      "parent": "4349058086",
+      "created_at": "2019-02-22T16:59:11Z",
+      "author": "Gregology",
+      "message_html": "<p>I've never worked with a Pi Zero but I assume it would be the same. Just more dongles</p>"
+    },
+    {
+      "id": "4357810505",
+      "parent": null,
+      "created_at": "2019-02-28T07:52:13Z",
+      "author": "James",
+      "message_html": "<p>Worked Perfectly. Thanks!</p>"
+    },
+    {
+      "id": "4428551268",
+      "parent": null,
+      "created_at": "2019-04-18T17:31:29Z",
+      "author": "Maikai",
+      "message_html": "<p>Just a quick question.. are we certain the syntax for the contab is correct?  Mine never seems to start on reboot.</p>"
+    },
+    {
+      "id": "4428554860",
+      "parent": null,
+      "created_at": "2019-04-18T17:33:48Z",
+      "author": "Maikai",
+      "message_html": "<p>Hi quick question are you certain the crontab syntax is correct or aware of any reason it wouldn't work on Raspbian ?  Every time I restart the netatalk service doesn't start up and I have to log in and start it.?</p>"
+    },
+    {
+      "id": "4428737870",
+      "parent": "4428551268",
+      "created_at": "2019-04-18T19:46:16Z",
+      "author": "Gregology",
+      "message_html": "<p>Try extending the sleep time. The mounting may raise an error if the USB device isn't yet available which will prevent the following command (starting the service) from running.</p>"
+    },
+    {
+      "id": "4441970492",
+      "parent": null,
+      "created_at": "2019-04-29T00:22:17Z",
+      "author": "Jean Pierre",
+      "message_html": "<p>The drive is not showing up in time machine setting for some reason.</p>"
+    },
+    {
+      "id": "4478931494",
+      "parent": null,
+      "created_at": "2019-05-27T18:13:03Z",
+      "author": "Lon",
+      "message_html": "<p>I'm using Raspberry Stretch with kernel version 4.14.98-v7+ on a Pi 3 <br>Model B.  I formatted the drive as hfsplus but when I try to mount it I <br>get an 'Unknown file system type \"hfsplus\" ' error message.  hfsutils <br>and hfsprogs are installed.  Any suggestions?</p>"
+    },
+    {
+      "id": "4484247083",
+      "parent": "4478931494",
+      "created_at": "2019-05-31T16:35:23Z",
+      "author": "Lucas Shooner",
+      "message_html": "<p>I had the same problem. It had to do with the hostname: I changed it using raspi-config but then I had to manually modify  it on /etc/hosts</p>"
+    },
+    {
+      "id": "4484875705",
+      "parent": null,
+      "created_at": "2019-06-01T02:37:02Z",
+      "author": "Shaun",
+      "message_html": "<p>I have had SOOO many problems getting everything to startup after a reboot without me manually fixing things.  At this point this is what I have in my crontab.. and it seems to work every time now.. Is there a reason I need all this?</p><p>@reboot sleep 20 &amp;&amp; sudo mount /media/TimeMachine &gt;&gt; /home/pi/TimeMachineMountStartUp.log 2&gt;&amp;1<br>@reboot sleep 25 &amp;&amp; sudo chmod -R 777 /media/TimeMachine &gt;&gt; /home/pi/TimeMachineCHMOD.log 2&gt;&amp;1<br>@reboot sleep 40 &amp;&amp; sudo service avahi-daemon start  &gt;&gt; /home/pi/Avahi-DaemonServiceStartup.log 2&gt;&amp;1<br>@reboot sleep 50 &amp;&amp; sudo service netatalk start &gt;&gt; /home/pi/NetatalkServiceStartUp.log 2&gt;&amp;1</p>"
+    },
+    {
+      "id": "4486515597",
+      "parent": null,
+      "created_at": "2019-06-02T16:15:47Z",
+      "author": "Alex Mercado",
+      "message_html": "<p>Would you do this differently now that macOS High Sierra and Mojave support Samba and deprecate AFP?</p>"
+    },
+    {
+      "id": "4528678786",
+      "parent": null,
+      "created_at": "2019-07-05T21:05:53Z",
+      "author": "James",
+      "message_html": "<p>Hi Greg- I can't seem to install some of the dependencies for Netatalk - I'm getting the error E: Package 'libgcrypt11-dev' has no installation candidate<br>E: Unable to locate package libtracker-sparql-1.0-dev<br>E: Couldn't find any package by glob 'libtracker-sparql-1.0-dev'<br>E: Couldn't find any package by regex 'libtracker-sparql-1.0-dev'<br>E: Unable to locate package libtracker-miner-1.0-dev<br>E: Couldn't find any package by glob 'libtracker-miner-1.0-dev'<br>E: Couldn't find any package by regex 'libtracker-miner-1.0-dev'</p><p>I'm using a Raspberry Pi 4 on 'Buster'.</p><p>Any thoughts? Or will these packages come available on Buster in time?</p>"
+    },
+    {
+      "id": "4550726535",
+      "parent": null,
+      "created_at": "2019-07-23T18:54:26Z",
+      "author": "Martin Ocando",
+      "message_html": "<p>Hi everyone. Just wanted to say that after several tries, I finally got a stable Time Machine working on my pi. The external USB disk kept corrupting and unmounting, and mounting back in read only mode. Eventually I got a new USB interface from Amazon, and that was the end of the problems. I'm using an unitek adapter: <a href=\"https://amzn.to/2K12TNU\" rel=\"nofollow ugc noopener\">https://amzn.to/2K12TNU</a> I'm also using a powered USB hub, this one: <a href=\"https://amzn.to/2SCedEb\" rel=\"nofollow ugc noopener\">https://amzn.to/2SCedEb</a>. Full disclosure, those are affiliate links, so I get a few cents kickback if you purchase using those links. It won't affect your final price, though. So feel free to do it, or do your own search. Hope it helps someone.</p>"
+    },
+    {
+      "id": "4550743136",
+      "parent": "4550726535",
+      "created_at": "2019-07-23T19:07:33Z",
+      "author": "Gregology",
+      "message_html": "<p>Thanks, this is great info. I had a similar issue with my USB drive becoming read only. I didn't consider it was a power issue though, I just assumed it was a shitty drive. Nice problem solving mate!</p>"
+    },
+    {
+      "id": "4550746324",
+      "parent": "4528678786",
+      "created_at": "2019-07-23T19:10:06Z",
+      "author": "Gregology",
+      "message_html": "<p>Hey James, sorry for the delayed response. With Buster, you should be able to do `sudo apt-get install netatalk -y` without having to build it yourself. I have updated the install instructions for Buster thanks to Bastiaan</p>"
+    },
+    {
+      "id": "4550749675",
+      "parent": "4484875705",
+      "created_at": "2019-07-23T19:12:46Z",
+      "author": "Gregology",
+      "message_html": "<p>Is this caused by hfsutils being flakey when mounting hfsplus partitions on Linux? Nice fix though</p>"
+    },
+    {
+      "id": "4550750314",
+      "parent": "4428554860",
+      "created_at": "2019-07-23T19:13:18Z",
+      "author": "Gregology",
+      "message_html": "<p>I think that's correct. Did you get it working in the end? Sorry for the delayed response</p>"
+    },
+    {
+      "id": "4551603172",
+      "parent": "4550749675",
+      "created_at": "2019-07-24T12:52:18Z",
+      "author": "Martin Ocando",
+      "message_html": "<p>Hmm, having to fix things up at every reboot sounds to me like another power related issue. Worth a try to use a proper SATA interface and powered hub.</p>"
+    },
+    {
+      "id": "4551609717",
+      "parent": "4345160386",
+      "created_at": "2019-07-24T12:58:25Z",
+      "author": "Martin Ocando",
+      "message_html": "<p>I also got it working. It asks for a replacement when connecting the disk directly to your Mac, although when you put it back in your pi, it continues to backup with no questions asked. You have to fix the permissions, for sure, but doing the Get info on the .sparsebundle file didn't work for me. I had to sudo chmod 777 to make it work.</p>"
+    },
+    {
+      "id": "4555315620",
+      "parent": null,
+      "created_at": "2019-07-27T07:04:34Z",
+      "author": "Phil Han",
+      "message_html": "<p>Hey Greg, any thoughts on this working with the new Rpi 4? Any changes to the instructions above?</p>"
+    },
+    {
+      "id": "4556185502",
+      "parent": "4555315620",
+      "created_at": "2019-07-28T01:33:43Z",
+      "author": "Gregology",
+      "message_html": "<p>I just updated the instructions for the latest version of raspbian so it should work on the pi 4. Let me know if you have any issues and we can troubleshoot them :)</p>"
+    },
+    {
+      "id": "4558441086",
+      "parent": "4550743136",
+      "created_at": "2019-07-29T23:08:21Z",
+      "author": "James Adams",
+      "message_html": "<p>Any other ideas on how to remedy this issue \"external USB disk kept corrupting and unmounting, and mounting back in read only mode\".  Im also experiencing this problem. I thought it was a crappy a drive issue, and not sure how power could be an issue given its got an external power adapter.</p>"
+    },
+    {
+      "id": "4558444293",
+      "parent": "4289137602",
+      "created_at": "2019-07-29T23:11:42Z",
+      "author": "James Adams",
+      "message_html": "<p>Same thing here, after having a working setup for weeks, then after a reboot the disk mounts back in read only mode.  Quite frustrating.</p>"
+    },
+    {
+      "id": "4560089518",
+      "parent": "4558444293",
+      "created_at": "2019-07-31T03:31:04Z",
+      "author": "Gregology",
+      "message_html": "<p>If you find a solution, please let us know</p>"
+    },
+    {
+      "id": "4560985848",
+      "parent": "4550746324",
+      "created_at": "2019-07-31T19:54:21Z",
+      "author": "James",
+      "message_html": "<p>Hi Greg thanks so much for getting back to me on such an old post - really really appreciate it. I'll give it another go now!</p>"
+    },
+    {
+      "id": "4560996362",
+      "parent": "4560985848",
+      "created_at": "2019-07-31T20:02:18Z",
+      "author": "James",
+      "message_html": "<p>Worked like a charm - thanks again!!</p>"
+    },
+    {
+      "id": "4561025148",
+      "parent": "4560996362",
+      "created_at": "2019-07-31T20:24:19Z",
+      "author": "Gregology",
+      "message_html": "<p>That's great news! Out of interest, what kind of hard drive are you using? Some people are having issues with hard drives becoming read only.</p>"
+    },
+    {
+      "id": "4565654222",
+      "parent": "4560089518",
+      "created_at": "2019-08-04T17:58:13Z",
+      "author": "lost_keys23",
+      "message_html": "<p>Same issue, here's how i fixed mine:</p><p>1) sudo umount /media/tm <br>2) sudo fsck /dev/sda2<br>3) sudo mount /media/tm<br>4) reboot pi</p><p>Read/write privileges restored</p>"
+    },
+    {
+      "id": "4571699394",
+      "parent": "4556185502",
+      "created_at": "2019-08-09T05:56:41Z",
+      "author": "Phil Han",
+      "message_html": "<p>Hey Greg! I just got the Pi4 and did everything (on the default Buster, not lite OS). I did everything as you mentioned and all the installs went well, but when I try to connect from my mac I get a \"There are no shares available or you are not allowed to access them on the server. Please contact your system administrator to resolve the problem.\" What am I doing wrong???</p>"
+    },
+    {
+      "id": "4571714196",
+      "parent": "4571699394",
+      "created_at": "2019-08-09T06:27:35Z",
+      "author": "Phil Han",
+      "message_html": "<p>I can also see the Pi on my mac under the \"Networks\" and I think it accepted my credentials, but it keeps failing. to connect :(</p>"
+    },
+    {
+      "id": "4572583500",
+      "parent": null,
+      "created_at": "2019-08-09T21:24:57Z",
+      "author": "rebbi2",
+      "message_html": "<p>Greg,<br>Thank you so much for this fabulous tutorial. Now that I have replaced my old AirPort Extreme base station and AirPort Express range extender with a mesh network, I was scratching my head trying to figure out how to get Time Machine going, since none of the mesh network routers (there are three of them) have USB interfaces. Each of them, though, has two ethernet interfaces. I did research on <a href=\"http://Amazon.com\" rel=\"nofollow ugc noopener\">Amazon.com</a> looking at NAS, ethernet-based drives, and it seems that many of them do not actually support Time Machine backups. Then, a technician at a local Apple reseller told me about the Raspberry Pi solution. I've never worked with a Raspberry before, but I have some familiarity with Linux, so I decided to give it a go. I have all the hardware and it's very cool. I haven't yet managed to start the project but now that I have your guide, I feel like I will get it done.<br>I do have a question about Netatalk and AFP. I understand that the latest versions of Mac OS are moving away from AFP toward Samba. Does that mean that Apple is likely to break this solution anytime soon by dropping AFP support in Mac OS ? Thanks again!</p>"
+    },
+    {
+      "id": "4573305720",
+      "parent": "4571714196",
+      "created_at": "2019-08-10T14:56:54Z",
+      "author": "Gregology",
+      "message_html": "<p>Hey Phil, I'm not sure what the issue is. I'm assuming you're on the latest version of MacOS? This has happened in the past where an update to MacOS causes issues but then is rectified with updates to the packages a few weeks later. But tbh, I'm not actually using this solution at the moment so I'm not able to troubleshoot.</p>"
+    },
+    {
+      "id": "4573309522",
+      "parent": "4572583500",
+      "created_at": "2019-08-10T15:00:26Z",
+      "author": "Gregology",
+      "message_html": "<p>I assume they'll keep supporting for AFP for a while as deprecating AFP would brick legacy timemachines. But it is Apple so... Phil in the comments was mentioning having issues with connectivity. I'm not currently using this solution so I'm not able to help him troubleshoot his issue. I'd be interested to see if you have the same connectivity issues or if there is something else going on.</p>"
+    },
+    {
+      "id": "4574711412",
+      "parent": "4573309522",
+      "created_at": "2019-08-11T20:22:04Z",
+      "author": "rebbi2",
+      "message_html": "<p>Thanks a lot for the response. I saw on another web site that there's also a way to set up a Linux-based Time Machine server using Samba. I'm wondering if that's the way to go. I haven't even set up my new Pi 4 yet, so I'll report back when I've had time to mess with it.</p>"
+    },
+    {
+      "id": "4577808189",
+      "parent": null,
+      "created_at": "2019-08-14T09:43:12Z",
+      "author": "Anonymous",
+      "message_html": "<p>Hi, I just wanted to thank you for this great tutorial! It worked for me without running into any issues. Pi model 3B+ on raspbian buster and Mojave 10.14.6</p>"
+    },
+    {
+      "id": "4583120408",
+      "parent": "4561025148",
+      "created_at": "2019-08-18T20:50:07Z",
+      "author": "James",
+      "message_html": "<p>its a western digital my passport drive. I am having issues with the latest Mac OS update though - but working my way through them</p>"
+    },
+    {
+      "id": "4585656370",
+      "parent": null,
+      "created_at": "2019-08-20T21:23:46Z",
+      "author": "Ron Ingham",
+      "message_html": "<p>Useless</p>"
+    },
+    {
+      "id": "4591960564",
+      "parent": null,
+      "created_at": "2019-08-26T09:18:28Z",
+      "author": "Sean",
+      "message_html": "<p>Great blog post! I was wondering how I would handle running time machines for 2 different mac laptops using this config? Would I just point them both to the same IP ?</p>"
+    },
+    {
+      "id": "4597622016",
+      "parent": "4484247083",
+      "created_at": "2019-08-30T14:01:50Z",
+      "author": "Nick",
+      "message_html": "<p>What do you change there? I'm getting the same error all the time</p>"
+    },
+    {
+      "id": "4597718885",
+      "parent": null,
+      "created_at": "2019-08-30T15:22:18Z",
+      "author": "Nick",
+      "message_html": "<p>For everyone who's getting \"read only\" drive on your mac. Try this <br><code>sudo chown pi:pi /media/tm</code></p>"
+    },
+    {
+      "id": "4617604301",
+      "parent": "4565654222",
+      "created_at": "2019-09-16T12:35:24Z",
+      "author": "Jpedro",
+      "message_html": "<p>This seemed to work for me. Thanks!</p>"
+    },
+    {
+      "id": "4652714135",
+      "parent": "4597718885",
+      "created_at": "2019-10-15T03:34:56Z",
+      "author": "Jorgen Ordonez",
+      "message_html": "<p>Thanks @Nick this helped me have my drive show up in Time Machine.</p>"
+    },
+    {
+      "id": "4654135855",
+      "parent": "4573305720",
+      "created_at": "2019-10-16T07:42:15Z",
+      "author": "Horsti",
+      "message_html": "<p>I get the same problem. Also on a new rpi4.</p>"
+    },
+    {
+      "id": "4673366382",
+      "parent": "4571714196",
+      "created_at": "2019-11-01T00:46:56Z",
+      "author": "Chris",
+      "message_html": "<p>I was having this myself - after getting the hump and nearly throwing it all in the bin I realised that the semicolons at the beginning of the lines in the config file are to mark comment lines. Get rid of them and you're golden. Doh!</p>"
+    },
+    {
+      "id": "4699495507",
+      "parent": "4597718885",
+      "created_at": "2019-11-23T01:26:22Z",
+      "author": "Baksi",
+      "message_html": "<p>Thank you mate, you're my life saver.</p>"
+    },
+    {
+      "id": "4703324804",
+      "parent": null,
+      "created_at": "2019-11-26T17:06:47Z",
+      "author": "Philippe Archambault",
+      "message_html": "<p>Thanks a lot for this post! I just completed my installation with a Raspberry Pi 3 I had lying around and everything worked well. Backup is of course much slower than if connecting the drive directly to the computer. I don't know how speed compares with a Time Capsule, as I have never owned one.</p><p>I can confirm, however, that I was able to do a first time machine backup by connecting the drive to my MacBook. I then transferred the drive to the Pi, remounted and chown -R 777 on the sparsebundle directory and also removed the original disk from the list in the Time Machine preferences. I then added the Raspberry Pi drive and my MacBook now happily continues adding to the existing backup.</p>"
+    },
+    {
+      "id": "4719254291",
+      "parent": "4571699394",
+      "created_at": "2019-12-10T14:39:43Z",
+      "author": "Tiisetso Daniel Murray",
+      "message_html": "<p>Just followed the instructions. Using a Pi4 (Buster Lite) and MacOS Catalina. Everything working perfectly after reading comments.</p><p>1. Don't include the \"sudo service avahi-daemon start\"</p><p>2. For the read only error do<br>$ sudo chown pi:pi /media/tm</p>"
+    },
+    {
+      "id": "4724400926",
+      "parent": null,
+      "created_at": "2019-12-14T19:31:17Z",
+      "author": "AlexWiseman",
+      "message_html": "<p>If disk remounted in Read-only, use: sudo fsck.hfsplus -f /dev/sda1</p>"
+    },
+    {
+      "id": "4724501977",
+      "parent": "4585656370",
+      "created_at": "2019-12-14T21:26:28Z",
+      "author": "Gregology",
+      "message_html": "<p>Hey Mate, what issues were you having? We might have an easy fix</p>"
+    },
+    {
+      "id": "4724502922",
+      "parent": "4591960564",
+      "created_at": "2019-12-14T21:27:32Z",
+      "author": "Gregology",
+      "message_html": "<p>Sorry for the late reply. Yes, I believe so, this will act as a regular timemachine</p>"
+    },
+    {
+      "id": "4724509491",
+      "parent": "4597718885",
+      "created_at": "2019-12-14T21:35:25Z",
+      "author": "Gregology",
+      "message_html": "<p>Sorry for the late response, I've created a troubleshooting section with your suggestion. Thanks mate!</p>"
+    },
+    {
+      "id": "4724510041",
+      "parent": "4724400926",
+      "created_at": "2019-12-14T21:36:04Z",
+      "author": "Gregology",
+      "message_html": "<p>Cheers Alex, I've added your fix to a new troubleshooting section</p>"
+    },
+    {
+      "id": "4739737191",
+      "parent": "4484875705",
+      "created_at": "2019-12-30T17:07:32Z",
+      "author": "Luke Barousse",
+      "message_html": "<p>@Gregology I had the same issues as Shuan and used this to space out the mount, chmod, and netatalk.  I'm on a Raspberry Pi 4</p><p>Thanks for this tutorial!  Super helpful and got me all set up!</p>"
+    },
+    {
+      "id": "4740239598",
+      "parent": "4571699394",
+      "created_at": "2019-12-31T02:42:11Z",
+      "author": "Carter",
+      "message_html": "<p>Did you ever find a fix for this? I'm getting the same issues and am eternally frustrated.Did you ever find a fix for this? I'm getting the same issues and am eternally frustrated.</p>"
+    },
+    {
+      "id": "4755429735",
+      "parent": null,
+      "created_at": "2020-01-13T14:12:33Z",
+      "author": "murzilka",
+      "message_html": "<p>Nice guide!<br>For Raspberry Pi 3 Model B time capsule is unstable: sometimes its works, usually after 20-30gb backup i get messages on raspberry:<br><code><br>Message from syslogd@raspberrypi at Jan 13 13:47:09 ...<br> kernel:[10051.048314] 7e60: 0000004a 000006fe 00000008 00000706 0000001a 00000000 00000000 00000000<br><br>Message from syslogd@raspberrypi at Jan 13 13:47:09 ...<br> kernel:[10051.051808] 7e80: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000<br><br>Message from syslogd@raspberrypi at Jan 13 13:47:09 ...<br> kernel:[10051.055336] 7ea0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000<br><br>Message from syslogd@raspberrypi at Jan 13 13:47:09 ...<br> kernel:[10051.069432] 7f20: 801405b4 a77d1908 ab631438 00000000 ab63141c ab630f00 ab631438 80d9e35c<br><br>Message from syslogd@raspberrypi at Jan 13 13:47:09 ...<br> kernel:[10051.090481] 7fe0: 76ee8e80 7ebe2470 76e91690 769e22f0 60000010 0000000b 00000000 00000000<br><br>Message from syslogd@raspberrypi at Jan 13 13:47:09 ...<br> kernel:[10051.143501] Code: 14d13001 24d14001 24d1c001 14c03001 (24c04001)<br></code><br>Backup stops and hfs+ volume become readonly. fsck cant repair it:<br><code><br>pi@raspberrypi:~ $ sudo fsck.hfsplus -f /dev/sda2<br>** /dev/sda2<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>   Invalid leaf record count<br>   (It should be 7736 instead of 7826)<br>** Checking Catalog hierarchy.<br>   Invalid directory item count<br>   (It should be 1928 instead of 1951)<br>   Invalid directory item count<br>   (It should be 1929 instead of 1951)<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 3)<br>** Repairing volume.<br>** Look for links to corrupt files in DamagedFiles directory.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 3)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 3)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 3)<br>** The volume TimeMachine could not be repaired after 3 attempts.<br></code><br>Related issue <a href=\"https://github.com/raspberrypi/linux/issues/690\" rel=\"nofollow ugc noopener\">here</a><br>i experimented with different hdd: 5400rpm, 7200rpm, 3.5\" with dedicated power supply. always same result</p>"
+    },
+    {
+      "id": "4760835234",
+      "parent": null,
+      "created_at": "2020-01-17T18:02:43Z",
+      "author": "Richard",
+      "message_html": "<p>Hi @Gregology,</p><p>Thanks for your great article, it helped a lot for me.<br>I wonder, is it possible to do this with encrypted backups?<br>If yes, do you have any idea how? I've partitioned my external HDD as encrypted hfs+ (500GB) and exfat4 (1500GB) via Disk Utiliy on MacOS Cathalina and I can't find a way how could I mount the hfs+ partition properly. The same thing without the encryption works fine.</p><p>If you have any suggestion, please let us know!</p><p>Kind Regards,<br>Richard</p>"
+    },
+    {
+      "id": "4760842261",
+      "parent": null,
+      "created_at": "2020-01-17T18:08:37Z",
+      "author": "Richard",
+      "message_html": "<p>Hi @Gregology</p><p>Thanks for your great article, it helped a lot for me.<br>I wonder, is it possible to do this with encrypted backups as well?<br>If yes, do you have any idea how? I've partitioned my external HDD as encrypted hfs+ (500GB) and exfat4 (1500GB) via Disk Utility on MacOS Cathalina and I can't find a way how could I mount the hfs+ partition properly.</p><p>If you have any suggestion please let us know!</p><p>Thanks,<br>Richard</p>"
+    },
+    {
+      "id": "4761031525",
+      "parent": "4760835234",
+      "created_at": "2020-01-17T20:47:53Z",
+      "author": "Gregology",
+      "message_html": "<p>As far as I know, the encryption part is done in time machine it's self so there's no need to alter the setup. Select encrypted backup when you create it in Time Machine and it should work</p>"
+    },
+    {
+      "id": "4769033641",
+      "parent": null,
+      "created_at": "2020-01-24T13:15:26Z",
+      "author": "AEL L",
+      "message_html": "<p>Thack you for your good guide for PI TIme Machine!<br>In my case, if shutdown or reboot client device during time machine backing-up (or mounted pi's disk via smb or afp state), pi's Time Machine directory lost its permission and it can't repare with 'fsck.hfsplus -f'.<br>The only solution i can do is wipe disk, then edit new UUID at /etc/fstab.<br>Is there a way to prevent this error if the client reboots while using the network disk?</p>"
+    },
+    {
+      "id": "4772814186",
+      "parent": null,
+      "created_at": "2020-01-27T11:19:49Z",
+      "author": "Vyacheslav B",
+      "message_html": "<p><code># mount | grep med<br>/dev/sda2 on /media/tm type hfsplus (ro,nosuid,nodev,noexec,relatime,umask=22,uid=0,gid=0,nls=utf8,user)<br># fsck -dypr /dev/sda2<br>fsck from util-linux 2.33.1<br>/dev/sda2: starting<br>        Using cacheBlockSize=32K cacheTotalBlock=1024 cacheSize=32768K.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 621)<br>(...)<br>** The volume TimeMachine could not be repaired after 3 attempts.<br>        volume type is pure HFS+<br>        primary MDB is at block 0 0x00<br>        alternate MDB is at block 0 0x00<br>        primary VHB is at block 2 0x02<br>        alternate VHB is at block 1953488894 0x746fdffe<br>        sector size = 512 0x200<br>        VolumeObject flags = 0x07<br>        total sectors for volume = 1953488896 0x746fe000<br>        total sectors for embedded volume = 0 0x00<br>/dev/sda2: status 8, rss 13196, real 8.876084, user 8.747829, sys 0.040081<br></code></p>"
+    },
+    {
+      "id": "4779308360",
+      "parent": null,
+      "created_at": "2020-02-01T09:06:44Z",
+      "author": "Giulio Valente",
+      "message_html": "<p>I am getting this message when I try to connect to the serve \"There are no shares or you are not allowed to access them on the server.\"</p><p>Any suggestion?</p>"
+    },
+    {
+      "id": "4782612941",
+      "parent": null,
+      "created_at": "2020-02-04T03:48:46Z",
+      "author": "Kurt",
+      "message_html": "<p>I got this working the other night on Raspbian Buster with a RPi4. It started backing up my wife's Macbook and got most of the way done before she had to take it with her to work. Now it won't continue the backup. Time Machine appears to be finding the drive because it lists 1.32TB of 1.5TB available. But It says \"None\" for Last Backup and Latest Backup. If I tell it to backup now it says \"Looking for backup disk...\" for a while and then \"preparing backup\" and then back to the summary screen without actually performing the backup. Any ideas?</p>"
+    },
+    {
+      "id": "4788220938",
+      "parent": null,
+      "created_at": "2020-02-08T07:13:30Z",
+      "author": "Stefan Pledl",
+      "message_html": "<p>Fix for read-only after reboot:</p><p>This seems to be, because the device wasn't unmounted.<br>Unmounting sets a flag, which is needed to mount it read-write.<br>I changed the crontab:<br>mount &amp;&amp; unmount &amp;&amp; mount &amp;&amp; other stuff</p><p>@reboot sleep 120 &amp;&amp; mount /media/tm &amp;&amp; sleep 30 &amp;&amp; umount /media/tm &amp;&amp; sleep 60 &amp;&amp; mount /media/tm &amp;&amp; sleep 60 &amp;&amp; service avahi-daemon$</p><p>The sleep times are probably too long, but don't hurt.</p><p>Source for the flag thing:<br><a href=\"https://askubuntu.com/a/927194\" rel=\"nofollow ugc noopener\">https://askubuntu.com/a/927194</a></p>"
+    },
+    {
+      "id": "4791696890",
+      "parent": null,
+      "created_at": "2020-02-11T10:30:27Z",
+      "author": "EdP",
+      "message_html": "<p>Really great guide, got it up and working now and it seems to be pretty smooth.</p><p>I've got a second external drive attached to my PI as well - is it possible to set that up as another time machine at all? Be good to use that to back up other Macs in the house if possible.</p>"
+    },
+    {
+      "id": "4792025446",
+      "parent": "4791696890",
+      "created_at": "2020-02-11T16:16:36Z",
+      "author": "Gregology",
+      "message_html": "<p>You should be able to add multiple Macs to a single time machine even with a single external hard drive. Unless the size of the external hard drive is too small. Otherwise, having multiple external hard drives would be difficult</p>"
+    },
+    {
+      "id": "4814345329",
+      "parent": null,
+      "created_at": "2020-02-28T18:17:49Z",
+      "author": "Tolga Ay",
+      "message_html": "<p>After completing all steps, it wasn't visible. Then I did these:</p><p>To make it not-read-only<br><code>sudo chown pi:pi /media/tm</code></p><p>Avahi is problematic somehow so I stopped it<br><code>sudo service avahi-daemon stop</code></p><p>And also remove <code>start avahi</code> part from crontab, so it becomes</p><p><code>@reboot sleep 30 &amp;&amp; mount /media/tm &amp;&amp; sleep 30 &amp;&amp; umount /media/tm &amp;&amp; sleep 30 &amp;&amp; mount /media/tm &amp;&amp; sleep 30 &amp;&amp; service avahi-daemon start &amp;&amp; service netatalk start</code></p><p>Works fine now, thanks!</p>"
+    },
+    {
+      "id": "4833223949",
+      "parent": "4782612941",
+      "created_at": "2020-03-14T21:36:45Z",
+      "author": "Yann",
+      "message_html": "<p>Same here also! It backup less than a gigabyt and stop just after.<br>Have you fix it ?</p>"
+    },
+    {
+      "id": "4833500828",
+      "parent": "4833223949",
+      "created_at": "2020-03-15T03:22:45Z",
+      "author": "Kurt",
+      "message_html": "<p>No, I have not fixed it. I tried several more times but have given up.</p>"
+    },
+    {
+      "id": "4835895652",
+      "parent": "4779308360",
+      "created_at": "2020-03-17T00:52:47Z",
+      "author": "Jakub",
+      "message_html": "<p>I am facing the same problem. did you solve it anyhow?</p>"
+    },
+    {
+      "id": "4836211995",
+      "parent": null,
+      "created_at": "2020-03-17T09:51:20Z",
+      "author": "Jakub",
+      "message_html": "<p>Hello, when I try to connect to the server, I am getting this message \"There are no shared folders or you are not allowed to access them\". Could you please help me solve it?</p>"
+    },
+    {
+      "id": "4839281459",
+      "parent": null,
+      "created_at": "2020-03-19T15:46:36Z",
+      "author": "Arthur Lutkevichus",
+      "message_html": "<p>After every Raspberry Pi restart backups won't create and <code>sudo fsck.hfsplus -f /dev/sdb2</code> returns</p><p><code><br>** /dev/sdb2<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>Invalid index key<br>(3, 1)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>Invalid index key<br>(3, 1)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>Invalid index key<br>(3, 1)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>Invalid index key<br>(3, 1)<br>** The volume TimeMachine could not be repaired after 3 attempts.</code></p><p>so the only solution is to format disk...</p><p>Any ideas how to fix?</p>"
+    },
+    {
+      "id": "4841036693",
+      "parent": "4839281459",
+      "created_at": "2020-03-20T20:35:09Z",
+      "author": "Eugen",
+      "message_html": "<p>I have the same issue. I'm trying to use active USB hub, but my backup stuck now on 35 Gb</p>"
+    },
+    {
+      "id": "4841071133",
+      "parent": "4814345329",
+      "created_at": "2020-03-20T21:03:04Z",
+      "author": "Eugen",
+      "message_html": "<p>Thanks. Backing up stucked on 35 Gb. I stopped avahi and it has been resumed. Raspberry 4</p>"
+    },
+    {
+      "id": "4845957597",
+      "parent": "4841036693",
+      "created_at": "2020-03-24T16:50:56Z",
+      "author": "Harry O'Halloran",
+      "message_html": "<p>I'm having the same issue so let us know if you figure it out.</p>"
+    },
+    {
+      "id": "4846028200",
+      "parent": "4845957597",
+      "created_at": "2020-03-24T17:38:26Z",
+      "author": "Eugen",
+      "message_html": "<p>No chance, I use Pi4 with LaCie Rugged USB-C 4TB and active USB hub. The only first backup finished success. It stuck each time after that and gone file system to an inconsistent state. I tried to check the filesystem and stop avahi service. The same result-&gt;file system is crashing.</p>"
+    },
+    {
+      "id": "4848003634",
+      "parent": null,
+      "created_at": "2020-03-26T01:24:50Z",
+      "author": "Jeremy Sanchez",
+      "message_html": "<p>Worked like a charm. Thanks for the write up!</p>"
+    },
+    {
+      "id": "4854203689",
+      "parent": null,
+      "created_at": "2020-03-30T19:32:07Z",
+      "author": "Ari Zilnik",
+      "message_html": "<p>Hi @Gregology, thanks for this excellent guide. Two questions which have come up during this process:</p><p>1. I am trying to migrate an external hard drive connected to an AirPort Express to Raspberry Pi. This drive is being used as a time machine backup. How might I set this up without needing to format this drive?</p><p>2. How would I set this up with multiple drives attached to the Raspberry Pi?</p>"
+    },
+    {
+      "id": "4857729785",
+      "parent": "4724510041",
+      "created_at": "2020-04-02T10:16:54Z",
+      "author": "Mark Tatton",
+      "message_html": "<p>Shouldn't this be sda2 given that your instructions assume the disk is sda2 ('this assumes your USB hard drive is sda2')?</p>"
+    },
+    {
+      "id": "4861559125",
+      "parent": null,
+      "created_at": "2020-04-05T05:03:16Z",
+      "author": "Moe Abushawish",
+      "message_html": "<p>Thanks for the great writeup. However, no matter what I did, I kept getting \"Read-only file system\" on my drives (even following the troubleshooting steps). What did help me was following this: <a href=\"https://superuser.com/a/348870\" rel=\"nofollow ugc noopener\">https://superuser.com/a/348870</a>.</p>"
+    },
+    {
+      "id": "4866550612",
+      "parent": "4836211995",
+      "created_at": "2020-04-08T19:22:30Z",
+      "author": "DHall",
+      "message_html": "<p>I'm having the same issue. Help would be greatly appreciated! I've tried a few of the additional steps, such as sudo chown pi:pi /media/tm and stopping avahi.</p>"
+    },
+    {
+      "id": "4869406679",
+      "parent": "4779308360",
+      "created_at": "2020-04-10T20:28:22Z",
+      "author": "Federico",
+      "message_html": "<p>I resolve in this way. This is my /etc/netatalk/afp.conf</p><p>;<br>; Netatalk 3.x configuration file<br>;</p><p>[Global]<br>; Global server settings<br> mimic model = TimeCapsule6,106<br> log level = default:warn<br> log file = /var/log/afpd.log<br> hosts allow = 192.168.1.0/24<br>; [Homes]<br>;basedir regex = /xxxx</p><p>; [My AFP Volume]<br>;path = /path/to/volume</p><p> [TimeMachine]<br> path = /media/pi/TimeMachine<br> time machine = yes</p>"
+    },
+    {
+      "id": "4872251706",
+      "parent": null,
+      "created_at": "2020-04-13T06:15:29Z",
+      "author": "bb147",
+      "message_html": "<p>Followed most of these instructions and I found that using ext4 or xfs is a lot more stable than hfsplus. So if you are having issues with disconnects I'd suggest trying that.</p><p>Only downside is you can't plug the drive into your mac and have it read normally but since I plan on leaving mine connected to the pi there's no difference to me besides it being more stable.</p>"
+    },
+    {
+      "id": "4880139487",
+      "parent": null,
+      "created_at": "2020-04-18T15:15:31Z",
+      "author": "Cristian Gabor",
+      "message_html": "<p>if you're attempting to use it over the internet with a custom port (so not the default 548), you might find out that Time Machine cannot connect to the server. I could connect just fine from Finder, but Time Machine could not authenticate.</p><p>In my case, it was because the keychain entry URL was not taking into account my custom port.<br>Fixing it is as simple as opening Keychain, searching for \"Time Machine\", open the entry and add your own custom port.</p>"
+    },
+    {
+      "id": "4896111694",
+      "parent": null,
+      "created_at": "2020-04-30T17:34:29Z",
+      "author": "Moe Abushawish",
+      "message_html": "<p>Does this eventually stop working for anyone? The backups stopped working, I removed and tried to re-add to the Time Machine but get:</p><p>\"You do not have the necessary read, write and append privileges on the selected network backup disk.\"</p><p>I attempted to restart and remount the drive to no avail.</p><p>I ran `sudo fsck.hfsplus -f /dev/sda2` on the drive but end up getting:</p><p><code><br>** /dev/sda2<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>   Incorrect block count for file 8c3<br>   (It should be 7086 instead of 12494)<br>   Incorrect block count for file 8c5<br>   (It should be 3667 instead of 4435)<br>   Incorrect number of thread records<br>(4, 3)<br>   Invalid leaf record count<br>   (It should be 8861 instead of 8774)<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 453)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>   Incorrect number of thread records<br>(4, 3)<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 453)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>   Incorrect number of thread records<br>(4, 3)<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 453)<br>** Repairing volume.<br>** Rechecking volume.<br>** Checking HFS Plus volume.<br>** Checking Extents Overflow file.<br>** Checking Catalog file.<br>   Incorrect number of thread records<br>(4, 3)<br>** Checking Catalog hierarchy.<br>** Checking Extended Attributes file.<br>   Keys out of order<br>(8, 453)<br>** The volume MBP16TM could not be repaired after 3 attempts.<br></code></p>"
+    },
+    {
+      "id": "4897375996",
+      "parent": null,
+      "created_at": "2020-05-01T17:00:42Z",
+      "author": "Gabriel Magacho",
+      "message_html": "<p>Thank you so much! Just worked fine here. The only thing that I've changed was the sda1 to sda2 in this line: sudo fsck.hfsplus -f /dev/sda1.</p>"
+    },
+    {
+      "id": "4897809003",
+      "parent": "4673366382",
+      "created_at": "2020-05-01T23:09:46Z",
+      "author": "jimborae",
+      "message_html": "<p>Thanks Chris, had the same issue and your reply fixed it for me!</p>"
+    },
+    {
+      "id": "4898594093",
+      "parent": null,
+      "created_at": "2020-05-02T17:07:28Z",
+      "author": "jimborae",
+      "message_html": "<p>So I got it all set up but my Mac Mini sees the 1.3Tb shared Time Machine drive as only 15.3Gb. It's all reporting correct size in the Pi so no idea whats going on.</p>"
+    },
+    {
+      "id": "4898973309",
+      "parent": null,
+      "created_at": "2020-05-02T23:47:34Z",
+      "author": "John",
+      "message_html": "<p>Many thanks for the writeup, Greg.  Everything worked fine!</p><p>In the above instructions, I only had one hiccup.  I created a partition and then when running mkfs.hfsplus, I got the following error: \"partition size not a multiple of 4K\".</p><p>I Googled and found the following:</p><p><a href=\"https://ubuntuforums.org/showthread.php?t=1353163\" rel=\"nofollow ugc noopener\">https://ubuntuforums.org/sh...</a></p><p>which told me that the error appears if (i) the total number of sectors &gt;= 0x40000000 and (ii) the total numebr of sectors is not divisible by 8.</p><p>To fix this, I recreated the partition meeting that second condition (i.e. I adjusted the partition size so that the total number of sectors was divisble by 8) and mkfs.hfsplus then ran fine.</p>"
+    },
+    {
+      "id": "4901784488",
+      "parent": null,
+      "created_at": "2020-05-05T09:02:42Z",
+      "author": "MrTLino",
+      "message_html": "<p>Hi. Is it posible to have two different hard drive connected to the Pi ? Can the Pi manage that...?<br>thanks</p>"
+    },
+    {
+      "id": "4902774968",
+      "parent": null,
+      "created_at": "2020-05-06T00:48:00Z",
+      "author": "sxsw_cancelled",
+      "message_html": "<p>First off, I had many, many problems with netatalk.  Things would back up fine, work for a few days, and then mysteriously stop doing the incremental backup.  The spare.bundle file would get corrupted and then I'd have to trash it.  Switching to Samba fixed this issue.</p><p>However, anytime there is a power failure, the partition gets corrupted.  On remounting, even though I force to be read/write, it always mounts as read-only.  fsck is unable to fix the drive.  Thinking this is a drive enclosure issue, I switched the Amazon Basics one with an Inateck enclosure, one of the highest rated ones on Amazon.  This hasn't helped.</p><p>At this point, I think it's an issue with hfsprogs and running hfs+ on linux.</p><p>Going to trash this and look for other network backup options.</p>"
+    },
+    {
+      "id": "4902778822",
+      "parent": "4872251706",
+      "created_at": "2020-05-06T00:52:31Z",
+      "author": "sxsw_cancelled",
+      "message_html": "<p>Did you have any problems on the Mac side getting it to recognize/use an ext4/xfs drive as a Time Machine capable drive?</p>"
+    },
+    {
+      "id": "4902806409",
+      "parent": "4896111694",
+      "created_at": "2020-05-06T01:24:11Z",
+      "author": "sxsw_cancelled",
+      "message_html": "<p>Yeah, I have the exact same problem.  It only happens when the Pi suddenly shuts down due to a power failure and doesn't unmount cleanly.</p><p>At this point, I'm suspecting it's an hfs+ on linux issue.  I've never been able to run *any* Mac FS on linux reliably, and this might be just another example.</p>"
+    },
+    {
+      "id": "4912841464",
+      "parent": null,
+      "created_at": "2020-05-13T20:26:50Z",
+      "author": "Joey Archer",
+      "message_html": "<p>Worked perfect after setting CHOWN to pi....thank you!!</p>"
+    },
+    {
+      "id": "4927139522",
+      "parent": null,
+      "created_at": "2020-05-25T17:22:22Z",
+      "author": "Augustin Grigorov",
+      "message_html": "<p>After backing up for some time it starts saying \"Waiting to complete first backup\". Not quite sure what the problem is and what can be done. The logs in the console on my Mac show some errors about \"disk could not be found\" and \"failed to unmount\".</p>"
+    },
+    {
+      "id": "4963512126",
+      "parent": null,
+      "created_at": "2020-06-22T08:16:55Z",
+      "author": "Stephen Mulvey",
+      "message_html": "<p>Thanks Greg, I have tried to follow several of these \"how to...\" guides online to get my Pi working as a Time Capsule. But yours is the only one that made sense and worked first time. <br>Excellently written and illustrated.<br>I too had the \"read only\" issue, but your troubleshooting footnote worked perfectly.<br>Thanks, keep up the good work.</p>"
+    },
+    {
+      "id": "4963852521",
+      "parent": null,
+      "created_at": "2020-06-22T15:18:54Z",
+      "author": "Dmitriy Kovalev",
+      "message_html": "<p>Cat someone help me?</p><p>I installed everything using this guide. Time Machine worked well about a week. I rebooted my macbook and everything was ok.</p><p>But not my raspberry pi rebooted and right now backups boesn't work.</p><p>I can connect to raspberry via SSH or via Finder and I can see a folder with my backup, and I can create and delete files and foldere there.</p><p>But when mac doing backup it fails with an error :( \"Backup Failed. Time Machine couldn't back up to \"192.168.0.184\"\"</p><p>Maybe someone saw this before?</p>"
+    },
+    {
+      "id": "4979300265",
+      "parent": null,
+      "created_at": "2020-07-04T15:14:00Z",
+      "author": "Ryan",
+      "message_html": "<p>Great guide! If you're having trouble after rebooting your mac, try this:</p><p></p><blockquote>Go to your home folder ~ and create a folder named Server.  Open the newly created Server folder and make another folder named Drive.<br><br>Then launch Applescript Editor and create a new script like so:<br><br>do shell script \"mount_afp afp://user:password@ip_address/Drive ~/Server/Drive\"<br><br>You will need to enter your particulars here.  Example : \"mount_afp afp://bob:xyz123@192.168.1.100/bob ~/Server/Drive\"<br><br>Save your script as an application.<br><br>Open System Preferences - User &amp; Groups - Login Items.  Drag your script application into the box for automatic login items.  Reboot.<br><br>Your drive should be on your desktop.</blockquote><p></p><p>My path to my time machine had a space in it, so my path needed single quotes to make the script work like so:</p><p>do shell script afp://user:password@ip_address/<b>'Time Machine'</b> ~/Server/Drive</p><p>Credit to <a href=\"https://developer.apple.com/forums/thread/51045\" rel=\"nofollow ugc noopener\">AtariMac</a></p>"
+    },
+    {
+      "id": "4983333345",
+      "parent": null,
+      "created_at": "2020-07-07T21:21:58Z",
+      "author": "Коля Цветомузыка",
+      "message_html": "<p>Hi guys! Blackmagick speed test show me speed 10mbs read/write on my RsPi 3B. Whats yours?</p>"
+    },
+    {
+      "id": "4995127090",
+      "parent": null,
+      "created_at": "2020-07-17T07:59:08Z",
+      "author": "Akshay Salunke",
+      "message_html": "<p>Do you think apt-get install hfsplus would be necessary to read HFS+?</p>"
+    },
+    {
+      "id": "5018937814",
+      "parent": null,
+      "created_at": "2020-08-05T15:17:31Z",
+      "author": "pdnellius",
+      "message_html": "<p>Just an FYI I had to restart after editing the <code>fstab</code> config in order to get the volume to mount. Followed this link: <a href=\"https://www.raspberrypi.org/forums/viewtopic.php?t=7019\" rel=\"nofollow ugc noopener\">https://www.raspberrypi.org...</a></p>"
+    },
+    {
+      "id": "5037075707",
+      "parent": null,
+      "created_at": "2020-08-19T19:41:45Z",
+      "author": "Serge Couture",
+      "message_html": "<p>Great solution!</p><p>It didn't work for me for a while, until I figured it out...</p><p>If you got a firewall installed (my Raspberry PI 4 is not only my Backup server, but also my NextCloud Server, and NextCloud had set ufw up), you got to let tcp/548 open.</p><p>I had to do a:<br><code><br>sudo ufw allow afpovertcp<br></code></p><p>And everything, works like a charm!</p><p>As the disk was already formatted with btrfs, I didn't use the first part (hfsplus stuff) but there's no problem yet!</p>"
+    },
+    {
+      "id": "5065417872",
+      "parent": "4571699394",
+      "created_at": "2020-09-10T18:04:45Z",
+      "author": "funnymataleao",
+      "message_html": "<p>Same issue here with the Raspberry Pi. Don't know how to fix it.</p>"
+    },
+    {
+      "id": "5065432982",
+      "parent": "5037075707",
+      "created_at": "2020-09-10T18:16:16Z",
+      "author": "funnymataleao",
+      "message_html": "<p>It's really help me, thank you so much. This port was closed</p>"
+    },
+    {
+      "id": "5077937091",
+      "parent": null,
+      "created_at": "2020-09-20T11:07:22Z",
+      "author": "olwo",
+      "message_html": "<p>Hello, i still have issues that after a reboot the volumes become read-only and i cannot turn them to r/w back again.  A fsck.hfsplus -f /dev/sdbX did not help as it says all is ok. Two USB-drives are directly connected to the Raspi4. It worked some time and now it doesn't and ii have no idea what changed... can anyone help?</p>"
+    },
+    {
+      "id": "5089552944",
+      "parent": "4902774968",
+      "created_at": "2020-09-29T05:34:03Z",
+      "author": "sxsw_cancelled",
+      "message_html": "<p>Just a followup after doing this for several months.</p><p>Do not follow these instructions.  hfs+ has a long history of problems, and is not POSIX.  AFP is no longer even maintained.  Further, netatalk has always been incredibly flaky.</p><p>If you follow these instructions, it'll work for a little while.  Then your incremental backup will fail, requiring a full backup again.   If you have a power outage on your pi, your partition will get corrupted and no amount of fscking will save you. That's HFS+'s fault.</p><p>There are instructions out there on how to set this up with ext4 and samba.  After a lot of hair pulling and surviving three power failures, ext4/samba is the only way to get a workable setup.</p>"
+    },
+    {
+      "id": "5089554085",
+      "parent": "5077937091",
+      "created_at": "2020-09-29T05:36:20Z",
+      "author": "sxsw_cancelled",
+      "message_html": "<p>That's because this is a really bad way of setting up a Time Machine system on raspberry pi.  It's based on HFS+ and AFP, which are garbage technologies.   I've experienced exactly what you experienced with the read only mount.</p><p>Another blogger wrote instructions on setting this up with ext4 and samba.  After five months of that combo, I can definitely say that is a rock solid.  <a href=\"https://mudge.name/2019/11/12/using-a-raspberry-pi-for-time-machine/\" rel=\"nofollow ugc noopener\">https://mudge.name/2019/11/...</a></p>"
+    },
+    {
+      "id": "5089588338",
+      "parent": "5089554085",
+      "created_at": "2020-09-29T06:46:26Z",
+      "author": "olwo",
+      "message_html": "<p>wow, thank you for this info. I will give it a try - although right now it works with this configuration again ... but i don't feel this is trustworthy...</p>"
+    },
+    {
+      "id": "5090019774",
+      "parent": "5089588338",
+      "created_at": "2020-09-29T15:24:34Z",
+      "author": "sxsw_cancelled",
+      "message_html": "<p>Yep.  Good luck, and I hope you don't have a power outage in the meantime :)</p>"
+    },
+    {
+      "id": "5124811559",
+      "parent": null,
+      "created_at": "2020-10-25T22:26:39Z",
+      "author": "Mehdi",
+      "message_html": "<p>Hi,</p><p>Is there a way to resume backups from a Time Mahcine that was used on USB and now on a pi4 with Ubuntu ?<br>Thanks</p>"
+    },
+    {
+      "id": "5126502785",
+      "parent": null,
+      "created_at": "2020-10-27T09:22:44Z",
+      "author": "Shamasis",
+      "message_html": "<p>Needed a restart at this point \"pi@timemachine:~ $ sudo mount /media/tm\"</p>"
+    },
+    {
+      "id": "5131549029",
+      "parent": null,
+      "created_at": "2020-10-30T21:54:38Z",
+      "author": "JP",
+      "message_html": "<p>Thanks for your tutorial!<br>Pi3B and USB drive are working fine (checked in command line)<br>Disk i mounted on OS X: afp://192.168.1.3</p><p>However, I cannot see the disk in TimeMachine under Big Sur :(</p>"
+    },
+    {
+      "id": "5131559396",
+      "parent": "5131549029",
+      "created_at": "2020-10-30T22:03:16Z",
+      "author": "JP",
+      "message_html": "<p>Working when forcing avahi to stop from the crontab:</p><p>@reboot sleep 30 &amp;&amp; mount /media/tm &amp;&amp; sleep 30 &amp;&amp; umount /media/tm &amp;&amp; sleep 30 &amp;&amp; mount /media/tm &amp;&amp; sleep 30 &amp;&amp; service avahi-daemon stop &amp;&amp; service netatalk start</p>"
+    },
+    {
+      "id": "5142257776",
+      "parent": null,
+      "created_at": "2020-11-07T19:31:40Z",
+      "author": "Devon Bisaillon",
+      "message_html": "<p>I'm looking to have multiple computers by different users on my time machine backup pi, and I have different users set up for my pi. However when I try to set up a new time machine hard drive with credentials other that pi user, my Mac won't connect to the time machine server. Any support would be awesome.</p>"
+    },
+    {
+      "id": "5144227572",
+      "parent": null,
+      "created_at": "2020-11-09T07:04:51Z",
+      "author": "Mike Lloyd",
+      "message_html": "<p>Thanks for the great write up. I followed your instructions except that I created two time machine partitions, 800 GB and 400 GB. I can connect to both drives on my Mac but they only have 53.1 GB of 62.7 GB available. They were partitioned using <code>fdisk</code>.</p>"
+    },
+    {
+      "id": "5148404060",
+      "parent": null,
+      "created_at": "2020-11-12T07:09:07Z",
+      "author": "Mike Lloyd",
+      "message_html": "<p>If you're trying to partition a drive for this, it may be easier to plug the drive into your Mac and use Disk Utility. I had nothing but difficulty trying to use <code>fdisk</code> and <code>parted</code>. However, you'll have to disable journaling to prevent the disk from being read only by Linux (even with the troubleshooting steps above.) I followed the steps <a href=\"https://forums.macrumors.com/threads/how-to-disable-journaling.373067/?post=16477563#post-16477563\" rel=\"nofollow ugc noopener\">here</a>.</p><p>1. Launch Disk Utility, select the partition in the sidebar from which you wish to remove Journaling.</p><p>2. Get Info on this partition (File &gt; Get Info or Command-i)</p><p>3. Note the Disk Identifier value, of the type diskXsY, where X and Y are numbers</p><p>4. Now, unmount this partition by clicking the Unmount button in the toolbar</p><p>5. Launch Terminal, and type the following:<br>   <code>sudo diskutil disableJournal force diskXsY</code><br>   Replace diskXsY with the value you obtained in (3), then hit Enter.</p><p>6. Authenticate with the login password of the Admin user you're using -<br> NB: nothing will appear as you type the password: this is normal.</p><p>7. You may receive the following error message:<br>  </p><blockquote>An error occurred journaling the file system: The underlying task reported failure on exit (-69860)</blockquote><p> Ignore it.</p><p>8. Safely eject the whole disk containing the partition you just disabled journaling on, and then re-attach it and mount the partition you just modified.</p>"
+    },
+    {
+      "id": "5172171255",
+      "parent": "5018937814",
+      "created_at": "2020-11-30T23:17:08Z",
+      "author": "Jonas Wiebe",
+      "message_html": "<p>Thanks, I thought I was stupid for a second...</p>"
+    },
+    {
+      "id": "5221085330",
+      "parent": "4857729785",
+      "created_at": "2021-01-10T14:10:47Z",
+      "author": "Alessandro Marengo",
+      "message_html": "<p>Can I do all this on /dev/sda2 or not?</p>"
+    },
+    {
+      "id": "5221154784",
+      "parent": "4814345329",
+      "created_at": "2021-01-10T15:17:33Z",
+      "author": "Alessandro Marengo",
+      "message_html": "<p>Maybe you meant to get rid of \"&amp;&amp; service avahi-daemon start\" instead of including it, right?</p>"
+    },
+    {
+      "id": "5221158623",
+      "parent": "5221154784",
+      "created_at": "2021-01-10T15:20:55Z",
+      "author": "Tolga Ay",
+      "message_html": "<p>Seems so, yes.</p>"
+    },
+    {
+      "id": "5221345026",
+      "parent": null,
+      "created_at": "2021-01-10T17:51:46Z",
+      "author": "Alessandro Marengo",
+      "message_html": "<p>Hi. Thanks for your guide.<br>I tried it several times unsuccessfully, though.<br>I always get the read-only issue, plus... I only see TimeMachine on raspberry.local, not a assigned-ip one. <a href=\"https://uploads.disquscdn.com/images/d1dbe527f78be600ce7144e2daf0700fb129a45373b540fe38bde267cfcc52f2.png\" rel=\"nofollow ugc noopener\">https://uploads.disquscdn.c...</a>  <a href=\"https://uploads.disquscdn.com/images/0404614218c950831aa0cfb0c9385fc9ee818e19fda61716de169e6c2b31caa2.png\" rel=\"nofollow ugc noopener\">https://uploads.disquscdn.c...</a> <br>Plus, there have been times in which I got access to an assigned-ip disk, but Time Machine couldn't find it in the end.<br>How can I fix this?</p>"
+    },
+    {
+      "id": "5243612691",
+      "parent": null,
+      "created_at": "2021-01-27T10:14:16Z",
+      "author": "Lucas",
+      "message_html": "<p>Thank you for this tutorial. I use a RasPi 4 with the latest Raspberry OS and had trouble getting the TimeMachine to work in Catalina - the AFP-protocol is shaky with energy loss and speed wasnt great. <br><b>I ended up switching to SNB</b>, which is apparently the new apple-Standard and faster than AFP. I used <a href=\"https://mudge.name/2019/11/12/using-a-raspberry-pi-for-time-machine\" rel=\"nofollow ugc noopener\">this tutorial </a>to set it up.<br>However, under Samba I couldnt add the share to TimeMachine, due to the network-drive not meeting requirements (error-message in German, roughly translated). Took me some hours to figure out that the VFS-Service (resp. vfs objects) was the culprit causing the problem. Had to install them separately (SMB does not include them) (<a href=\"https://zoomadmin.com/HowToInstall/UbuntuPackage/samba-vfs-modules\" rel=\"nofollow ugc noopener\">hint here</a>), optimized my SMB-config for my Mac (<a href=\"https://www.thedigitalpictureframe.com/installing-samba-on-your-raspberry-pi-buster-and-optimizing-it-for-macos-computers/\" rel=\"nofollow ugc noopener\">hint here</a>). Now it works!</p>"
+    },
+    {
+      "id": "5316209231",
+      "parent": "4266137577",
+      "created_at": "2021-03-24T22:17:50Z",
+      "author": "Quadari",
+      "message_html": "<p>I am having (I think) the same problem as Andreas.  I can log into my disk in the Finder, but the disk doesn't show up in the Time Machine preferences.</p><p>My /etc/avahi/services/ folder is completely empty on my Raspberry Pi.  Not sure what to do now!  Thanks!</p>"
+    },
+    {
+      "id": "5316419916",
+      "parent": "5316209231",
+      "created_at": "2021-03-25T02:08:11Z",
+      "author": "Quadari",
+      "message_html": "<p>Writing to say that I figured it out, and putting it here in case others are googling.  It was a permissions issue, as addressed by Gregology above.</p><p>If you run <br><code>sudo chown pi:pi /media/tm</code><br>then it will work!</p><p>As a separate note, you can also create a separate user if you don't want to have the same user for the time machine as your root Raspberry Pi user.</p><p>For example, if you want a user called 'timemachine' then do:<br><code>sudo adduser timemachine</code></p><p>Then when you 'chown' the /media/tm directory, just chown it to 'timemachine:' :<br><code>sudo chown timemachine: /media/tm </code></p>"
+    },
+    {
+      "id": "5328395594",
+      "parent": null,
+      "created_at": "2021-04-03T01:03:15Z",
+      "author": "Adam",
+      "message_html": "<p>I need a bit of advice.  After I edit 'fstab' and reboot I go to mount /media/tm and get this error \"Error mounting system-managed device /dev/sdb2: wrong fs type, bad option, bad superblock on /dev/sdb2, missing codepage or helper program, or other error\".  Any ideas?  I went back through and retried everything a couple times.  The error is consistent.</p>"
+    },
+    {
+      "id": "5368302820",
+      "parent": null,
+      "created_at": "2021-05-02T23:09:38Z",
+      "author": "goncami",
+      "message_html": "<p>Probelm: Read-only file system</p><p>Solution: sudo mount -t hfsplus -o remount,force,rw /dev/sdx# /mount/point</p><p>by:<br> <a href=\"https://superuser.com/questions/84446/how-to-mount-a-hfs-partition-in-ubuntu-as-read-write/#365270\" rel=\"nofollow ugc noopener\">https://superuser.com/quest...</a></p>"
+    },
+    {
+      "id": "5405224923",
+      "parent": "5018937814",
+      "created_at": "2021-06-02T06:14:22Z",
+      "author": "Chris Smith",
+      "message_html": "<p>Same. After running thru the tutorial, could not connect my iMac to the Pi 4 but rebooting the Pi fixed it. <br>@Gregology  Adding a \"reboot\" step at the end of the tutorial would be a good idea.</p>"
+    },
+    {
+      "id": "5406649066",
+      "parent": null,
+      "created_at": "2021-06-03T10:53:08Z",
+      "author": "Florian",
+      "message_html": "<p>Hello and Thanks for the Great Instruction.<br>I connected a 320GB Drive. But the TimeMachine Folder on it is only 59GB big.<br>How do I make the Folder bigger?<br>Thank you</p>"
+    },
+    {
+      "id": "5407265131",
+      "parent": "5405224923",
+      "created_at": "2021-06-03T20:23:36Z",
+      "author": "Gregology",
+      "message_html": "<p>Cheers Team, I have added the additional reboot pi stage. Thanks for the feedback and let me know if there are any other bugs</p>"
+    },
+    {
+      "id": "5408701658",
+      "parent": null,
+      "created_at": "2021-06-05T00:54:12Z",
+      "author": "Chris Smith",
+      "message_html": "<p>I had problems too with the drive kicking into read only mode however I discovered my 4 TB hard drive was actually corrupted :-(. Worth checking the SMART on the drive if possible to avoid chasing the wrong problem or plugging directly into Mac and checking with disk utility first aid.</p>"
+    },
+    {
+      "id": "5450186846",
+      "parent": null,
+      "created_at": "2021-07-10T00:02:04Z",
+      "author": "Martin",
+      "message_html": "<p>This article made it possible to backup successfully for quite a while. However, since upgrading to Big Sur 11.4, things broke. Originally to make it work, I had to chown the user of the time machine to pi:pi as listed in the trouble shooting section. Now suddenly, Time machine was complaining that it couldn't write to the backup drive. In an attempt to fix it, I removed the drive from TM and added it back in. Unfortunately, the Mac now complains (after logging in):<br>You do not have the necessary read, write and append privileges on the selected network backup disk. Please connect as a different user or contact your network administrator.</p><p>I checked on the raspberry pie for permissions<br>drwxr-xr-x 1 pi   pi      5 Jul  9 12:09  .<br>drwxr-xr-x 3 root root 4096 Mar 14 14:50  ..<br>drwx--S--- 1 pi   pi     11 Jul  9 12:08 'myMac.sparsebundle'<br>-rw-r--r-- 1 pi   pi   8196 Mar 14 15:30  .DS_Store</p><p>and reran chown... as well as fsck.fsplus... commands without any change.<br>I also updated the login in the keychain to allow access by all apps.</p><p>Any other idea why permissions are gone?</p>"
+    },
+    {
+      "id": "5553152711",
+      "parent": null,
+      "created_at": "2021-09-29T20:21:44Z",
+      "author": "Bernie",
+      "message_html": "<p>I just completed this project with my Raspberry Pi3 (model B).  I'm quite new to these projects and would like to know if the problem of a power failure, discussed in comments years ago, will still corrupt my backup disk.   Is there anything I can do to prevent that?</p><p>I would like to stay with HFS+ format because in the event of an evacuation (California fires!) I will grab the backup disk but may not have any networking capabilities to restore things easily should that be necessary.</p>"
+    },
+    {
+      "id": "5601778611",
+      "parent": null,
+      "created_at": "2021-11-09T02:25:54Z",
+      "author": "lecoyote",
+      "message_html": "<p>I've had big performance problems with my iMac (running 10.13.6 with 2.5 TB on 2 drives) backing up to a Raspberry Pi 4 (4GB, USB3 drives) via ethernet. It would take about 1 month to complete the first backup. I've tried changing the time machine's process priority on the iMac (with <code>sudo sysctl debug.lowpri_throttle_enabled=0<br></code>), but it didn't change much, if anything.</p><p>The CPU usage of <i>afpd</i> on the Pi would read 100% for about 30 sec and then send a little chunk of data, peg at 100% again for 30sec, send a little chunk of data and so on. It looked like it was buffering too much data before wirting to disk so I played with the VM settings and found a big improvement:</p><p><code>sudo sysctl -w vm.dirty_background_ratio=1<br>sudo sysctl -w vm.dirty_background_bytes=5<br>sudo sysctl -w vm.dirty_expire_centisecs=25</code></p><p>Using these settings, the cycle on which <i>afpd</i> writes to disk changed to about once per 5 secs, so a full 2TB backup took only 2 days instead of more than a month. I'm not sure which of the 3 settings did the trick, though.</p>"
+    },
+    {
+      "id": "5606998355",
+      "parent": null,
+      "created_at": "2021-11-13T13:35:46Z",
+      "author": "Sam",
+      "message_html": "<p>Thanks !!! this works great after a bit of messing around. Initially the Time machine drive didn't appear in time machine preferences, but after changing the permissions with chown it appeared. Legend.</p>"
+    },
+    {
+      "id": "5999667814",
+      "parent": "4872251706",
+      "created_at": "2022-09-30T01:13:46Z",
+      "author": "Jesse James Johnson",
+      "message_html": "<p>Thanks! I came to the comments to confirm if this was possible before starting the process. Makes sense that hfsplus doesn't have good support under pi/arm/deb.</p>"
+    },
+    {
+      "id": "6526154036",
+      "parent": null,
+      "created_at": "2024-08-12T19:32:24Z",
+      "author": "Niko Tesla",
+      "message_html": "<p><code>sudo apt-get install netatalk<br>Reading package lists... Done<br>Building dependency tree... Done<br>Reading state information... Done<br></code><code><b>Package netatalk is not available</b></code><code>, but is referred to by another package.<br>This may mean that the package is missing, has been obsoleted, or<br>is only available from another source<br><br>do you have a solution? thks.</code></p>"
+    },
+    {
+      "id": "6526356269",
+      "parent": "6526154036",
+      "created_at": "2024-08-13T01:19:18Z",
+      "author": "Gregology",
+      "message_html": "<p>I'm sorry, I'm no longer maintaining this but if you work it out I'm happy to update this post.</p>"
+    },
+    {
+      "id": "6669375612",
+      "parent": null,
+      "created_at": "2025-03-13T13:25:40Z",
+      "author": "Alessandro Marengo",
+      "message_html": "<p>Everything running good and smooth even on Debian Bookworm and Netatalk 4.1.2 ;)</p>"
+    },
+    {
+      "id": "6669567534",
+      "parent": "6669375612",
+      "created_at": "2025-03-13T18:20:49Z",
+      "author": "Gregology",
+      "message_html": "<p>Cheers! Thanks for letting my and other folks know :)</p>"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "url": "/2011/08/chocolate-space-souffle/",
+  "source": "disqus",
+  "disqus_threads": [
+    {
+      "id": "4307941835",
+      "link": "http://gregology.net/2011/08/chocolate-space-souffle/"
+    }
+  ],
+  "comments": [
+    {
+      "id": "2352794042",
+      "parent": null,
+      "created_at": "2011-10-09T06:13:24Z",
+      "author": "Ed",
+      "message_html": "<p>Nice renderings, bro. ;-) What software are you using?</p>"
+    },
+    {
+      "id": "2352794048",
+      "parent": "2352794042",
+      "created_at": "2011-10-09T11:53:43Z",
+      "author": "Greg",
+      "message_html": "<p>Thanks mate but it's all a ruse, the bottom photo is actually an untouched image of a malteser on a glass table and I layered that image on top of some high school science project with Gimp :)</p>"
+    }
+  ]
+}

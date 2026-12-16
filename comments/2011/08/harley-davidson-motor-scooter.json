@@ -1,0 +1,26 @@
+{
+  "url": "/2011/08/harley-davidson-motor-scooter/",
+  "source": "disqus",
+  "disqus_threads": [
+    {
+      "id": "4307941832",
+      "link": "http://gregology.net/2011/08/harley-davidson-motor-scooter/"
+    }
+  ],
+  "comments": [
+    {
+      "id": "2352794046",
+      "parent": null,
+      "created_at": "2011-08-08T05:49:00Z",
+      "author": "Dee Scarano",
+      "message_html": "<p>Did you know that Harley Davidson actually did release a scooter for a few years in the 60's?</p><p>It was called the \"Harley Davidson Topper\": <a href=\"http://classic-motorbikes.net/gallery~Harley-Davidson-Topper\" rel=\"nofollow ugc noopener\">http://classic-motorbikes.n...</a></p>"
+    },
+    {
+      "id": "2352794113",
+      "parent": "2352794046",
+      "created_at": "2011-08-08T06:43:46Z",
+      "author": "Greg",
+      "message_html": "<p>That's awesome! You can even get a side car Harley scooter, I think that's next weekends project :)</p>"
+    }
+  ]
+}
