@@ -16,15 +16,12 @@ GEM
     ffi (1.17.3-x86_64-darwin)
     ffi (1.17.3-x86_64-linux-gnu)
     forwardable-extended (2.6.0)
-    google-protobuf (4.33.5-arm64-darwin)
-      bigdecimal
-      rake (>= 13)
-    google-protobuf (4.33.5-x86_64-darwin)
-      bigdecimal
-      rake (>= 13)
-    google-protobuf (4.33.5-x86_64-linux-gnu)
-      bigdecimal
-      rake (>= 13)
+    google-protobuf (4.37.0-arm64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.0-x86_64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.0-x86_64-linux-gnu)
+      rake (~> 13.3)
     http_parser.rb (0.8.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
@@ -103,6 +100,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  bigdecimal
   jekyll (~> 4.4)
   jekyll-redirect-from (~> 0.16)
   jekyll-seo-tag (~> 2.8)
