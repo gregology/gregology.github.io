@@ -8,7 +8,11 @@
 {% endif %}
 
 {% if internal %}
-  {% capture linkurl %}{{ site.baseurl }}/{{ include.link[1] }}{% endcapture %}
+  {% comment %} A trailing slash, so the click doesn't wait on GitHub Pages' redirect to it {% endcomment %}
+  {% assign path = include.link[1] %}
+  {% assign last = path | slice: -1 %}
+  {% unless last == '/' or path contains '.' or path contains '#' %}{% assign path = path | append: '/' %}{% endunless %}
+  {% capture linkurl %}{{ site.baseurl }}/{{ path }}{% endcapture %}
 {% else %}
   {% capture linkurl %}{{ include.link[1] }}{% endcapture %}
 {% endif %}
