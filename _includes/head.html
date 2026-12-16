@@ -7,7 +7,9 @@
   {% if page.charts %}<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>{% endif %}
 
   {% if page.chart %}
-  <script src="/js/Chart.bundle.min.js"></script>
+  <!-- Chart.js 4.6.3, chartjs-adapter-date-fns 3.0.0 (time axes) and chartjs-plugin-annotation 3.1.0 -->
+  <script src="/js/chart.umd.min.js"></script>
+  <script src="/js/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script src="/js/chartjs-plugin-annotation.min.js"></script>
   {% endif %}
 
