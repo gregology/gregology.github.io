@@ -1,0 +1,6 @@
+# Disqus threads whose link no longer leads to the page, read by script/import_disqus.rb.
+# Old link or path: the page's path now.
+/2010/06/sting-instrument/: /2010/06/string-instrument/
+/reference/phlem/: /reference/phlegm/
+/about/conspiracies/: /reference/conspiracies/
+/projects/pirate-translator/genarrsis/: /reference/genarrsis/

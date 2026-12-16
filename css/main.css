@@ -190,14 +190,63 @@ img {
   max-width: 100%;
 }
 
-.disqus-comments {
+/* --- Comments (_includes/comments.html) --- */
+
+.comments-heading {
   margin-top: 30px;
+  font-size: 1.5rem;
 }
 
 @media only screen and (min-width: 768px) {
-  .disqus-comments {
+  .comments-heading {
     margin-top: 40px;
   }
+}
+
+.comment-list {
+  list-style: none;
+  padding: 0;
+}
+
+.comment {
+  border-top: 1px solid #eee;
+  padding: 15px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.comment-depth-1 { margin-left: 1.5rem; }
+.comment-depth-2 { margin-left: 3rem; }
+.comment-depth-3 { margin-left: 4.5rem; }
+
+@media only screen and (max-width: 767px) {
+  .comment-depth-1 { margin-left: 0.75rem; }
+  .comment-depth-2 { margin-left: 1.5rem; }
+  .comment-depth-3 { margin-left: 2.25rem; }
+}
+
+.comment-meta {
+  margin: 0 0 5px;
+  font-family: 'Open Sans', 'Open Sans fallback', sans-serif;
+  font-size: 14px;
+}
+
+.comment-author {
+  font-weight: 700;
+}
+
+.comment-date {
+  color: #808080;
+  margin-left: 0.5em;
+}
+
+.comment-body p,
+.comment-deleted {
+  margin: 0 0 15px;
+}
+
+.comment-deleted {
+  color: #808080;
+  font-style: italic;
 }
 
 /* --- Navbar --- */

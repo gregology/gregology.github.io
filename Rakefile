@@ -162,3 +162,12 @@ desc 'sign every post and signed page again'
 task :resign do
   sh 'script/sign_content.sh --resign'
 end
+
+
+namespace :comments do
+  desc 'import comments from a Disqus export: rake "comments:import[path/to/export.xml.gz]"'
+  task :import, [:export] do |_, args|
+    abort 'Usage: rake "comments:import[path/to/export.xml.gz]"' unless args[:export]
+    ruby 'script/import_disqus.rb', args[:export], *args.extras
+  end
+end

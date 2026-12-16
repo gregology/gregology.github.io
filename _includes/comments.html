@@ -1,0 +1,30 @@
+{% comment %}
+Comments imported from Disqus, rendered at build time from page.archived_comments
+(_plugins/archived_comments.rb). The section is also where newer comments can be added:
+data-thread is the page's path, and data-archive the JSON file these were rendered from.
+`comments: False` in front matter hides the section.
+{% endcomment %}
+{% unless page.comments == false %}
+{% if page.comments or page.archived_comment_count > 0 %}
+<section class="comments" id="comments" data-thread="{{ page.url }}"{% if page.archived_comments_url %} data-archive="{{ page.archived_comments_url }}"{% endif %}>
+  {% if page.archived_comments.size > 0 %}
+  <h2 class="comments-heading">{{ page.archived_comment_count }} {% if page.archived_comment_count == 1 %}comment{% else %}comments{% endif %}</h2>
+  <ol class="comment-list">
+    {% for comment in page.archived_comments %}
+    <li class="comment comment-depth-{{ comment.depth }}" id="comment-{{ comment.id }}">
+      {% if comment.deleted %}
+      <p class="comment-deleted">This comment was deleted.</p>
+      {% else %}
+      <p class="comment-meta">
+        <span class="comment-author">{{ comment.author | escape }}</span>
+        <a class="comment-date" href="#comment-{{ comment.id }}"><time datetime="{{ comment.created_at }}">{{ comment.created_at | date: "%-d %B %Y" }}</time></a>
+      </p>
+      <div class="comment-body">{{ comment.message_html }}</div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>
+{% endif %}
+{% endunless %}

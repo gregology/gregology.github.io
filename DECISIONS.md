@@ -40,13 +40,28 @@ The costs: without JavaScript the page is plain headings with no clock, and the 
 
 ## Comments, videos and icons load only what a reader uses
 
-A post with a video loaded about 2 MB of third-party script before the reader scrolled or clicked anything: Disqus and the trackers it brings, YouTube's player, and Font Awesome's 1.5 MB script, which drew 17 icons.
+A post with a video loaded about 2 MB of third-party script before the reader scrolled or clicked anything: Disqus and the trackers it brings, YouTube's player, and Font Awesome's 1.5 MB script, which drew 17 icons. Disqus has since been removed (see the next section).
 
-- Disqus loads once the page has finished loading and the reader is within 400px of the comments, or straight away for a link to a comment (`_includes/disqus.html`). A "Show comments" button was rejected so comments still appear without a click. A short post still loads Disqus, but only after the page has loaded.
 - A YouTube video is its thumbnail with a play button until it's clicked (`_includes/youtube_player.html`, `js/youtube-player.js`). Without JavaScript the thumbnail links to the video on YouTube.
 - Icons are inline SVGs from `_data/icons.yml`, copied from Font Awesome Free. The footer's icons draw the same shapes Font Awesome layered, and render pixel-identical. A new icon needs its width and path copied from Font Awesome into that file.
 - Google Fonts load with `display=swap`, so text shows in a fallback font until the web font arrives instead of being hidden for up to 3 seconds. Self-hosting the fonts would avoid the swap but was rejected: GitHub Pages caches every file for 10 minutes, while Google caches font files for a year.
 - The fallback fonts are Times New Roman and Arial, stretched to the width and line height of Lora and Open Sans (the "fallback" faces at the top of `css/main.css`). Unstretched, Lora is 14% wider than Times New Roman, so paragraphs rewrapped when it arrived and the page jumped. A new weight of either font needs its own fallback face, measured the same way.
+
+## Disqus comments are archived as JSON and rendered at build time
+
+Disqus's ads are terrible now so I'm getting rid of it. I use ad blockers so I had no idea how bad it is. There are loads of AI slop ads on my site.
+
+Disqus comments were exported and converted by `script/import_disqus.rb` (`rake "comments:import[export.xml.gz]"`) into one file per page, at the page's path under `comments/`: `/compass/` has `comments/compass.json`. `_plugins/archived_comments.rb` reads a page's file at build time and `_includes/comments.html` renders it, replies indented under the comment they answer, oldest first.
+
+- Comments are part of the page's HTML, so they show without JavaScript, with no extra request, and in prerendered pages. Fetching the JSON in the browser was rejected for those reasons.
+- The JSON files are also published at the same paths (`/comments/compass.json`), and the comments section carries `data-thread` (the page's path) and `data-archive` (its file), so a comment service can add newer comments after the archived ones.
+- Each comment keeps its Disqus id, and its element is `id="comment-<id>"`, the anchor Disqus used, so old links to a comment still land on it. Newer comments need ids that can't collide with Disqus's, which are all numbers.
+- Disqus stores comments as HTML. Only formatting tags and http(s)/mailto links are kept, both when importing and again when building, so a hand-edited file can't add script. Links Disqus routed through `disq.us` to count clicks point straight at their target again.
+- Spam isn't imported. A deleted comment is kept only when it has replies, as "This comment was deleted.", without its author or text. Commenters' email and IP addresses are never written, if an export includes them. Avatars and Disqus profile links are left out, because both loaded from Disqus.
+- A thread is matched to a page by its link's path on gregology.net or gregology.github.io, including old paths in a page's `redirect_from`. Old links that no longer lead to their page are mapped in `script/disqus_url_map.yml` rather than by adding `redirect_from`, which would mean re-signing the posts. The import lists threads it still couldn't match, with how many comments each has.
+- The December 2026 export had 598 comments on 69 pages, after 9 spam and 1,111 deleted comments (spam removed by hand, mostly 2013 to 2015). 29 comments, on 12 pages that no longer exist, such as the YOURLS script and the Kitten Cannon, are left out; the export itself isn't in the repo.
+- Comments carried into Disqus from WordPress had their character references escaped twice (`don&amp;#8217t`); the import restores them. Disqus mentions (`@username:disqus`) become `@` and the commenter's display name.
+- `comments: False` in front matter hides a page's comments, archived ones included.
 
 ## Pages are loaded before they are clicked
 
