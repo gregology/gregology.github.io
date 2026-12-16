@@ -47,11 +47,6 @@ author:
   life_expectancy_source: https://www.sunlife.ca/ca/Tools+and+Resources/Tools+and+Calculators/Life+expectancy+calculator?vgnLocale=en_CA
   dob: "1983-05-03T06:05:00.000+01:00"
 
-share-links-active:
-  twitter: true
-  facebook: true
-  linkedin: true
-
 url-pretty: "Gregology.net"
 
 excerpt_length: 50
@@ -75,7 +70,6 @@ defaults:
     values:
       layout: "post"
       comments: true
-      social-share: true
       clippy_help: false
   -
     scope:
