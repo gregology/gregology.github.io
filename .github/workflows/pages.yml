@@ -49,7 +49,7 @@ jobs:
           path: _tools/reduce/.cache
           key: reduce-${{ hashFiles('_tools/reduce/reduce.mjs', '_tools/reduce/package-lock.json') }}
 
-      - name: Shrink fonts, CSS and JavaScript
+      - name: Shrink fonts, CSS, JavaScript and HTML
         run: |
           npm ci --prefix _tools/reduce --no-audit --no-fund
           node _tools/reduce/reduce.mjs _site
