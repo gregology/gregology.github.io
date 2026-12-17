@@ -36,11 +36,19 @@
       });
     });
 
-    // Make each nested menu at least as wide as the longest word in its links
+    // Make each nested menu at least as wide as the longest word in its links. Measured again
+    // whenever web fonts finish loading, as the words are usually first measured in a fallback font.
     var menus = mainNavbar.querySelectorAll('.navlinks-container');
     var list = mainNavbar.querySelector('ul');
     if (menus.length === 0 || !list) { return; }
 
+    sizeMenus(menus, list);
+    if (document.fonts) {
+      document.fonts.addEventListener('loadingdone', function () { sizeMenus(menus, list); });
+    }
+  }
+
+  function sizeMenus(menus, list) {
     // Measured hidden but laid out, as jQuery's width() did for an element with display: none
     var fakeMenu = document.createElement('li');
     fakeMenu.className = 'fake-menu';
