@@ -1548,15 +1548,19 @@ load._getAgentDfd = function _getAgentDfd (name) {
 };
 
 /***
- * Set clippy.load.version (e.g. the site's build time) and every file an agent
- * fetches gets ?v=<version>, so a deploy never mixes cached files from an older
- * build with new ones.
+ * Every file an agent fetches gets ?v=<version>, so a deploy never mixes cached
+ * files from an older build with new ones. clippy.load.versions maps a file's
+ * URL to its own version (e.g. a hash of its contents), so it only changes when
+ * the file does; a file not in it gets clippy.load.version (e.g. the site's
+ * build time).
  */
 load.version = '';
+load.versions = {};
 
 load._url = function _url (src) {
-    if (!load.version) { return src; }
-    return src + (src.indexOf('?') === -1 ? '?' : '&') + 'v=' + encodeURIComponent(load.version);
+    var version = load.versions[src] || load.version;
+    if (!version) { return src; }
+    return src + (src.indexOf('?') === -1 ? '?' : '&') + 'v=' + encodeURIComponent(version);
 };
 
 load._images = {};

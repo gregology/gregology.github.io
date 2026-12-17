@@ -5,7 +5,7 @@ require 'set'
 # Gives each <img> in the built HTML what a browser needs to load it quickly:
 #
 # - srcset and sizes pointing at the WebP copies in img/sized/, so a phone gets a
-#   400 or 800 px copy instead of a 4 MB original. The copies and their sizes are
+#   400 or 800 px copy instead of a 4 MB original. A sizes the <img> already has is kept. The copies and their sizes are
 #   listed in _data/images.json, which `rake images` (_tools/images/optimize.py) writes.
 # - width and height, so the page doesn't jump as images arrive. A percentage
 #   width moves into a style, where it still sets the display size.
@@ -85,10 +85,11 @@ module ResponsiveImages
       fallback = srcset.select { |sw, _| sw <= 800 }.last || srcset.first
       attrs['src'] = fallback[1]
       attrs['srcset'] = srcset.map { |sw, path| "#{path} #{sw}w" }.join(', ')
-      attrs['sizes'] = sizes(shown, percent)
+      attrs['sizes'] ||= sizes(shown, percent)
     end
 
-    # How wide the image is shown, for the browser to pick a copy before layout.
+    # How wide the image is shown, for the browser to pick a copy before layout. An <img> that
+    # sets its own sizes keeps them: the navbar avatar's width comes from CSS, not its attributes.
     def sizes(shown, percent)
       if shown && shown < COLUMN.first[1]
         "(max-width: #{shown + GUTTER}px) calc(100vw - #{GUTTER}px), #{shown}px"

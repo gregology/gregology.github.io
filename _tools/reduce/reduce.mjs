@@ -17,8 +17,13 @@
 //    can't be worked out by reading the site, so these lists are kept by hand.
 // 3. The site's own scripts in js/ are minified.
 // 4. CSS: rules no page or script uses are removed, then every stylesheet is minified.
-// 5. HTML: every page is minified. This comes last, as the steps before read the pages as built.
+// 5. Office Assistant: each page that loads it gets a hash of each of its files, so a returning
+//    reader's browser only downloads the ones that changed. See versionAssistant.
+// 6. HTML: every page is minified. This comes after the steps that read the pages as built.
+// 7. Stylesheets are copied into each page that links to them, so it can be drawn without
+//    waiting for them. See inlineStyles.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -247,6 +252,40 @@ async function reduceStyles() {
   console.log(`CSS: unused rules removed from ${purged.length} stylesheets, and ${stylesheets.length} minified`);
 }
 
+/**************************** Office Assistant ************************************/
+
+// The Office Assistant's files are fetched with ?v=<version> (_includes/clippy.html, js/clippy.js),
+// so a deploy never mixes cached files from two builds. The build writes the build time as that
+// version, which made every deploy send a returning reader all of them again, about 330 KB with
+// Clippy's sprite sheet. Here each file gets a hash of its deployed bytes instead, in the page's
+// CLIPPY_PAGE.versions, so it only changes when the file does. It runs after the scripts and CSS
+// are reduced, as those change the bytes.
+const ASSISTANT_FILES = ['js/jquery.min.js', 'js/clippy.js', 'js/office-assistant.js', 'css/clippy.css'];
+const VERSIONS_PLACEHOLDER = 'versions: {},';
+
+function versionAssistant() {
+  const assistant = [...ASSISTANT_FILES.map(file => inSite(file)), ...files(inSite('agents'), () => true)];
+  const versions = {};
+  for (const file of assistant.sort()) {
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('base64url').slice(0, 10);
+    versions['/' + path.relative(site, file).split(path.sep).join('/')] = hash;
+  }
+  const json = JSON.stringify(versions).replace(/</g, '\\u003c');
+
+  let pages = 0;
+  for (const file of files(site, name => name.endsWith('.html'))) {
+    const html = fs.readFileSync(file, 'utf8');
+    if (!html.includes('window.CLIPPY_PAGE')) continue;
+    if (html.split(VERSIONS_PLACEHOLDER).length !== 2) {
+      throw new Error(`${path.relative(site, file)} loads the Office Assistant but hasn't one "${VERSIONS_PLACEHOLDER}" to fill in`);
+    }
+    fs.writeFileSync(file, html.replace(VERSIONS_PLACEHOLDER, `versions: ${json},`));
+    pages++;
+  }
+  if (!pages) throw new Error('found no page that loads the Office Assistant');
+  console.log(`Office Assistant: ${assistant.length} files versioned by their contents on ${pages} pages`);
+}
+
 /**************************** HTML ************************************/
 
 // Runs of whitespace are cut to one space, but never removed: the minifier's rules for when a space
@@ -295,6 +334,43 @@ async function minifyPages() {
   return { pages: pages.length, ...total };
 }
 
+/**************************** Inline stylesheets ************************************/
+
+// A page can't be drawn until its stylesheets arrive, and the browser only asks for them once the
+// page's <head> has arrived: a round trip more before anything shows, about 150 ms on a slow phone
+// connection. The site's stylesheets are about 11 KB gzipped, so each page gets its own copy in a
+// <style>, in the same place, at the cost of sending them again with every page rather than once
+// per visit. GitHub Pages only lets a browser keep them for 10 minutes anyway. The files stay, for
+// anything else that links to them. This runs after the pages are minified, so the minifier doesn't
+// work through the same CSS on every page. None of the stylesheets has a relative url(), which
+// would point somewhere else from a page.
+function inlineStyles() {
+  const cache = new Map();
+  const styleOf = href => {
+    if (!cache.has(href)) {
+      const file = inSite(href);
+      if (!fs.existsSync(file)) throw new Error(`a page links to ${href}, which the site doesn't have`);
+      const css = fs.readFileSync(file, 'utf8').trim();
+      if (/<\/style/i.test(css)) throw new Error(`${href} contains "</style", so it can't go in a <style>`);
+      if (/url\(\s*(?!['"]?(?:data:|\/|https?:|#))/i.test(css)) throw new Error(`${href} has a relative url(), which would break in a page`);
+      cache.set(href, `<style>${css}</style>`);
+    }
+    return cache.get(href);
+  };
+
+  const pages = files(site, name => name.endsWith('.html'));
+  let inlined = 0;
+  for (const file of pages) {
+    const html = fs.readFileSync(file, 'utf8');
+    const result = html.replace(/<link rel="stylesheet" href="(\/css\/[^"?#]+\.css)"\s*\/?>/g, (_, href) => styleOf(href));
+    if (result !== html) {
+      fs.writeFileSync(file, result);
+      inlined++;
+    }
+  }
+  console.log(`Stylesheets: copied into ${inlined} of ${pages.length} pages (${[...cache.keys()].join(', ')})`);
+}
+
 /**************************** Checks ************************************/
 
 // Every page preloads two font files by name, so they must still exist. And a browser treats a
@@ -341,8 +417,10 @@ async function main() {
   reduceJquery();
   await minifyScripts();
   await reduceStyles();
+  versionAssistant();
   checkOutput();
   const html = await minifyPages();
+  inlineStyles();
   report(before, html);
 }
 

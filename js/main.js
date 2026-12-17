@@ -49,26 +49,38 @@
   }
 
   function sizeMenus(menus, list) {
-    // Measured hidden but laid out, as jQuery's width() did for an element with display: none
-    var fakeMenu = document.createElement('li');
-    fakeMenu.className = 'fake-menu';
-    fakeMenu.style.cssText = 'display: block; position: absolute; visibility: hidden;';
-    var fakeLink = document.createElement('a');
-    fakeMenu.appendChild(fakeLink);
-    list.appendChild(fakeMenu);
-
-    menus.forEach(function (menu) {
-      var maxWidth = 0;
+    // Each word goes in its own hidden but laid-out item, as jQuery's width() measured an element
+    // with display: none. All of them are added before any is measured, and the widths are all
+    // read before any menu is changed, so the browser lays the page out once, not once per word.
+    var fragment = document.createDocumentFragment();
+    var measured = Array.prototype.map.call(menus, function (menu) {
+      var items = [];
       menu.querySelectorAll('.navlinks-children a').forEach(function (link) {
         link.textContent.trim().split(/\s+/).forEach(function (word) {
+          var fakeMenu = document.createElement('li');
+          fakeMenu.className = 'fake-menu';
+          fakeMenu.style.cssText = 'display: block; position: absolute; visibility: hidden;';
+          var fakeLink = document.createElement('a');
           fakeLink.textContent = word;
-          maxWidth = Math.max(maxWidth, parseFloat(getComputedStyle(fakeMenu).width));
+          fakeMenu.appendChild(fakeLink);
+          fragment.appendChild(fakeMenu);
+          items.push(fakeMenu);
         });
       });
-      menu.style.minWidth = maxWidth + 'px';
+      return items;
+    });
+    list.appendChild(fragment);
+
+    var widths = measured.map(function (items) {
+      return items.reduce(function (max, item) {
+        return Math.max(max, parseFloat(getComputedStyle(item).width));
+      }, 0);
     });
 
-    fakeMenu.remove();
+    measured.forEach(function (items, i) {
+      items.forEach(function (item) { item.remove(); });
+      menus[i].style.minWidth = widths[i] + 'px';
+    });
   }
 
   document.addEventListener('DOMContentLoaded', init);

@@ -3,10 +3,19 @@
   "sha256": "55f1b295b38ff1027c353b49813387aa5d8ad6964d82cc1d5ebeec3c466420fb",
   "srcset": [
    [
+    100,
+    "/img/sized/avatars/greg-jpg-100.webp"
+   ],
+   [
+    200,
+    "/img/sized/avatars/greg-jpg-200.webp"
+   ],
+   [
     400,
     "/img/sized/avatars/greg-jpg-400.webp"
    ]
   ],
+  "avatar": true,
   "width": 400,
   "height": 400
  },
@@ -586,6 +595,14 @@
   "sha256": "7cde1327d4a52c2a6f689802f47ff04dd2c0ba428fd1431925111b6f65a9b9ae",
   "srcset": [
    [
+    193,
+    "/img/sized/wp-content/uploads/2010/05/Burqa_and_Guy_England_small1-jpg-193.webp"
+   ],
+   [
+    386,
+    "/img/sized/wp-content/uploads/2010/05/Burqa_and_Guy_England_small1-jpg-386.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2010/05/Burqa_and_Guy_England_small1-jpg-400.webp"
    ],
@@ -594,6 +611,7 @@
     "/img/sized/wp-content/uploads/2010/05/Burqa_and_Guy_England_small1-jpg-619.webp"
    ]
   ],
+  "avatar": true,
   "width": 619,
   "height": 321
  },
@@ -1033,6 +1051,14 @@
   "sha256": "d70038301de6ea6714374ffb15df4223cf6d8a66defe89efff01742e174f217e",
   "srcset": [
    [
+    125,
+    "/img/sized/wp-content/uploads/2010/09/2010-09-28-152611-jpg-125.webp"
+   ],
+   [
+    250,
+    "/img/sized/wp-content/uploads/2010/09/2010-09-28-152611-jpg-250.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2010/09/2010-09-28-152611-jpg-400.webp"
    ],
@@ -1045,6 +1071,7 @@
     "/img/sized/wp-content/uploads/2010/09/2010-09-28-152611-jpg-1280.webp"
    ]
   ],
+  "avatar": true,
   "width": 1280,
   "height": 1024
  },
@@ -1071,6 +1098,14 @@
   "sha256": "09c1ae175494054a8423ab601747be4b1af084beb5d540f1f3f8cf824c4ee3c9",
   "srcset": [
    [
+    178,
+    "/img/sized/wp-content/uploads/2011/02/CPL-Richard-Atkinson-jpeg-178.webp"
+   ],
+   [
+    356,
+    "/img/sized/wp-content/uploads/2011/02/CPL-Richard-Atkinson-jpeg-356.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2011/02/CPL-Richard-Atkinson-jpeg-400.webp"
    ],
@@ -1083,6 +1118,7 @@
     "/img/sized/wp-content/uploads/2011/02/CPL-Richard-Atkinson-jpeg-850.webp"
    ]
   ],
+  "avatar": true,
   "width": 850,
   "height": 478
  },
@@ -1128,6 +1164,14 @@
   "sha256": "f352d61080149829bab39a0f91451b8f6d3c022ad683ecc6eccda8ce9852d026",
   "srcset": [
    [
+    150,
+    "/img/sized/wp-content/uploads/2011/03/Sapper-Jamie-Larcombe-jpeg-150.webp"
+   ],
+   [
+    300,
+    "/img/sized/wp-content/uploads/2011/03/Sapper-Jamie-Larcombe-jpeg-300.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2011/03/Sapper-Jamie-Larcombe-jpeg-400.webp"
    ],
@@ -1140,6 +1184,7 @@
     "/img/sized/wp-content/uploads/2011/03/Sapper-Jamie-Larcombe-jpeg-1200.webp"
    ]
   ],
+  "avatar": true,
   "width": 1200,
   "height": 801
  },
@@ -1462,6 +1507,14 @@
   "sha256": "7c03d496209381311d16498a65f0c5ce20ed22c0d3addfbd67cfbd678525ac7a",
   "srcset": [
    [
+    100,
+    "/img/sized/wp-content/uploads/2011/06/IMAG0518-jpg-100.webp"
+   ],
+   [
+    200,
+    "/img/sized/wp-content/uploads/2011/06/IMAG0518-jpg-200.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2011/06/IMAG0518-jpg-400.webp"
    ],
@@ -1474,6 +1527,7 @@
     "/img/sized/wp-content/uploads/2011/06/IMAG0518-jpg-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 1728,
   "height": 2592
  },
@@ -2238,6 +2292,14 @@
   "sha256": "a03398788e416adeec9fab18e4d0268a250d94a6792e7b1c1ced238458859262",
   "srcset": [
    [
+    133,
+    "/img/sized/wp-content/uploads/2012/11/2012-11-10-113050-jpg-133.webp"
+   ],
+   [
+    267,
+    "/img/sized/wp-content/uploads/2012/11/2012-11-10-113050-jpg-267.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2012/11/2012-11-10-113050-jpg-400.webp"
    ],
@@ -2246,6 +2308,7 @@
     "/img/sized/wp-content/uploads/2012/11/2012-11-10-113050-jpg-640.webp"
    ]
   ],
+  "avatar": true,
   "width": 640,
   "height": 480
  },
@@ -3381,6 +3444,14 @@
   "sha256": "1f0d64c27bc0fe097996e1d79141e214d6a923d4e2e0f9289fb9a0178d5085d4",
   "srcset": [
    [
+    138,
+    "/img/sized/wp-content/uploads/2015/01/knight-rider-jpg-138.webp"
+   ],
+   [
+    275,
+    "/img/sized/wp-content/uploads/2015/01/knight-rider-jpg-275.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2015/01/knight-rider-jpg-400.webp"
    ],
@@ -3393,12 +3464,21 @@
     "/img/sized/wp-content/uploads/2015/01/knight-rider-jpg-1066.webp"
    ]
   ],
+  "avatar": true,
   "width": 1066,
   "height": 775
  },
  "/wp-content/uploads/2015/12/2004_gregology_site.png": {
   "sha256": "bc6112df34a943dee21da96136a98aafbbfd219c6db5d78b73830166898167ca",
   "srcset": [
+   [
+    133,
+    "/img/sized/wp-content/uploads/2015/12/2004_gregology_site-png-133.webp"
+   ],
+   [
+    266,
+    "/img/sized/wp-content/uploads/2015/12/2004_gregology_site-png-266.webp"
+   ],
    [
     400,
     "/img/sized/wp-content/uploads/2015/12/2004_gregology_site-png-400.webp"
@@ -3412,6 +3492,7 @@
     "/img/sized/wp-content/uploads/2015/12/2004_gregology_site-png-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 2112,
   "height": 1588
  },
@@ -3583,8 +3664,16 @@
   "sha256": "3708092abeb4b0daec033734c579d16370fc7321e96654fabcb0ec409833c512",
   "srcset": [
    [
+    225,
+    "/img/sized/wp-content/uploads/2016/12/Beautiful-Sunrise-jpg-225.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2016/12/Beautiful-Sunrise-jpg-400.webp"
+   ],
+   [
+    450,
+    "/img/sized/wp-content/uploads/2016/12/Beautiful-Sunrise-jpg-450.webp"
    ],
    [
     800,
@@ -3595,6 +3684,7 @@
     "/img/sized/wp-content/uploads/2016/12/Beautiful-Sunrise-jpg-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 2845,
   "height": 1265
  },
@@ -4095,6 +4185,14 @@
   "sha256": "be1954a4632e13949302e7526572e6b02fed1669d07f6f87e4313196ff89fd99",
   "srcset": [
    [
+    136,
+    "/img/sized/wp-content/uploads/2017/05/i-should-buy-a-boat-jpg-136.webp"
+   ],
+   [
+    272,
+    "/img/sized/wp-content/uploads/2017/05/i-should-buy-a-boat-jpg-272.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2017/05/i-should-buy-a-boat-jpg-400.webp"
    ],
@@ -4103,6 +4201,7 @@
     "/img/sized/wp-content/uploads/2017/05/i-should-buy-a-boat-jpg-500.webp"
    ]
   ],
+  "avatar": true,
   "width": 500,
   "height": 368
  },
@@ -4166,6 +4265,14 @@
   "sha256": "70b0f7fbf6d23319208b0a86e16499d3d4010b0f11bb6342de8a872f80aa7db7",
   "srcset": [
    [
+    141,
+    "/img/sized/wp-content/uploads/2017/08/Canadian-Tire-VHF-Marine-Radio-Search-png-141.webp"
+   ],
+   [
+    283,
+    "/img/sized/wp-content/uploads/2017/08/Canadian-Tire-VHF-Marine-Radio-Search-png-283.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2017/08/Canadian-Tire-VHF-Marine-Radio-Search-png-400.webp"
    ],
@@ -4178,6 +4285,7 @@
     "/img/sized/wp-content/uploads/2017/08/Canadian-Tire-VHF-Marine-Radio-Search-png-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 2300,
   "height": 1628
  },
@@ -4215,6 +4323,14 @@
   "sha256": "41d74787bab78cbbbe9e3b8d212f9a28eced859aef870c261b8823102fae96dc",
   "srcset": [
    [
+    144,
+    "/img/sized/wp-content/uploads/2018/09/raspberry-pi-time-machine-time-machine-png-144.webp"
+   ],
+   [
+    287,
+    "/img/sized/wp-content/uploads/2018/09/raspberry-pi-time-machine-time-machine-png-287.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2018/09/raspberry-pi-time-machine-time-machine-png-400.webp"
    ],
@@ -4227,6 +4343,7 @@
     "/img/sized/wp-content/uploads/2018/09/raspberry-pi-time-machine-time-machine-png-1504.webp"
    ]
   ],
+  "avatar": true,
   "width": 1504,
   "height": 1048
  },
@@ -4238,6 +4355,7 @@
     "/img/sized/wp-content/uploads/2018/12/thumbs-up-90s-internet-gif-320.webp"
    ]
   ],
+  "avatar": true,
   "width": 320,
   "height": 240
  },
@@ -4268,12 +4386,21 @@
     "/img/sized/wp-content/uploads/2019/05/experiment-gif-639.webp"
    ]
   ],
+  "avatar": true,
   "width": 639,
   "height": 344
  },
  "/wp-content/uploads/2019/05/san-francisco-trip/IMG_20190523_122734.jpg": {
   "sha256": "53f2f738fd532e78257f47f70c7d07803054e72b811d687f03851198df9091a2",
   "srcset": [
+   [
+    133,
+    "/img/sized/wp-content/uploads/2019/05/san-francisco-trip/IMG_20190523_122734-jpg-133.webp"
+   ],
+   [
+    267,
+    "/img/sized/wp-content/uploads/2019/05/san-francisco-trip/IMG_20190523_122734-jpg-267.webp"
+   ],
    [
     400,
     "/img/sized/wp-content/uploads/2019/05/san-francisco-trip/IMG_20190523_122734-jpg-400.webp"
@@ -4287,6 +4414,7 @@
     "/img/sized/wp-content/uploads/2019/05/san-francisco-trip/IMG_20190523_122734-jpg-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 2080,
   "height": 1560
  },
@@ -4358,8 +4486,16 @@
   "sha256": "25e580d86657639484c7fabf54c921794356486b53a85e5281b0abcaded5f8f5",
   "srcset": [
    [
+    232,
+    "/img/sized/wp-content/uploads/2019/07/2019-07-02_social_media_experiment_results-png-232.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2019/07/2019-07-02_social_media_experiment_results-png-400.webp"
+   ],
+   [
+    465,
+    "/img/sized/wp-content/uploads/2019/07/2019-07-02_social_media_experiment_results-png-465.webp"
    ],
    [
     800,
@@ -4370,6 +4506,7 @@
     "/img/sized/wp-content/uploads/2019/07/2019-07-02_social_media_experiment_results-png-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 1818,
   "height": 782
  },
@@ -4377,8 +4514,16 @@
   "sha256": "431b4eb631d054d8aafed5926da6a614e22f884629008df07ca50d77ee60b400",
   "srcset": [
    [
+    214,
+    "/img/sized/wp-content/uploads/2019/07/cannabinoid_experiment_results-png-214.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2019/07/cannabinoid_experiment_results-png-400.webp"
+   ],
+   [
+    429,
+    "/img/sized/wp-content/uploads/2019/07/cannabinoid_experiment_results-png-429.webp"
    ],
    [
     800,
@@ -4389,6 +4534,7 @@
     "/img/sized/wp-content/uploads/2019/07/cannabinoid_experiment_results-png-956.webp"
    ]
   ],
+  "avatar": true,
   "width": 956,
   "height": 446
  },
@@ -4426,6 +4572,14 @@
   "sha256": "15f52d0dc41eb542c87ce7001e2dcf62d53b471d56771bf914884df46b11474b",
   "srcset": [
    [
+    190,
+    "/img/sized/wp-content/uploads/2019/09/canada_vs_europe-png-190.webp"
+   ],
+   [
+    379,
+    "/img/sized/wp-content/uploads/2019/09/canada_vs_europe-png-379.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2019/09/canada_vs_europe-png-400.webp"
    ],
@@ -4438,6 +4592,7 @@
     "/img/sized/wp-content/uploads/2019/09/canada_vs_europe-png-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 2252,
   "height": 1188
  },
@@ -4494,6 +4649,14 @@
   "sha256": "759d9d90597b12e509e32f08615165ab681ca93843b5dd97b2c3311cf5fa8bef",
   "srcset": [
    [
+    122,
+    "/img/sized/wp-content/uploads/2020/03/greg-framing-jpg-122.webp"
+   ],
+   [
+    243,
+    "/img/sized/wp-content/uploads/2020/03/greg-framing-jpg-243.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2020/03/greg-framing-jpg-400.webp"
    ],
@@ -4506,6 +4669,7 @@
     "/img/sized/wp-content/uploads/2020/03/greg-framing-jpg-1600.webp"
    ]
   ],
+  "avatar": true,
   "width": 1896,
   "height": 1560
  },
@@ -4740,6 +4904,14 @@
   "sha256": "8c47ff95ea40738c277045203185bd19dc72ed8456d8e8e07ed1989aca3341cf",
   "srcset": [
    [
+    129,
+    "/img/sized/wp-content/uploads/2020/06/document-polluter-png-129.webp"
+   ],
+   [
+    257,
+    "/img/sized/wp-content/uploads/2020/06/document-polluter-png-257.webp"
+   ],
+   [
     400,
     "/img/sized/wp-content/uploads/2020/06/document-polluter-png-400.webp"
    ],
@@ -4748,6 +4920,7 @@
     "/img/sized/wp-content/uploads/2020/06/document-polluter-png-671.webp"
    ]
   ],
+  "avatar": true,
   "width": 671,
   "height": 522
  },

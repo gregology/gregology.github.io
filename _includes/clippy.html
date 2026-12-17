@@ -3,20 +3,25 @@
 <script>
   window.CLIPPY_PAGE = {
     base: {{ site.baseurl | jsonify | replace: "</", "<\/" }},
-    // changes on every build, so a deploy never mixes cached old files with new ones
+    // Changes on every build, so a deploy never mixes cached old files with new ones. The deploy
+    // (_tools/reduce/reduce.mjs) fills in versions: a hash of each Office Assistant file, by its
+    // path from the site's root, so a returning reader only downloads the files that changed.
     version: {{ site.time | date: '%s' | jsonify }},
+    versions: {},
     message: {{ page.clippy_help | jsonify | replace: "</", "<\/" }},
     choices: {{ page.clippy_choices | jsonify | replace: "</", "<\/" }}
   };
   (function () {
-    var base = window.CLIPPY_PAGE.base;
-    var version = '?v=' + encodeURIComponent(window.CLIPPY_PAGE.version);
+    var page = window.CLIPPY_PAGE;
+    function url(src) {
+      return page.base + src + '?v=' + encodeURIComponent(page.versions[src] || page.version);
+    }
 
     function loadScripts() {
       // jQuery is only needed by the Office Assistant, so it loads with it
       ['/js/jquery.min.js', '/js/clippy.js', '/js/office-assistant.js'].forEach(function (src) {
         var script = document.createElement('script');
-        script.src = base + src + version;
+        script.src = url(src);
         script.async = false; // run in this order
         document.body.appendChild(script);
       });
@@ -25,7 +30,7 @@
     function start() {
       var css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = base + '/css/clippy.css' + version;
+      css.href = url('/css/clippy.css');
       css.onload = css.onerror = loadScripts;
       document.head.appendChild(css);
     }
