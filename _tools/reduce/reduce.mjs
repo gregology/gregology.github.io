@@ -19,7 +19,9 @@
 // 4. CSS: rules no page or script uses are removed, then every stylesheet is minified.
 // 5. Office Assistant: each page that loads it gets a hash of each of its files, so a returning
 //    reader's browser only downloads the ones that changed. See versionAssistant.
-// 6. HTML: every page is minified. This comes last, as the steps before read the pages as built.
+// 6. HTML: every page is minified. This comes after the steps that read the pages as built.
+// 7. Stylesheets are copied into each page that links to them, so it can be drawn without
+//    waiting for them. See inlineStyles.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -332,6 +334,43 @@ async function minifyPages() {
   return { pages: pages.length, ...total };
 }
 
+/**************************** Inline stylesheets ************************************/
+
+// A page can't be drawn until its stylesheets arrive, and the browser only asks for them once the
+// page's <head> has arrived: a round trip more before anything shows, about 150 ms on a slow phone
+// connection. The site's stylesheets are about 11 KB gzipped, so each page gets its own copy in a
+// <style>, in the same place, at the cost of sending them again with every page rather than once
+// per visit. GitHub Pages only lets a browser keep them for 10 minutes anyway. The files stay, for
+// anything else that links to them. This runs after the pages are minified, so the minifier doesn't
+// work through the same CSS on every page. None of the stylesheets has a relative url(), which
+// would point somewhere else from a page.
+function inlineStyles() {
+  const cache = new Map();
+  const styleOf = href => {
+    if (!cache.has(href)) {
+      const file = inSite(href);
+      if (!fs.existsSync(file)) throw new Error(`a page links to ${href}, which the site doesn't have`);
+      const css = fs.readFileSync(file, 'utf8').trim();
+      if (/<\/style/i.test(css)) throw new Error(`${href} contains "</style", so it can't go in a <style>`);
+      if (/url\(\s*(?!['"]?(?:data:|\/|https?:|#))/i.test(css)) throw new Error(`${href} has a relative url(), which would break in a page`);
+      cache.set(href, `<style>${css}</style>`);
+    }
+    return cache.get(href);
+  };
+
+  const pages = files(site, name => name.endsWith('.html'));
+  let inlined = 0;
+  for (const file of pages) {
+    const html = fs.readFileSync(file, 'utf8');
+    const result = html.replace(/<link rel="stylesheet" href="(\/css\/[^"?#]+\.css)"\s*\/?>/g, (_, href) => styleOf(href));
+    if (result !== html) {
+      fs.writeFileSync(file, result);
+      inlined++;
+    }
+  }
+  console.log(`Stylesheets: copied into ${inlined} of ${pages.length} pages (${[...cache.keys()].join(', ')})`);
+}
+
 /**************************** Checks ************************************/
 
 // Every page preloads two font files by name, so they must still exist. And a browser treats a
@@ -381,6 +420,7 @@ async function main() {
   versionAssistant();
   checkOutput();
   const html = await minifyPages();
+  inlineStyles();
   report(before, html);
 }
 
