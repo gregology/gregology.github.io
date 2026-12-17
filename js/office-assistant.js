@@ -22,6 +22,9 @@
 
     // fetch this build's agent files, not whatever an earlier visit cached
     clippy.load.version = page.version || '';
+    Object.keys(page.versions || {}).forEach(function (src) {
+        clippy.load.versions[BASE + src] = page.versions[src];
+    });
     var AGENTS_PATH = BASE + '/agents/';
     var STORAGE_KEY = 'officeAssistant';
     var GREETING_DELAY = 1500;

@@ -17,8 +17,11 @@
 //    can't be worked out by reading the site, so these lists are kept by hand.
 // 3. The site's own scripts in js/ are minified.
 // 4. CSS: rules no page or script uses are removed, then every stylesheet is minified.
-// 5. HTML: every page is minified. This comes last, as the steps before read the pages as built.
+// 5. Office Assistant: each page that loads it gets a hash of each of its files, so a returning
+//    reader's browser only downloads the ones that changed. See versionAssistant.
+// 6. HTML: every page is minified. This comes last, as the steps before read the pages as built.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -247,6 +250,40 @@ async function reduceStyles() {
   console.log(`CSS: unused rules removed from ${purged.length} stylesheets, and ${stylesheets.length} minified`);
 }
 
+/**************************** Office Assistant ************************************/
+
+// The Office Assistant's files are fetched with ?v=<version> (_includes/clippy.html, js/clippy.js),
+// so a deploy never mixes cached files from two builds. The build writes the build time as that
+// version, which made every deploy send a returning reader all of them again, about 330 KB with
+// Clippy's sprite sheet. Here each file gets a hash of its deployed bytes instead, in the page's
+// CLIPPY_PAGE.versions, so it only changes when the file does. It runs after the scripts and CSS
+// are reduced, as those change the bytes.
+const ASSISTANT_FILES = ['js/jquery.min.js', 'js/clippy.js', 'js/office-assistant.js', 'css/clippy.css'];
+const VERSIONS_PLACEHOLDER = 'versions: {},';
+
+function versionAssistant() {
+  const assistant = [...ASSISTANT_FILES.map(file => inSite(file)), ...files(inSite('agents'), () => true)];
+  const versions = {};
+  for (const file of assistant.sort()) {
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('base64url').slice(0, 10);
+    versions['/' + path.relative(site, file).split(path.sep).join('/')] = hash;
+  }
+  const json = JSON.stringify(versions).replace(/</g, '\\u003c');
+
+  let pages = 0;
+  for (const file of files(site, name => name.endsWith('.html'))) {
+    const html = fs.readFileSync(file, 'utf8');
+    if (!html.includes('window.CLIPPY_PAGE')) continue;
+    if (html.split(VERSIONS_PLACEHOLDER).length !== 2) {
+      throw new Error(`${path.relative(site, file)} loads the Office Assistant but hasn't one "${VERSIONS_PLACEHOLDER}" to fill in`);
+    }
+    fs.writeFileSync(file, html.replace(VERSIONS_PLACEHOLDER, `versions: ${json},`));
+    pages++;
+  }
+  if (!pages) throw new Error('found no page that loads the Office Assistant');
+  console.log(`Office Assistant: ${assistant.length} files versioned by their contents on ${pages} pages`);
+}
+
 /**************************** HTML ************************************/
 
 // Runs of whitespace are cut to one space, but never removed: the minifier's rules for when a space
@@ -341,6 +378,7 @@ async function main() {
   reduceJquery();
   await minifyScripts();
   await reduceStyles();
+  versionAssistant();
   checkOutput();
   const html = await minifyPages();
   report(before, html);
