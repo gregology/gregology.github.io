@@ -85,8 +85,11 @@ def process(path, sha):
     entry = {'sha256': sha, 'srcset': []}
 
     if getattr(image, 'n_frames', 1) > 1:
-        # Animated GIF: one animated WebP at the original size
+        # Animated GIF: one animated WebP at the original size. An animated WebP is used as it is:
+        # encoding it again would only lose quality.
         entry['width'], entry['height'] = image.size
+        if image.format == 'WEBP':
+            return path, entry
         buf = io.BytesIO()
         image.save(buf, 'WEBP', save_all=True, quality=ANIMATION_QUALITY, method=4, allow_mixed=True,
                    loop=image.info.get('loop', 0), **extra)
