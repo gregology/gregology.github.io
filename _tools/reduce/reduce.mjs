@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Shrinks the built site's fonts, CSS and JavaScript before it's deployed. The repository keeps
-// the full files, so `jekyll serve` uses them; only the deployed copy is reduced.
+// Shrinks the built site's fonts, CSS, JavaScript and HTML before it's deployed. The repository
+// keeps the full files, so `jekyll serve` uses them; only the deployed copy is reduced.
 //
 //   node _tools/reduce/reduce.mjs _site
 //
@@ -17,6 +17,7 @@
 //    can't be worked out by reading the site, so these lists are kept by hand.
 // 3. The site's own scripts in js/ are minified.
 // 4. CSS: rules no page or script uses are removed, then every stylesheet is minified.
+// 5. HTML: every page is minified. This comes last, as the steps before read the pages as built.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,6 +28,7 @@ import esbuild from 'esbuild';
 import { PurgeCSS } from 'purgecss';
 import subsetFont from 'subset-font';
 import { decodeHTML } from 'entities';
+import { minify as minifyHTML } from 'html-minifier-terser';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CACHE = path.join(HERE, '.cache');
@@ -245,6 +247,54 @@ async function reduceStyles() {
   console.log(`CSS: unused rules removed from ${purged.length} stylesheets, and ${stylesheets.length} minified`);
 }
 
+/**************************** HTML ************************************/
+
+// Runs of whitespace are cut to one space, but never removed: the minifier's rules for when a space
+// can't show got some of the site's wrong (the footer's inline-block icons, and badges that are
+// images in links), and removing them saved only 0.2% more once gzipped. <pre> and <textarea> are
+// left as they are. Comments go, except the theme's license and credit. Inline scripts and styles
+// are minified too. Attribute quotes and optional closing tags stay: dropping them saved under 1%.
+const HTML_OPTIONS = {
+  collapseWhitespace: true,
+  conservativeCollapse: true,
+  removeComments: true,
+  ignoreCustomComments: [/^!/, /Beautiful Jekyll \| MIT license/, /keep my open source work credited/],
+  collapseBooleanAttributes: true,
+  removeDefaultTypeAttributes: true,
+  removeRedundantAttributes: true,
+  useShortDoctype: true,
+  minifyCSS: true,
+  minifyJS: true,
+};
+
+// The minifier leaves JSON in <script> alone, so the structured data and speculation rules are
+// minified here. '<' is escaped so that a string can never close the <script> early.
+function minifyJSONScripts(html) {
+  return html.replace(/(<script type="(?:application\/ld\+json|speculationrules)">)([\s\S]*?)(<\/script>)/g,
+    (_, open, json, close) => open + JSON.stringify(JSON.parse(json)).replace(/</g, '\\u003c') + close);
+}
+
+async function minifyPages() {
+  const pages = files(site, name => name.endsWith('.html'));
+  const total = { bytes: [0, 0], gzip: [0, 0] };
+  for (const file of pages) {
+    const html = fs.readFileSync(file, 'utf8');
+    let minified;
+    try {
+      minified = await minifyHTML(minifyJSONScripts(html), HTML_OPTIONS);
+    } catch (error) {
+      throw new Error(`couldn't minify ${path.relative(site, file)}: ${error.message}`);
+    }
+    fs.writeFileSync(file, minified);
+    total.bytes[0] += Buffer.byteLength(html);
+    total.bytes[1] += Buffer.byteLength(minified);
+    total.gzip[0] += zlib.gzipSync(html, { level: 9 }).length;
+    total.gzip[1] += zlib.gzipSync(minified, { level: 9 }).length;
+  }
+  console.log(`HTML: ${pages.length} pages minified`);
+  return { pages: pages.length, ...total };
+}
+
 /**************************** Checks ************************************/
 
 // Every page preloads two font files by name, so they must still exist. And a browser treats a
@@ -263,7 +313,7 @@ function checkOutput() {
 
 // Sizes before and after, gzipped as GitHub Pages sends them. The fonts are one line: a page only
 // downloads the few its text needs.
-function report(before) {
+function report(before, html) {
   const after = sizes();
   const kb = bytes => `${(bytes / 1024).toFixed(1).padStart(6)} KB`;
   const fonts = [0, 0, 0];
@@ -278,6 +328,8 @@ function report(before) {
     }
   }
   console.log(`  ${`fonts/ (${fonts[2]} files)`.padEnd(32)} ${kb(fonts[0])} -> ${kb(fonts[1])}, with the full files in fonts/full/`);
+  console.log(`  ${`HTML (${html.pages} pages)`.padEnd(32)} ${kb(html.gzip[0])} -> ${kb(html.gzip[1])}` +
+    `, or ${kb(html.bytes[0]).trim()} -> ${kb(html.bytes[1]).trim()} uncompressed`);
 }
 
 async function main() {
@@ -290,7 +342,8 @@ async function main() {
   await minifyScripts();
   await reduceStyles();
   checkOutput();
-  report(before);
+  const html = await minifyPages();
+  report(before, html);
 }
 
 main().catch(error => {

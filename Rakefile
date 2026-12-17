@@ -50,7 +50,7 @@ task :resign do
   sh 'script/sign_content.sh --resign'
 end
 
-desc 'build the site, then shrink its fonts, CSS and JavaScript as the deploy does (needs Node 22 and git)'
+desc 'build the site, then shrink its fonts, CSS, JavaScript and HTML as the deploy does (needs Node 22 and git)'
 task :reduce do
   sh 'bundle exec jekyll build --quiet'
   sh 'npm ci --prefix _tools/reduce --no-audit --no-fund --loglevel=error'
