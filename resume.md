@@ -16,11 +16,26 @@ clippy_help: It looks like you're trying to hire Greg. Consider paying him in ch
 
 [Download PDF](/resume.pdf)
 
+Email: [greg@gho.st](mailto:greg@gho.st)  
+Signal: [+1 613 262 6705](https://signal.me/#p/+16132626705)  
+Book a call: [cal.com/gregclarke](https://cal.com/gregclarke)  
+More: [secure contact](https://gregology.net/secure/) (PGP key, Telegram)
+
 ## Summary
 
 Staff engineer building AI-assisted developer tooling and automations.  
 I ship prototypes quickly and production code elegantly.  
 Comfortable operating in high-pressure remote-first teams.
+
+## Availability
+
+Open to work, but not in a rush. Start date is flexible.
+
+- **Roles:** Staff or principal engineer on AI and agent tooling or LLM products, staff engineer on a data or ML platform, founding or early engineer at a small startup, or engineering lead/manager (I've managed a team of 4-5).
+- **Engagement:** full-time, contract or consulting (through my Canadian corporation), part-time or fractional. Paid work trials are welcome.
+- **Location:** remote from Prince Edward County, Ontario, with travel for on-sites. Hybrid with regular days in Toronto or Ottawa also works.
+- **US employers:** remote from Canada, through a Canadian entity, an employer of record, or a contract.
+- **Right to work:** Canada, Australia, Ireland (EU) and the UK. See [Citizenships](#citizenships).
 
 ## Selected Work (high impact)
 
