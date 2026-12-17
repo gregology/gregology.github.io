@@ -7,10 +7,6 @@ layout: page
 
 List of prime numbers in decimal from 0 to 1 million
 
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100&display=swap');
-</style>
-
 <p style="font-family:monospace">
   <script>
     (function(n){
