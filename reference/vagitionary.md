@@ -6,8 +6,6 @@ search_terms: [slang, synonyms, fanny]
 ---
  The largest list of sex euphemisms  
 
-{% include footionary.html type='vagitionary' submit_slogan='Submit your own vagina!'%}
-
 **[A](#A)**
 
   * Abyss, The
