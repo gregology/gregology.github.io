@@ -27,25 +27,25 @@ I have been playing around with augment reality apps for Android and thinking of
 
 Augmented reality is in its infancy but in the future we should be able to create really useful applications such as augmented girlfirends.
 
-<img wp-image-831" title="Augmented reality girlfriend" src="/wp-content/uploads/2011/06/IMAG0518.jpg" width="100%" height="auto" />
+<img alt="A phone showing a smiling photo, held up in front of a woman pulling a face" wp-image-831" title="Augmented reality girlfriend" src="/wp-content/uploads/2011/06/IMAG0518.jpg" width="100%" height="auto" />
 If you are interested in making your own AR t-shirt follow this quick how to and download the [AndAR][2] Android App.
 
-<img title="Get someone else to buy you a t-shirt" src="/wp-content/uploads/2011/06/IMAG0011.jpg" alt="" width="100%" height="auto"/>
+<img title="Get someone else to buy you a t-shirt" src="/wp-content/uploads/2011/06/IMAG0011.jpg" alt="Someone else picking out a white t-shirt at the shops" width="100%" height="auto"/>
 Step one: get someone else to buy you a t-shirt
 
-<img title="Test proof of concept" src="/wp-content/uploads/2011/06/AndARScreenshot1307920519644.png" alt="" width="100%" height="auto"/>
+<img title="Test proof of concept" src="/wp-content/uploads/2011/06/AndARScreenshot1307920519644.png" alt="A green Android robot standing on a printed AndAR marker held against a t-shirt" width="100%" height="auto"/>
 Step two: test proof of concept
 
-<img title="get someone to cut out screen printing stencil" src="/wp-content/uploads/2011/06/IMAG0016.jpg" alt="" width="100%" height="auto"/>
+<img title="get someone to cut out screen printing stencil" src="/wp-content/uploads/2011/06/IMAG0016.jpg" alt="Cutting the marker stencil out of paper with a craft knife" width="100%" height="auto"/>
 Step three: get someone else to cut out screen printing stencil
 
-<img title="align and tape stencil on t-shirt" src="/wp-content/uploads/2011/06/IMAG0020.jpg" alt="" width="100%" height="auto"/>
+<img title="align and tape stencil on t-shirt" src="/wp-content/uploads/2011/06/IMAG0020.jpg" alt="The stencil taped to the t-shirt on a bed of newspaper" width="100%" height="auto"/>
 Step four: align and tape stencil on t-shirt
 
-<img title="print" src="/wp-content/uploads/2011/06/IMAG0028.jpg" alt="" width="100%" height="auto"/>
+<img title="print" src="/wp-content/uploads/2011/06/IMAG0028.jpg" alt="Pulling ink across the screen printing frame on the floor" width="100%" height="auto"/>
 Step five: screen print
 
-<img title="have cool AndAR Screen printed t-shirt" src="/wp-content/uploads/2011/06/AndARScreenshot1307959478092.png" alt="" width="100%" height="auto" />
+<img title="have cool AndAR Screen printed t-shirt" src="/wp-content/uploads/2011/06/AndARScreenshot1307959478092.png" alt="A giant green Android robot lying across the printed t-shirt, seen through the app" width="100%" height="auto" />
 Step six: play with cool AndAR Screen printed t-shirt
 
  [1]: /wp-content/uploads/2011/06/IMAG0518.jpg

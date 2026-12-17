@@ -19,15 +19,15 @@ Commercial sports pay their athletes to win games because winning games leads to
 [table id=1 /]
 
 Once the purpose of the sports club is profit the sports club ceases to exists. There are a few examples of football clubs that are not run for profit. Spanish football club Barcelona unlike many other football clubs, is owned and run by the fans. Barcelona FC also donate their very lucrative players jersey advertising space to UNICEF.  
-[<img src="/wp-content/uploads/2010/04/Javier_Saviola_15abr2007.jpg" alt="" title="Barcelona FC UNICEF" width="100%" height="auto"/>][1]
+[<img src="/wp-content/uploads/2010/04/Javier_Saviola_15abr2007.jpg" alt="A Barcelona player with UNICEF across the front of his shirt" title="Barcelona FC UNICEF" width="100%" height="auto"/>][1]
 
 It might be a bit out there but I also think professional clubs corrupt amateur athletes. Amateur athletes may not be directly competing for individual profits, but if they play in a sport with big money they may be motivated by future profits. The competitive aspect of sport should not be aimed at your opponents, they're there to challenge you to be your best. The purpose of the score board isn't to beat your opponent, it's purpose is to motive you to play your best.
 
 There are so many examples of unsportsmanlike acts in Professional sports and it really annoys me. Here are just a couple;  
-[<img src="/wp-content/uploads/2010/04/Hand_of_God_goal.jpg" alt="" title="Hand_of_God_goal" width="100%" height="auto" />][2]  
+[<img src="/wp-content/uploads/2010/04/Hand_of_God_goal.jpg" alt="Maradona's fist beating the England keeper to the ball" title="Hand_of_God_goal" width="100%" height="auto" />][2]  
 Maradona's Hand of God goal in the 1986 Soccer World Cup quarter finals.
 
-[<img src="/wp-content/uploads/2010/04/hopoate.jpg" alt="" title="John Hopoate" width="100%" height="auto" />][3]  
+[<img src="/wp-content/uploads/2010/04/hopoate.jpg" alt="Hopoate at the bottom of a tackle, hand where it shouldn't be" title="John Hopoate" width="100%" height="auto" />][3]  
 Hopoate inserting his fingers into the backsides of opposition players in an attempt to unsettle and unclog them.
 
 And don't get me wrong, I'm not saying that this kind of thing doesn't occur in amateur competitions, I'm saying that once it does occur it stops being sport. And if you're chasing an inflated piece of leather around a field with a group of guys for non sport related reasons, then you're just weird.

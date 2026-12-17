@@ -8,7 +8,7 @@ search_terms: [knights, code of conduct, honour, gentleman, manners, etiquette]
 
 Chivalry refers to the medieval institution of knightly virtues, of honour, and of courtly love. A noble man followed an unwritten code of chivalry toward noble ladies above all, the knight was to be gracious and gentle. The idealized relationship between knight and lady was that of honourable and virtuous courtly love.
 
-<img src="/library/images/Gregsguidetochivalry/index.1.jpg" border="0" alt="" />
+<img src="/library/images/Gregsguidetochivalry/index.1.jpg" border="0" alt="Painting of a knight freeing a woman tied to a tree, a beaten man at their feet" />
 
 Chivalry &#8211; Sir Frank Dicksee
 

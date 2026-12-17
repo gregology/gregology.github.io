@@ -13,7 +13,7 @@ search_terms: [unconference, conference, meetup, event, talks, talk, presentatio
 ---
 [Trampoline Day][1] is a self organised event and today was the first time the event had been held in Sydney. It is a two way dialogue where anyone who wishes gets an opportunity to run a talk. Mine was on Open Source and I'll upload the YouTube video shortly. Here are my notes from today.
 
-<img title="IMAG1466" src="/wp-content/uploads/2012/04/IMAG1466.jpg" alt="" width="100%" height="auto" />  
+<img title="IMAG1466" src="/wp-content/uploads/2012/04/IMAG1466.jpg" alt="The talk schedule: titles and names written in a red grid on a paper wall" width="100%" height="auto" />  
 Mornings talks
 
 **Knowledge management** with Aprill @aprillarm  
@@ -39,7 +39,7 @@ Creating business that have a social environmental impact
 The way we interact with information is changing  
 Social enterprise
 
-<img title="IMAG1467" src="/wp-content/uploads/2012/04/IMAG1467.jpg" alt="" width="100%" height="auto"/>
+<img title="IMAG1467" src="/wp-content/uploads/2012/04/IMAG1467.jpg" alt="The afternoon half of the schedule, after lunch" width="100%" height="auto"/>
 Afternoon talks
 
 **3D printing** with Adam  
@@ -67,9 +67,9 @@ Sign bank online
 **Design** with Jess  
 Products made from land fill www.xstransformed.com
 
-<img title="IMAG1468" src="/wp-content/uploads/2012/04/IMAG1468.jpg" alt="" width="100%" height="auto" />
-<img title="IMAG1469" src="/wp-content/uploads/2012/04/IMAG1469.jpg" alt="" width="100%" height="auto" />
-<img title="IMAG1470" src="/wp-content/uploads/2012/04/IMAG1470.jpg" alt="" width="100%" height="auto" />
+<img title="IMAG1468" src="/wp-content/uploads/2012/04/IMAG1468.jpg" alt="A luggage tag sewn from old food wrappers" width="100%" height="auto" />
+<img title="IMAG1469" src="/wp-content/uploads/2012/04/IMAG1469.jpg" alt="Inside a wallet made from kecap manis packets" width="100%" height="auto" />
+<img title="IMAG1470" src="/wp-content/uploads/2012/04/IMAG1470.jpg" alt="The wallet closed, with a label saying it was handmade in Indonesia from waste" width="100%" height="auto" />
 
  [1]: http://trampolineday.com/
  [2]: /wp-content/uploads/2012/04/IMAG1466.jpg

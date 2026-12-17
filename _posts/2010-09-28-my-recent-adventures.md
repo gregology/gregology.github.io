@@ -16,7 +16,7 @@ search_terms: [vibram five fingers, vibram, fivefingers, barefoot shoes, minimal
 ---
 For the last few months I've been really really busy and haven't had time to blog :( There are no signs of getting any free time in the near future but here is a quick update of what's new in my world. Toe shoes (Vibram five fingers), an antique Soviet watch (Poljot, watch of the cosmonaut), I'm on a train (like Thomas the tank Engine), and my unbreakable phone broke (I'd done some mean things to the poor fellow) :( All of which is demonstrated by this photo.
 
-<img src="/wp-content/uploads/2010/09/2010-09-28-152611.jpg" alt="" title="2010-09-28-152611" width="100%" height="auto" />
+<img src="/wp-content/uploads/2010/09/2010-09-28-152611.jpg" alt="Showing off a toe shoe and my Soviet watch" title="2010-09-28-152611" width="100%" height="auto" />
 
 There have been some other exciting events happening in my world lately. For instance, today my nephew Zander (2 ½ years old) pushed my niece / god daughter Zahli (18 months) into a pool. Zahli has only had one swimming lesson and clearly she wasn't taking notes because she just lay face down. I jumped in and pulled her out but now I'm not sure if I'm a good uncle for saving her or a bad uncle for letting it happen in the first place. Either way, I'm pretty sure she has to save my life before we're square.
 

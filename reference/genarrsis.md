@@ -8,7 +8,7 @@ redirect_from:
   - /GregologicalStudies/genarrsis
   - /gregologicalstudies/genarrsis
 ---
-<img class="aligncenter" src="/library/images/piratebible/cap%27ncrossdplank.jpg" alt="" />  
+<img class="aligncenter" src="/library/images/piratebible/cap%27ncrossdplank.jpg" alt="Jesus in a pirate hat and eye patch" />  
 001:001 In t&#8217; beginning Admiral White Beard created t&#8217; Pirates Cove and t&#8217; seven seas.
 
 001:002 And t&#8217; seven seas was without form, and void; and darkness was upon t&#8217; face o&#8217; t&#8217; deep. And t&#8217; flag o&#8217; Admiral White Beard moved upon t&#8217; face o&#8217; t&#8217; seas.
