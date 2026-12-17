@@ -1,0 +1,16 @@
+// gregology.net is served by this Worker as static assets: the Jekyll build in _site, with no script.
+// .github/workflows/pages.yml builds the site and deploys it with `wrangler deploy`.
+{
+  "name": "gregology-net",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./_site",
+    // /foo serves foo.html, and /foo redirects to /foo/ when foo/index.html exists, as on GitHub Pages
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Served only at its custom domains, gregology.net and www.gregology.net, which were attached
+  // in Cloudflare once and stay attached across deploys. A zone Redirect Rule sends www to gregology.net.
+  "workers_dev": false,
+  "preview_urls": false
+}

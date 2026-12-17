@@ -94,6 +94,7 @@ exclude:
   - vendor
   - script
   - Rakefile
+  - wrangler.jsonc
 
 prose:
   rooturl: '_posts'

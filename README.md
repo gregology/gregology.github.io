@@ -20,9 +20,9 @@ Publishing is handled by GitHub Actions in `.github/workflows/pages.yml`. Pushin
 2. Builds the site with `bundle exec jekyll build`.
 3. Shrinks the built site's fonts, CSS, JavaScript and HTML with `_tools/reduce/reduce.mjs` (see `DECISIONS.md`). `rake reduce` does the same locally, to preview what will be deployed; it needs Node 22 and git.
 4. Checks that every link in `_site/llms.txt` resolves to a file under `_site`, failing the build if any don't.
-5. Deploys the generated `_site` folder with the official `actions/deploy-pages@v4`.
+5. Deploys the generated `_site` folder to Cloudflare with `wrangler deploy`, as the static assets of the `gregology-net` Worker (`wrangler.jsonc`). gregology.net and www.gregology.net are that Worker's custom domains, and a Redirect Rule in the zone sends www to gregology.net. `_headers` sets the headers Cloudflare sends with every file.
 
-Make sure the repository Settings → Pages “Build and deployment” source is set to GitHub Actions so the workflow can publish updates.
+The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN`, a token that can edit Workers scripts and read account settings, and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Markdown twins and llms.txt
 `_plugins/markdown_page_generator.rb` writes a `.md` twin of every post and of every page linked internally from `navbar-links` in `_config.yml`. To twin a page that isn't in the nav, add `markdown_twin: true` to its front matter. The generator is the only place that decides twin URLs: it exposes them as `markdown_url` on the source page or post, and `llms.txt` links to those. `llms-full.txt` has no template; the plugin builds it from the rendered twins after the site renders.
