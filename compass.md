@@ -25,38 +25,39 @@ var economicChartData = {
         fill: false,
         data: [
           {
-            t: new Date(2019, 11, 4),
+            x: new Date(2019, 11, 4),
             y: -5.25
           }, {
-            t: new Date(2020, 6, 1),
+            x: new Date(2020, 6, 1),
             y: -6.38
           }, {
-            t: new Date(2021, 1, 4),
+            x: new Date(2021, 1, 4),
             y: -7.38
           }, {
-            t: new Date(2021, 7, 1),
+            x: new Date(2021, 7, 1),
             y: -5.13
           }, {
-            t: new Date(2022, 1, 2),
+            x: new Date(2022, 1, 2),
             y: -5.75
           }, {
-            t: new Date(2022, 7, 19),
+            x: new Date(2022, 7, 19),
             y: -7.25
           }, {
-            t: new Date(2023, 1, 2),
+            x: new Date(2023, 1, 2),
             y: -6.88
           }, {
-            t: new Date(2023, 7, 19),
+            x: new Date(2023, 7, 19),
             y: -5.5
           }, {
-            t: new Date(2024, 6, 17),
+            x: new Date(2024, 6, 17),
             y: -5.63
           }, {
-            t: new Date(2025, 1, 1),
+            x: new Date(2025, 1, 1),
             y: -5.13
           }
         ],
         borderColor: '#70c1b3',
+        backgroundColor: '#70c1b3',
         borderWidth: 3
       }
     ]
@@ -66,65 +67,53 @@ var economicChartData = {
     type: 'line',
     data: economicChartData,
     options: {
-      annotation: {
-        events: ["click"],
-        annotations: [
+      elements: {
+        point: { radius: 0 },
+        line: { tension: 0.4 }
+      },
+      plugins: {
+        legend: { display: false },
+        annotation: {
+          annotations: [
           {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2021, 8, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "#247ba0",
               content: "Right",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           },
           {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2021, 8, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "#f25f5c",
               content: "Left",
-              enabled: true,
-              position: "bottom"
+              display: true,
+              position: "end"
             },
           }
         ]
-      },
-      legend: {
-        display: false
-      },
-      elements: {
-        point: {
-          radius: 0
         }
       },
       scales: {
-        xAxes: [{
-          type: 'time',
-          time: {
-            unit: 'year'
-          }
-        }],
-        yAxes: [{
-          scaleLabel: {
-            display: false
-          },
-          ticks: {
-            suggestedMin: -10,
-            suggestedMax: 10
-          }
-        }]
+        x: { type: 'time', time: { unit: 'year' } },
+        y: {
+          suggestedMin: -10,
+          suggestedMax: 10,
+          // A darker line at 0, the middle of the compass
+          grid: { color: function (c) { return c.tick.value === 0 ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.1)'; } }
+        }
       }
     }
   });
@@ -138,38 +127,39 @@ var socialChartData = {
         fill: false,
         data: [
           {
-            t: new Date(2019, 11, 4),
+            x: new Date(2019, 11, 4),
             y: -7.28
           }, {
-            t: new Date(2020, 6, 1),
+            x: new Date(2020, 6, 1),
             y: -6.05
           }, {
-            t: new Date(2021, 1, 4),
+            x: new Date(2021, 1, 4),
             y: -6.51
           }, {
-            t: new Date(2021, 7, 1),
+            x: new Date(2021, 7, 1),
             y: -5.33
           }, {
-            t: new Date(2022, 1, 2),
+            x: new Date(2022, 1, 2),
             y: -5.79
           }, {
-            t: new Date(2022, 7, 19),
+            x: new Date(2022, 7, 19),
             y: -6.36
           }, {
-            t: new Date(2023, 1, 2),
+            x: new Date(2023, 1, 2),
             y: -6.92
           }, {
-            t: new Date(2023, 7, 19),
+            x: new Date(2023, 7, 19),
             y: -7.18
           }, {
-            t: new Date(2024, 6, 17),
+            x: new Date(2024, 6, 17),
             y: -6.1
           }, {
-            t: new Date(2025, 1, 1),
+            x: new Date(2025, 1, 1),
             y: -6.1
           }
         ],
         borderColor: '#70c1b3',
+        backgroundColor: '#70c1b3',
         borderWidth: 3
       }
     ]
@@ -179,65 +169,53 @@ var socialChartData = {
     type: 'line',
     data: socialChartData,
     options: {
-      annotation: {
-        events: ["click"],
-        annotations: [
+      elements: {
+        point: { radius: 0 },
+        line: { tension: 0.4 }
+      },
+      plugins: {
+        legend: { display: false },
+        annotation: {
+          annotations: [
           {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2021, 8, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "#247ba0",
               content: "Authoritarian",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           },
           {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2021, 8, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "#f25f5c",
               content: "Libertarian",
-              enabled: true,
-              position: "bottom"
+              display: true,
+              position: "end"
             },
           }
         ]
-      },
-      legend: {
-        display: false
-      },
-      elements: {
-        point: {
-          radius: 0
         }
       },
       scales: {
-        xAxes: [{
-          type: 'time',
-          time: {
-            unit: 'year'
-          }
-        }],
-        yAxes: [{
-          scaleLabel: {
-            display: false
-          },
-          ticks: {
-            suggestedMin: -10,
-            suggestedMax: 10
-          }
-        }]
+        x: { type: 'time', time: { unit: 'year' } },
+        y: {
+          suggestedMin: -10,
+          suggestedMax: 10,
+          // A darker line at 0, the middle of the compass
+          grid: { color: function (c) { return c.tick.value === 0 ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.1)'; } }
+        }
       }
     }
   });

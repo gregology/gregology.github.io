@@ -138,295 +138,300 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
           label: 'Electoral process & pluralism',
           data: [
             {
-              t: new Date(2006, 7, 1),
+              x: new Date(2006, 7, 1),
               y: 87.5
             }, {
-              t: new Date(2008, 7, 1),
+              x: new Date(2008, 7, 1),
               y: 87.5
             }, {
-              t: new Date(2010, 7, 1),
+              x: new Date(2010, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2011, 7, 1),
+              x: new Date(2011, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2012, 7, 1),
+              x: new Date(2012, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2013, 7, 1),
+              x: new Date(2013, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2014, 7, 1),
+              x: new Date(2014, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2015, 7, 1),
+              x: new Date(2015, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2016, 7, 1),
+              x: new Date(2016, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2017, 7, 1),
+              x: new Date(2017, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2018, 7, 1),
+              x: new Date(2018, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2019, 7, 1),
+              x: new Date(2019, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2020, 7, 1),
+              x: new Date(2020, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2021, 7, 1),
+              x: new Date(2021, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2022, 7, 1),
+              x: new Date(2022, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2023, 7, 1),
+              x: new Date(2023, 7, 1),
               y: 91.7
             }, {
-              t: new Date(2024, 7, 1),
+              x: new Date(2024, 7, 1),
               y: 91.7
             }
           ],
           borderColor: '#247ba0',
+          backgroundColor: '#247ba0',
           borderWidth: 3
         }, {
           fill: false,
           label: 'Functioning of government',
           data: [
             {
-              t: new Date(2006, 7, 1),
+              x: new Date(2006, 7, 1),
               y: 78.6
             }, {
-              t: new Date(2008, 7, 1),
+              x: new Date(2008, 7, 1),
               y: 78.6
             }, {
-              t: new Date(2010, 7, 1),
+              x: new Date(2010, 7, 1),
               y: 78.6
             }, {
-              t: new Date(2011, 7, 1),
+              x: new Date(2011, 7, 1),
               y: 75.0
             }, {
-              t: new Date(2012, 7, 1),
+              x: new Date(2012, 7, 1),
               y: 75.0
             }, {
-              t: new Date(2013, 7, 1),
+              x: new Date(2013, 7, 1),
               y: 75.0
             }, {
-              t: new Date(2014, 7, 1),
+              x: new Date(2014, 7, 1),
               y: 75.0
             }, {
-              t: new Date(2015, 7, 1),
+              x: new Date(2015, 7, 1),
               y: 75.0
             }, {
-              t: new Date(2016, 7, 1),
+              x: new Date(2016, 7, 1),
               y: 71.4
             }, {
-              t: new Date(2017, 7, 1),
+              x: new Date(2017, 7, 1),
               y: 71.4
             }, {
-              t: new Date(2018, 7, 1),
+              x: new Date(2018, 7, 1),
               y: 71.4
             }, {
-              t: new Date(2019, 7, 1),
+              x: new Date(2019, 7, 1),
               y: 71.4
             }, {
-              t: new Date(2020, 7, 1),
+              x: new Date(2020, 7, 1),
               y: 67.9
             }, {
-              t: new Date(2021, 7, 1),
+              x: new Date(2021, 7, 1),
               y: 64.3
             }, {
-              t: new Date(2022, 7, 1),
+              x: new Date(2022, 7, 1),
               y: 64.3
             }, {
-              t: new Date(2023, 7, 1),
+              x: new Date(2023, 7, 1),
               y: 64.3
             }, {
-              t: new Date(2024, 7, 1),
+              x: new Date(2024, 7, 1),
               y: 64.3
             }
           ],
           borderColor: '#f25f5c',
+          backgroundColor: '#f25f5c',
           borderWidth: 3
         }, {
           fill: false,
           label: 'Political participation',
           data: [
             {
-              t: new Date(2006, 7, 1),
+              x: new Date(2006, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2008, 7, 1),
+              x: new Date(2008, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2010, 7, 1),
+              x: new Date(2010, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2011, 7, 1),
+              x: new Date(2011, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2012, 7, 1),
+              x: new Date(2012, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2013, 7, 1),
+              x: new Date(2013, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2014, 7, 1),
+              x: new Date(2014, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2015, 7, 1),
+              x: new Date(2015, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2016, 7, 1),
+              x: new Date(2016, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2017, 7, 1),
+              x: new Date(2017, 7, 1),
               y: 72.2
             }, {
-              t: new Date(2018, 7, 1),
+              x: new Date(2018, 7, 1),
               y: 77.8
             }, {
-              t: new Date(2019, 7, 1),
+              x: new Date(2019, 7, 1),
               y: 77.8
             }, {
-              t: new Date(2020, 7, 1),
+              x: new Date(2020, 7, 1),
               y: 77.8
             }, {
-              t: new Date(2021, 7, 1),
+              x: new Date(2021, 7, 1),
               y: 88.9
             }, {
-              t: new Date(2022, 7, 1),
+              x: new Date(2022, 7, 1),
               y: 88.9
             }, {
-              t: new Date(2023, 7, 1),
+              x: new Date(2023, 7, 1),
               y: 88.9
             }, {
-              t: new Date(2024, 7, 1),
+              x: new Date(2024, 7, 1),
               y: 88.9
             }
           ],
           borderColor: '#ffe066',
+          backgroundColor: '#ffe066',
           borderWidth: 3
         }, {
           fill: false,
           label: 'Political culture',
           data: [
             {
-              t: new Date(2006, 7, 1),
+              x: new Date(2006, 7, 1),
               y: 87.5
             }, {
-              t: new Date(2008, 7, 1),
+              x: new Date(2008, 7, 1),
               y: 87.5
             }, {
-              t: new Date(2010, 7, 1),
+              x: new Date(2010, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2011, 7, 1),
+              x: new Date(2011, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2012, 7, 1),
+              x: new Date(2012, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2013, 7, 1),
+              x: new Date(2013, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2014, 7, 1),
+              x: new Date(2014, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2015, 7, 1),
+              x: new Date(2015, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2016, 7, 1),
+              x: new Date(2016, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2017, 7, 1),
+              x: new Date(2017, 7, 1),
               y: 81.3
             }, {
-              t: new Date(2018, 7, 1),
+              x: new Date(2018, 7, 1),
               y: 75.0
             }, {
-              t: new Date(2019, 7, 1),
+              x: new Date(2019, 7, 1),
               y: 75.0
             }, {
-              t: new Date(2020, 7, 1),
+              x: new Date(2020, 7, 1),
               y: 62.5
             }, {
-              t: new Date(2021, 7, 1),
+              x: new Date(2021, 7, 1),
               y: 62.5
             }, {
-              t: new Date(2022, 7, 1),
+              x: new Date(2022, 7, 1),
               y: 62.5
             }, {
-              t: new Date(2023, 7, 1),
+              x: new Date(2023, 7, 1),
               y: 62.5
             }, {
-              t: new Date(2024, 7, 1),
+              x: new Date(2024, 7, 1),
               y: 62.5
             }
           ],
           borderColor: '#70c1b3',
+          backgroundColor: '#70c1b3',
           borderWidth: 3
         }, {
           fill: false,
           label: 'Civil liberties',
           data: [
             {
-              t: new Date(2006, 7, 1),
+              x: new Date(2006, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2008, 7, 1),
+              x: new Date(2008, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2010, 7, 1),
+              x: new Date(2010, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2011, 7, 1),
+              x: new Date(2011, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2012, 7, 1),
+              x: new Date(2012, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2013, 7, 1),
+              x: new Date(2013, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2014, 7, 1),
+              x: new Date(2014, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2015, 7, 1),
+              x: new Date(2015, 7, 1),
               y: 82.4
             }, {
-              t: new Date(2016, 7, 1),
+              x: new Date(2016, 7, 1),
               y: 82.4
             }, {
-              t: new Date(2017, 7, 1),
+              x: new Date(2017, 7, 1),
               y: 82.4
             }, {
-              t: new Date(2018, 7, 1),
+              x: new Date(2018, 7, 1),
               y: 82.4
             }, {
-              t: new Date(2019, 7, 1),
+              x: new Date(2019, 7, 1),
               y: 82.4
             }, {
-              t: new Date(2020, 7, 1),
+              x: new Date(2020, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2021, 7, 1),
+              x: new Date(2021, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2022, 7, 1),
+              x: new Date(2022, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2023, 7, 1),
+              x: new Date(2023, 7, 1),
               y: 85.3
             }, {
-              t: new Date(2024, 7, 1),
+              x: new Date(2024, 7, 1),
               y: 85.3
             }
           ],
           borderColor: '#3c1642',
+          backgroundColor: '#3c1642',
           borderWidth: 3
         }
       ]
@@ -436,14 +441,18 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
     type: 'line',
     data: usChartData,
     options: {
-      annotation: {
-        events: ["click"],
-        annotations: [
+      elements: {
+        point: { radius: 0 },
+        line: { tension: 0.4 }
+      },
+      plugins: {
+        annotation: {
+          annotations: [
           {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2006, 1, 1),
             xMax: new Date(2009, 1, 20),
             yMin: 60,
@@ -454,22 +463,21 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2007, 7, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "red",
               content: "Bush",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2009, 1, 20),
             xMax: new Date(2017, 1, 20),
             yMin: 60,
@@ -480,22 +488,21 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2013, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "blue",
               content: "Obama",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2017, 1, 20),
             xMax: new Date(2021, 1, 20),
             yMin: 60,
@@ -506,22 +513,21 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2019, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "red",
               content: "Trump",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2021, 1, 20),
             xMax: new Date(2025, 1, 20),
             yMin: 60,
@@ -532,22 +538,21 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2023, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "blue",
               content: "Biden",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2025, 1, 20),
             xMax: new Date(2027, 1, 20),
             yMin: 60,
@@ -558,44 +563,23 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2026, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "red",
               content: "Trump",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }
         ]
-      },
-      elements: {
-        point: {
-          radius: 0
         }
       },
       scales: {
-        xAxes: [{
-          type: 'time',
-          ticks: {
-            unit: 'year',
-            min: 1151712000000,
-            max: 1798761600000
-          }
-        }],
-        yAxes: [{
-          scaleLabel: {
-            display: true,
-            labelString: 'Index'
-          },
-          ticks: {
-            suggestedMin: 70,
-            suggestedMax: 100
-          }
-        }]
+        x: { type: 'time', time: { unit: 'year' }, min: 1151712000000, max: 1798761600000 },
+        y: { title: { display: true, text: 'Index' }, suggestedMin: 70, suggestedMax: 100 }
       }
     }
   });
@@ -609,301 +593,306 @@ var worldChartData = {
           label: 'Australia',
           data: [
             {
-              t: new Date(2006, 1, 1),
+              x: new Date(2006, 1, 1),
               y: 90.90
             }, {
-              t: new Date(2007, 1, 1),
+              x: new Date(2007, 1, 1),
               y: 90.90
             }, {
-              t: new Date(2008, 1, 1),
+              x: new Date(2008, 1, 1),
               y: 90.90
             }, {
-              t: new Date(2009, 1, 1),
+              x: new Date(2009, 1, 1),
               y: 91.55
             }, {
-              t: new Date(2010, 1, 1),
+              x: new Date(2010, 1, 1),
               y: 92.20
             }, {
-              t: new Date(2011, 1, 1),
+              x: new Date(2011, 1, 1),
               y: 92.20
             }, {
-              t: new Date(2012, 1, 1),
+              x: new Date(2012, 1, 1),
               y: 92.20
             }, {
-              t: new Date(2013, 1, 1),
+              x: new Date(2013, 1, 1),
               y: 91.30
             }, {
-              t: new Date(2014, 1, 1),
+              x: new Date(2014, 1, 1),
               y: 90.10
             }, {
-              t: new Date(2015, 1, 1),
+              x: new Date(2015, 1, 1),
               y: 90.10
             }, {
-              t: new Date(2016, 1, 1),
+              x: new Date(2016, 1, 1),
               y: 90.10
             }, {
-              t: new Date(2017, 1, 1),
+              x: new Date(2017, 1, 1),
               y: 90.90
             }, {
-              t: new Date(2018, 1, 1),
+              x: new Date(2018, 1, 1),
               y: 90.90
             }, {
-              t: new Date(2019, 1, 1),
+              x: new Date(2019, 1, 1),
               y: 90.90
             }, {
-              t: new Date(2020, 1, 1),
+              x: new Date(2020, 1, 1),
               y: 89.60
             }, {
-              t: new Date(2021, 1, 1),
+              x: new Date(2021, 1, 1),
               y: 89.00
             }, {
-              t: new Date(2022, 1, 1),
+              x: new Date(2022, 1, 1),
               y: 87.10
             }, {
-              t: new Date(2023, 1, 1),
+              x: new Date(2023, 1, 1),
               y: 86.60
             }, {
-              t: new Date(2024, 1, 1),
+              x: new Date(2024, 1, 1),
               y: 88.50
             }
           ],
           borderColor: '#247ba0',
+          backgroundColor: '#247ba0',
           borderWidth: 3
         }, {
           fill: false,
           label: 'Canada',
           data: [
             {
-              t: new Date(2006, 1, 1),
+              x: new Date(2006, 1, 1),
               y: 90.7
             }, {
-              t: new Date(2008, 1, 1),
+              x: new Date(2008, 1, 1),
               y: 90.7
             }, {
-              t: new Date(2010, 1, 1),
+              x: new Date(2010, 1, 1),
               y: 90.8
             }, {
-              t: new Date(2011, 1, 1),
+              x: new Date(2011, 1, 1),
               y: 90.8
             }, {
-              t: new Date(2012, 1, 1),
+              x: new Date(2012, 1, 1),
               y: 90.8
             }, {
-              t: new Date(2013, 1, 1),
+              x: new Date(2013, 1, 1),
               y: 90.8
             }, {
-              t: new Date(2014, 1, 1),
+              x: new Date(2014, 1, 1),
               y: 90.8
             }, {
-              t: new Date(2015, 1, 1),
+              x: new Date(2015, 1, 1),
               y: 90.8
             }, {
-              t: new Date(2016, 1, 1),
+              x: new Date(2016, 1, 1),
               y: 91.5
             }, {
-              t: new Date(2017, 1, 1),
+              x: new Date(2017, 1, 1),
               y: 91.5
             }, {
-              t: new Date(2018, 1, 1),
+              x: new Date(2018, 1, 1),
               y: 91.5
             }, {
-              t: new Date(2019, 1, 1),
+              x: new Date(2019, 1, 1),
               y: 92.2
             }, {
-              t: new Date(2020, 1, 1),
+              x: new Date(2020, 1, 1),
               y: 92.4
             }, {
-              t: new Date(2021, 1, 1),
+              x: new Date(2021, 1, 1),
               y: 88.7
             }, {
-              t: new Date(2022, 1, 1),
+              x: new Date(2022, 1, 1),
               y: 88.8
             }, {
-              t: new Date(2023, 1, 1),
+              x: new Date(2023, 1, 1),
               y: 86.9
             }, {
-              t: new Date(2024, 1, 1),
+              x: new Date(2024, 1, 1),
               y: 86.9
             }
           ],
           borderColor: '#f25f5c',
+          backgroundColor: '#f25f5c',
           borderWidth: 3
         }, {
           fill: false,
           label: 'New Zealand',
           data: [
             {
-              t: new Date(2006, 1, 1),
+              x: new Date(2006, 1, 1),
               y: 90.10
             }, {
-              t: new Date(2008, 1, 1),
+              x: new Date(2008, 1, 1),
               y: 91.90
             }, {
-              t: new Date(2010, 1, 1),
+              x: new Date(2010, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2011, 1, 1),
+              x: new Date(2011, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2012, 1, 1),
+              x: new Date(2012, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2013, 1, 1),
+              x: new Date(2013, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2014, 1, 1),
+              x: new Date(2014, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2015, 1, 1),
+              x: new Date(2015, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2016, 1, 1),
+              x: new Date(2016, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2017, 1, 1),
+              x: new Date(2017, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2018, 1, 1),
+              x: new Date(2018, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2019, 1, 1),
+              x: new Date(2019, 1, 1),
               y: 92.60
             }, {
-              t: new Date(2020, 1, 1),
+              x: new Date(2020, 1, 1),
               y: 92.50
             }, {
-              t: new Date(2021, 1, 1),
+              x: new Date(2021, 1, 1),
               y: 93.7
             }, {
-              t: new Date(2022, 1, 1),
+              x: new Date(2022, 1, 1),
               y: 96.1
             }, {
-              t: new Date(2023, 1, 1),
+              x: new Date(2023, 1, 1),
               y: 96.1
             }, {
-              t: new Date(2024, 1, 1),
+              x: new Date(2024, 1, 1),
               y: 96.1
             }
           ],
           borderColor: '#ffe066',
+          backgroundColor: '#ffe066',
           borderWidth: 3
         }, {
           fill: false,
           label: 'United Kingdom',
           data: [
             {
-              t: new Date(2006, 1, 1),
+              x: new Date(2006, 1, 1),
               y: 80.80
             }, {
-              t: new Date(2008, 1, 1),
+              x: new Date(2008, 1, 1),
               y: 81.50
             }, {
-              t: new Date(2010, 1, 1),
+              x: new Date(2010, 1, 1),
               y: 81.60
             }, {
-              t: new Date(2011, 1, 1),
+              x: new Date(2011, 1, 1),
               y: 81.60
             }, {
-              t: new Date(2012, 1, 1),
+              x: new Date(2012, 1, 1),
               y: 82.10
             }, {
-              t: new Date(2013, 1, 1),
+              x: new Date(2013, 1, 1),
               y: 83.10
             }, {
-              t: new Date(2014, 1, 1),
+              x: new Date(2014, 1, 1),
               y: 83.10
             }, {
-              t: new Date(2015, 1, 1),
+              x: new Date(2015, 1, 1),
               y: 83.10
             }, {
-              t: new Date(2016, 1, 1),
+              x: new Date(2016, 1, 1),
               y: 83.60
             }, {
-              t: new Date(2017, 1, 1),
+              x: new Date(2017, 1, 1),
               y: 85.30
             }, {
-              t: new Date(2018, 1, 1),
+              x: new Date(2018, 1, 1),
               y: 85.30
             }, {
-              t: new Date(2019, 1, 1),
+              x: new Date(2019, 1, 1),
               y: 85.20
             }, {
-              t: new Date(2020, 1, 1),
+              x: new Date(2020, 1, 1),
               y: 85.40
             }, {
-              t: new Date(2021, 1, 1),
+              x: new Date(2021, 1, 1),
               y: 81.00
             }, {
-              t: new Date(2022, 1, 1),
+              x: new Date(2022, 1, 1),
               y: 82.80
             }, {
-              t: new Date(2023, 1, 1),
+              x: new Date(2023, 1, 1),
               y: 82.80
             }, {
-              t: new Date(2024, 1, 1),
+              x: new Date(2024, 1, 1),
               y: 83.40
             }
           ],
           borderColor: '#70c1b3',
+          backgroundColor: '#70c1b3',
           borderWidth: 3
         }, {
           fill: false,
           label: 'United States',
           data: [
             {
-              t: new Date(2006, 1, 1),
+              x: new Date(2006, 1, 1),
               y: 82.2
             }, {
-              t: new Date(2008, 1, 1),
+              x: new Date(2008, 1, 1),
               y: 82.2
             }, {
-              t: new Date(2010, 1, 1),
+              x: new Date(2010, 1, 1),
               y: 81.8
             }, {
-              t: new Date(2011, 1, 1),
+              x: new Date(2011, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2012, 1, 1),
+              x: new Date(2012, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2013, 1, 1),
+              x: new Date(2013, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2014, 1, 1),
+              x: new Date(2014, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2015, 1, 1),
+              x: new Date(2015, 1, 1),
               y: 80.5
             }, {
-              t: new Date(2016, 1, 1),
+              x: new Date(2016, 1, 1),
               y: 79.8
             }, {
-              t: new Date(2017, 1, 1),
+              x: new Date(2017, 1, 1),
               y: 79.8
             }, {
-              t: new Date(2018, 1, 1),
+              x: new Date(2018, 1, 1),
               y: 79.6
             }, {
-              t: new Date(2019, 1, 1),
+              x: new Date(2019, 1, 1),
               y: 79.6
             }, {
-              t: new Date(2020, 1, 1),
+              x: new Date(2020, 1, 1),
               y: 79.2
             }, {
-              t: new Date(2021, 1, 1),
+              x: new Date(2021, 1, 1),
               y: 78.5
             }, {
-              t: new Date(2022, 1, 1),
+              x: new Date(2022, 1, 1),
               y: 78.5
             }, {
-              t: new Date(2023, 1, 1),
+              x: new Date(2023, 1, 1),
               y: 78.5
             }, {
-              t: new Date(2024, 1, 1),
+              x: new Date(2024, 1, 1),
               y: 78.5
             }
           ],
           borderColor: '#3c1642',
+          backgroundColor: '#3c1642',
           borderWidth: 3
         }
       ]
@@ -914,27 +903,12 @@ var worldChartData = {
     data: worldChartData,
     options: {
       elements: {
-        point: {
-          radius: 0
-        }
+        point: { radius: 0 },
+        line: { tension: 0.4 }
       },
       scales: {
-        xAxes: [{
-          type: 'time',
-          time: {
-            unit: 'year'
-          }
-        }],
-        yAxes: [{
-          scaleLabel: {
-            display: true,
-            labelString: 'Index'
-          },
-          ticks: {
-            suggestedMin: 75,
-            suggestedMax: 100
-          }
-        }]
+        x: { type: 'time', time: { unit: 'year' } },
+        y: { title: { display: true, text: 'Index' }, suggestedMin: 75, suggestedMax: 100 }
       }
     }
   });
@@ -947,59 +921,60 @@ var worldChartData = {
           label: 'United States',
           data: [
             {
-              t: new Date(2006, 1, 1),
+              x: new Date(2006, 1, 1),
               y: 82.2
             }, {
-              t: new Date(2008, 1, 1),
+              x: new Date(2008, 1, 1),
               y: 82.2
             }, {
-              t: new Date(2010, 1, 1),
+              x: new Date(2010, 1, 1),
               y: 81.8
             }, {
-              t: new Date(2011, 1, 1),
+              x: new Date(2011, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2012, 1, 1),
+              x: new Date(2012, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2013, 1, 1),
+              x: new Date(2013, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2014, 1, 1),
+              x: new Date(2014, 1, 1),
               y: 81.1
             }, {
-              t: new Date(2015, 1, 1),
+              x: new Date(2015, 1, 1),
               y: 80.5
             }, {
-              t: new Date(2016, 1, 1),
+              x: new Date(2016, 1, 1),
               y: 79.8
             }, {
-              t: new Date(2017, 1, 1),
+              x: new Date(2017, 1, 1),
               y: 79.8
             }, {
-              t: new Date(2018, 1, 1),
+              x: new Date(2018, 1, 1),
               y: 79.6
             }, {
-              t: new Date(2019, 1, 1),
+              x: new Date(2019, 1, 1),
               y: 79.6
             }, {
-              t: new Date(2020, 1, 1),
+              x: new Date(2020, 1, 1),
               y: 79.2
             }, {
-              t: new Date(2021, 1, 1),
+              x: new Date(2021, 1, 1),
               y: 78.5
             }, {
-              t: new Date(2022, 1, 1),
+              x: new Date(2022, 1, 1),
               y: 78.5
             }, {
-              t: new Date(2023, 1, 1),
+              x: new Date(2023, 1, 1),
               y: 78.5
             }, {
-              t: new Date(2024, 1, 1),
+              x: new Date(2024, 1, 1),
               y: 78.5
             }
           ],
           borderColor: '#000000',
+          backgroundColor: '#000000',
           borderWidth: 5
         }
       ]
@@ -1009,14 +984,18 @@ var worldChartData = {
     type: 'line',
     data: usChartDataZoomed,
     options: {
-      annotation: {
-        events: ["click"],
-        annotations: [
+      elements: {
+        point: { radius: 0 },
+        line: { tension: 0.4 }
+      },
+      plugins: {
+        annotation: {
+          annotations: [
           {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2006, 1, 1),
             xMax: new Date(2009, 1, 20),
             yMin: 77,
@@ -1027,22 +1006,21 @@ var worldChartData = {
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2007, 7, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "red",
               content: "Bush",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2009, 1, 20),
             xMax: new Date(2017, 1, 20),
             yMin: 77,
@@ -1053,22 +1031,21 @@ var worldChartData = {
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2013, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "blue",
               content: "Obama",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2017, 1, 20),
             xMax: new Date(2021, 1, 20),
             yMin: 77,
@@ -1079,22 +1056,21 @@ var worldChartData = {
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2019, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "red",
               content: "Trump",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2021, 1, 20),
             xMax: new Date(2025, 1, 20),
             yMin: 77,
@@ -1105,22 +1081,21 @@ var worldChartData = {
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2023, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "blue",
               content: "Biden",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "beforeDatasetsDraw",
             type: "box",
-            xScaleID: "x-axis-0",
-            yScaleID: "y-axis-0",
+            xScaleID: "x",
+            yScaleID: "y",
             xMin: new Date(2025, 1, 20),
             xMax: new Date(2027, 1, 20),
             yMin: 60,
@@ -1131,80 +1106,56 @@ var worldChartData = {
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "vertical",
-            scaleID: "x-axis-0",
+            scaleID: "x",
             value: new Date(2026, 1, 1),
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "red",
               content: "Trump",
-              enabled: true,
-              position: "top"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "horizontal",
-            scaleID: "y-axis-0",
+            scaleID: "y",
             value: 80,
             borderColor: "rgba(256,256,256,0.7)",
             borderWidth: 2,
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "horizontal",
-            scaleID: "y-axis-0",
+            scaleID: "y",
             value: 81,
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "#3030FF",
               content: "Full democracy",
-              enabled: true,
-              position: "left"
+              display: true,
+              position: "start"
             },
           }, {
             drawTime: "afterDatasetsDraw",
             type: "line",
-            mode: "horizontal",
-            scaleID: "y-axis-0",
+            scaleID: "y",
             value: 79,
             borderColor: "rgba(0,0,0,0)",
             borderWidth: 0,
             label: {
               backgroundColor: "#8080FF",
               content: "Flawed democracy",
-              enabled: true,
-              position: "left"
+              display: true,
+              position: "start"
             },
           }
         ]
-      },
-      elements: {
-        point: {
-          radius: 0
         }
       },
       scales: {
-        xAxes: [{
-          type: 'time',
-          ticks: {
-            unit: 'year',
-            min: 1151712000000,
-            max: 1798761600000
-          }
-        }],
-        yAxes: [{
-          scaleLabel: {
-            display: true,
-            labelString: 'Index'
-          },
-          ticks: {
-            suggestedMin: 77,
-            suggestedMax: 83
-          }
-        }]
+        x: { type: 'time', time: { unit: 'year' }, min: 1151712000000, max: 1798761600000 },
+        y: { title: { display: true, text: 'Index' }, suggestedMin: 77, suggestedMax: 83 }
       }
     }
   });

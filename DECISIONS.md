@@ -42,6 +42,8 @@ The costs: without JavaScript the page is plain headings with no clock, and the 
 
 A post with a video loaded about 2 MB of third-party script before the reader scrolled or clicked anything: Disqus and the trackers it brings, YouTube's player, and Font Awesome's 1.5 MB script, which drew 17 icons. Disqus has since been removed (see the next section).
 
+- jQuery loads only with the Office Assistant (`_includes/clippy.html`), the one thing that uses it. It used to load on every page, 88 KB, for the navbar script, which now uses the DOM directly (`js/main.js`). It stays on 3.x because 4.0 removed `$.trim`, which `js/office-assistant.js` uses.
+- Charts are drawn by Chart.js 4, served from the site with its annotation plugin and date adapter, and load only on pages with `chart: true` (`_includes/head.html`). The one Google Chart, which loaded Google's chart loader, was redrawn with it.
 - A YouTube video is its thumbnail with a play button until it's clicked (`_includes/youtube_player.html`, `js/youtube-player.js`). Without JavaScript the thumbnail links to the video on YouTube.
 - Icons are inline SVGs from `_data/icons.yml`, copied from Font Awesome Free. The footer's icons draw the same shapes Font Awesome layered, and render pixel-identical. A new icon needs its width and path copied from Font Awesome into that file.
 - Google Fonts load with `display=swap`, so text shows in a fallback font until the web font arrives instead of being hidden for up to 3 seconds. Self-hosting the fonts would avoid the swap but was rejected: GitHub Pages caches every file for 10 minutes, while Google caches font files for a year.

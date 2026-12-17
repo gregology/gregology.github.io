@@ -12,7 +12,8 @@
     var version = '?v=' + encodeURIComponent(window.CLIPPY_PAGE.version);
 
     function loadScripts() {
-      ['/js/clippy.js', '/js/office-assistant.js'].forEach(function (src) {
+      // jQuery is only needed by the Office Assistant, so it loads with it
+      ['/js/jquery.min.js', '/js/clippy.js', '/js/office-assistant.js'].forEach(function (src) {
         var script = document.createElement('script');
         script.src = base + src + version;
         script.async = false; // run in this order
