@@ -26,20 +26,12 @@
     {% endfor %}
   {% endif %}
 
-  {% if layout.common-googlefonts or page.googlefonts %}
-    <!-- The font files come from here once the stylesheets below arrive, so connect early -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  {% endif %}
+  <!-- Start the two fonts every page uses before the stylesheet asks for them (css/fonts.css) -->
+  <link rel="preload" href="/fonts/lora-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/open-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   {% if content contains 'youtube-player' %}
     <!-- Video thumbnails (_includes/youtube_player.html) come from here -->
     <link rel="preconnect" href="https://i.ytimg.com" />
-  {% endif %}
-
-  {% comment %} display=swap shows text in a fallback font until the web font arrives, instead of hiding it {% endcomment %}
-  {% if layout.common-googlefonts %}
-    {% for font in layout.common-googlefonts %}
-      <link rel="stylesheet" href="//fonts.googleapis.com/css?family={{ font }}&amp;display=swap" />
-    {% endfor %}
   {% endif %}
 
   {% if page.ext-css %}
@@ -51,12 +43,6 @@
   {% if page.css %}
     {% for css in page.css %}
       <link rel="stylesheet" href="{{ css | prepend: site.baseurl | replace: '//', '/' }}" />
-    {% endfor %}
-  {% endif %}
-
-  {% if page.googlefonts %}
-    {% for font in page.googlefonts %}
-      <link rel="stylesheet" href="//fonts.googleapis.com/css?family={{ font }}&amp;display=swap" />
     {% endfor %}
   {% endif %}
 
