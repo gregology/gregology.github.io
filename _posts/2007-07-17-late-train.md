@@ -14,8 +14,8 @@ I didn't get home until after 9pm yesterday :( the whole trip from Swanage to Du
 
 Now for some photos :)
 
-<img src="wp-content/uploads/2007/07/DSC08631.JPG" width="360" height="270" title="Cultured Greg" />  
+<img src="/wp-content/uploads/2007/07/DSC08631.JPG" width="360" height="270" title="Cultured Greg" />  
 Taken in the Louvre, I'm cultured 😉
 
-<img src="wp-content/uploads/2007/07/DSC08063.JPG" width="360" height="480" title="Feeding Horses" />  
+<img src="/wp-content/uploads/2007/07/DSC08063.JPG" width="360" height="480" title="Feeding Horses" />  
 Feeding Horses in France
