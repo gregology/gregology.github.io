@@ -3,8 +3,6 @@ POST_DIR = "_posts"
 desc 'create new post'
 # rake new My New Post
 task :new do
-  require 'rubygems'
-  require 'chronic'
 
   ARGV.each { |a| task a.to_sym do ; end }
 
@@ -43,65 +41,12 @@ HTML
 end
 
 
-desc 'create YouTube channel video posts'
-task :ytvids do
-  require 'yaml'
-  require 'yt'
-  creds = YAML.load_file('_creds.yml')
-  api_key = creds["google"]["api_key"]
-  Yt.configure do |config|
-    config.api_key = api_key
-  end
-
-  playlist = Yt::Playlist.new id: 'PL-3STrNltv3dVQBJPtpfRxdF3oKZeoIvp'
-  puts playlist.title
-
-  playlist.playlist_items.each do |video|
-    filename = (video.published_at.strftime("%Y-%m-%d") + " " + video.title.downcase).parameterize + ".md"
-    permalink = "/" + video.published_at.strftime("%Y/%m") + "/" + video.title.downcase.parameterize
-    path = File.join(POST_DIR, filename)
-
-    unless File.exist?(path)
-      post = <<-HTML
----
-title: "TITLE"
-author: Greg
-layout: post
-permalink: PERMALINK
-published_at: DATE
-comments: True
-licence: Creative Commons
-categories:
-  - YouTube
-tags:
-  - sailing
----
-
-{% include youtube_player.html id='VIDEO_ID' %}
-
-DESCRIPTION
-
-HTML
-      post \
-        .gsub!('TITLE', video.title) \
-        .gsub!('DATE', video.published_at.to_s) \
-        .gsub!('PERMALINK', permalink) \
-        .gsub!('VIDEO_ID', video.video_id) \
-        .gsub!('DESCRIPTION', video.description)
-      File.open(path, 'w') do |file|
-        file.puts post
-      end
-      puts "new post generated in #{path}"
-    end
-  end
-end
-
-
 desc 'collect Wikipedia edits'
 task :wikipedia do
+  require 'date'
   require 'json'
   require 'net/http'
-  require 'active_support/core_ext/hash'
+  require 'nokogiri'
 
   edits = []
 
@@ -109,14 +54,16 @@ task :wikipedia do
   years.each do | year |
     puts "collecting wikipedia edits from #{year}"
     url = "https://en.wikipedia.org/w/api.php?action=feedcontributions&user=gregology&year=#{year}"
-    s = Net::HTTP.get_response(URI.parse(url)).body
-    new_edits = Hash.from_xml(s)
-    edits += new_edits['rss']['channel']['item']
+    feed = Nokogiri::XML(Net::HTTP.get_response(URI.parse(url)).body)
+    feed.remove_namespaces!
+    edits += feed.xpath('/rss/channel/item').map do |item|
+      item.element_children.to_h { |field| [field.name, field.text] }
+    end
   end
 
   edits = edits.uniq
   puts "#{edits.count} edits collected"
-  edits = edits.each {|edit| edit['pubDate'] = edit['pubDate'].to_datetime.to_s }
+  edits = edits.each {|edit| edit['pubDate'] = DateTime.parse(edit['pubDate']).to_s }
   edits = edits.sort_by { |edit| edit['pubDate'] }
 
   File.open('api/wikipedia.json', 'w+') do |file|
@@ -138,7 +85,7 @@ task :reddit do
   max_tries = 50
   max_tries.times do
     url = "https://www.reddit.com/user/gregologynet.json" + (after.nil? ? '' : "?after=#{after}")
-    response = open(url, 'User-Agent' => useragent).read
+    response = URI.open(url, 'User-Agent' => useragent).read
     new_posts = JSON.parse(response)
 
     puts "collected #{new_posts['data']['children'].count} posts from #{url}"

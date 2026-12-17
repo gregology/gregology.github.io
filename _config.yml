@@ -32,6 +32,7 @@ author:
   name: Greg Clarke
   github: gregology
   mastodon: https://clar.ke
+  fediverse: "@greg@clar.ke"
   reddit: gregologynet
   linkedin: gregology
   stackoverflow: 1142113/gregology
@@ -93,6 +94,7 @@ exclude:
   - "public_key_site"
   - vendor
   - script
+  - Rakefile
 
 prose:
   rooturl: '_posts'
@@ -144,9 +146,3 @@ prose:
           element: "checkbox"
           label: "Publish"
           help: "Check to publish post, uncheck to hide."
-
-plugins:
-  - jekyll-redirect-from
-  - jekyll-seo-tag
-  - jekyll-sitemap
-  - jemoji
