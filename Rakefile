@@ -162,3 +162,9 @@ desc 'sign every post and signed page again'
 task :resign do
   sh 'script/sign_content.sh --resign'
 end
+
+desc 'build the site, then make WebP copies of any images it shows that have none (needs Pillow)'
+task :images do
+  sh 'bundle exec jekyll build --quiet'
+  sh 'python3 _tools/images/optimize.py'
+end
