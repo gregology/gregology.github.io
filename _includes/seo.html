@@ -2,7 +2,7 @@
 Title, description, canonical link, link previews (Open Graph) and structured data (JSON-LD)
 for search engines and for sites that show a preview of a shared link.
 Front matter it reads: title, description (else the post's excerpt), image, image_alt, date,
-last_modified_at and tags.
+last_modified_at and tags. The Person on /about/ and /resume/ comes from site.author in _config.yml.
 {% endcomment %}
 {%- assign seo_site_title = site.title | markdownify | strip_html | normalize_whitespace | escape_once -%}
 {%- assign seo_page_title = page.title | default: site.title | markdownify | strip_html | normalize_whitespace | escape_once -%}
@@ -59,8 +59,41 @@ last_modified_at and tags.
   <meta property="article:tag" content="{{ tag | escape_once }}" />
   {%- endfor %}
   {%- endif %}
+{%- assign seo_person_id = site.url | append: "/#greg" -%}
 {%- capture seo_author -%}
-  {"@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ site.url | append: "/about/" | jsonify }}}
+  {"@type": "Person", "@id": {{ seo_person_id | jsonify }}, "name": {{ site.author.name | jsonify }}, "url": {{ site.url | append: "/about/" | jsonify }}}
+{%- endcapture %}
+{%- comment %} The full Person, on the pages about Greg: /about/ and /resume/ {% endcomment -%}
+{%- capture seo_person -%}
+    {
+      "@type": "Person",
+      "@id": {{ seo_person_id | jsonify }},
+      "name": {{ site.author.name | jsonify }},
+      "url": {{ site.url | append: "/about/" | jsonify }},
+      "image": {{ site.logo | absolute_url | jsonify }},
+      "jobTitle": {{ site.author.job_title | jsonify }},
+      "description": {{ site.author.headline | jsonify }},
+      "email": {{ site.author.email | prepend: "mailto:" | jsonify }},
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": {{ site.author.locality | jsonify }},
+        "addressRegion": {{ site.author.region | jsonify }},
+        "addressCountry": {{ site.author.country | jsonify }}
+      },
+      "nationality": [
+        {%- for country in site.author.nationalities %}{"@type": "Country", "name": {{ country | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor -%}
+      ],
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": {{ site.author.alumni_of | jsonify }}},
+      "knowsAbout": {{ site.author.knows_about | jsonify }},
+      "sameAs": [
+        {%- if site.author.fediverse %}{{ seo_mastodon | jsonify }}, {% endif -%}
+        "https://github.com/{{ site.author.github }}",
+        "https://linkedin.com/in/{{ site.author.linkedin }}",
+        "https://reddit.com/user/{{ site.author.reddit }}",
+        "https://stackoverflow.com/users/{{ site.author.stackoverflow }}",
+        "https://www.youtube.com/{{ site.author.youtube }}"
+      ]
+    }
 {%- endcapture %}
   <script type="application/ld+json">
   {%- if seo_is_post %}
@@ -82,25 +115,14 @@ last_modified_at and tags.
     "keywords": {{ page.tags | jsonify | replace: "</", "<\/" }}
     {%- endif %}
   }
-  {%- elsif page.url == "/about/" %}
+  {%- elsif page.url == "/about/" or page.url == "/resume/" %}
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    "name": {{ seo_page_title_text | jsonify | replace: "</", "<\/" }},
+    "description": {{ seo_description_text | jsonify | replace: "</", "<\/" }},
     "url": {{ seo_url | jsonify }},
-    "mainEntity": {
-      "@type": "Person",
-      "name": {{ site.author.name | jsonify }},
-      "url": {{ site.url | jsonify }},
-      "image": {{ site.logo | absolute_url | jsonify }},
-      "sameAs": [
-        {%- if site.author.fediverse %}{{ seo_mastodon | jsonify }}, {% endif -%}
-        "https://github.com/{{ site.author.github }}",
-        "https://linkedin.com/in/{{ site.author.linkedin }}",
-        "https://reddit.com/user/{{ site.author.reddit }}",
-        "https://stackoverflow.com/users/{{ site.author.stackoverflow }}",
-        "https://www.youtube.com/{{ site.author.youtube }}"
-      ]
-    }
+    "mainEntity": {{ seo_person }}
   }
   {%- else %}
   {

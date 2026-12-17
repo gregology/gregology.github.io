@@ -12,6 +12,9 @@
   <script src="/js/chartjs-plugin-annotation.min.js"></script>
   {% endif %}
 
+  {%- if page.markdown_url %}
+  <link rel="alternate" type="text/markdown" title="{{ page.title | default: site.title | strip_html | escape_once }} (markdown)" href="{{ page.markdown_url | absolute_url }}" />
+  {%- endif %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} {{ site.title-separator }} {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
 
   {% if layout.common-ext-css %}

@@ -6,6 +6,16 @@ permalink: /llms.txt
 
 > {{ site.description }}
 
+Greg Clarke's personal site and blog. Greg is a staff engineer building AI-assisted developer tooling and automations. He's open to work, but not in a rush.
+
+## Hiring
+
+- [Résumé (markdown)]({{ site.url }}/resume.md): roles he's open to, engagement types, location, right to work, contact details and work history. Also as [HTML]({{ site.url }}/resume/) and [PDF]({{ site.url }}/resume.pdf)
+- [Secure contact (markdown)]({{ site.url }}/secure.md): email, Signal, Telegram and his public key
+- Contact: [greg@gho.st](mailto:greg@gho.st) or [book a call](https://cal.com/gregclarke)
+- Location: remote from Prince Edward County, Ontario, Canada (Eastern time)
+- Signed copy of the résumé: [resume.source.md]({{ site.url }}/resume.source.md), [signature]({{ site.url }}/resume.source.md.sig), [public key]({{ site.url }}/public_key.pem)
+
 ## Pages
 {% assign md_pages = site.pages | where: "twin_kind", "page" -%}
 {% for page in md_pages -%}
@@ -13,7 +23,10 @@ permalink: /llms.txt
 - [{{ page.title }}]({{ site.url }}{{ page.original_url }}): [{{ page.title }} (markdown)]({{ site.url }}{{ page.url }})
 {% endif -%}
 {% endfor %}
-## Posts
+## Optional
+
+Every blog post, newest first. Most of them aren't about work.
+
 {% for post in site.posts -%}
 - [{{ post.title }}]({{ site.url }}{{ post.url }}): [{{ post.title }} (markdown)]({{ site.url }}{{ post.markdown_url }})
 {% endfor %}

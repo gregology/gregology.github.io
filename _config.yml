@@ -46,6 +46,15 @@ author:
   life_expectancy_years: 86
   life_expectancy_source: https://www.sunlife.ca/ca/Tools+and+Resources/Tools+and+Calculators/Life+expectancy+calculator?vgnLocale=en_CA
   dob: "1983-05-03T06:05:00.000+01:00"
+  # For the Person structured data on /about/ and /resume/ (_includes/seo.html). Keep in step with resume.md
+  job_title: "Staff Engineer"
+  headline: "Staff engineer building AI-assisted developer tooling and automations."
+  locality: "Prince Edward County"
+  region: "ON"
+  country: "CA"
+  nationalities: [Canada, Australia, Ireland, United Kingdom]
+  alumni_of: "Murdoch University"
+  knows_about: [Python, SQL, Bash, Ruby, Linux, Docker, GCP, AWS, Cloudflare, dbt, Spark, BigQuery, LLM systems, AI-assisted developer tooling, vLLM, Ollama, llama.cpp, CI/CD, ESP32]
 
 url-pretty: "Gregology.net"
 
