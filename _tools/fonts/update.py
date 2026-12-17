@@ -8,17 +8,29 @@ font file it lists into fonts/, and writes css/fonts.css with the same
 subset (latin, cyrillic, ...), and browsers only download the subsets a page
 uses, as they did from Google.
 
+Each rule's unicode-range is cut down to the characters its file can draw.
+Google's ranges claim more: its math and symbols files claim arrows such as
+← and →, which neither font has, so browsers downloaded them for every post's
+Previous and Next links only to draw the arrows in a system font anyway.
+
+Needs fontTools with Brotli, to read the files: pip install fonttools brotli
 Run it from the repository root to update the fonts: python3 _tools/fonts/update.py
 Then check the site and commit fonts/ and css/fonts.css.
 
 _includes/head.html preloads fonts/lora-normal-latin.woff2 and
 fonts/open-sans-normal-latin.woff2, so keep those names.
 """
+import io
 import re
 import sys
 import tempfile
 import urllib.request
 from pathlib import Path
+
+try:
+    from fontTools.ttLib import TTFont
+except ImportError:
+    sys.exit('needs fontTools with Brotli: pip install fonttools brotli')
 
 FAMILIES = 'family=Lora:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800'
 CSS_URL = f'https://fonts.googleapis.com/css2?{FAMILIES}&display=swap'
@@ -40,6 +52,29 @@ def field(body, name):
     if not match:
         sys.exit(f'no {name} in a @font-face rule from Google: {body.strip()}')
     return match.group(1).strip()
+
+
+def parse_range(text):
+    """The code points in a unicode-range value such as 'U+0000-00FF, U+0131'."""
+    points = set()
+    for part in text.split(','):
+        first, _, last = part.strip().upper().removeprefix('U+').partition('-')
+        points.update(range(int(first, 16), int(last or first, 16) + 1))
+    return points
+
+
+def format_range(points):
+    """A unicode-range value for a set of code points, joining runs into spans."""
+    spans, ordered = [], sorted(points)
+    start = prev = ordered[0]
+    for point in ordered[1:] + [None]:
+        if point is not None and point == prev + 1:
+            prev = point
+            continue
+        spans.append(f'U+{start:04X}' if start == prev else f'U+{start:04X}-{prev:04X}')
+        if point is not None:
+            start = prev = point
+    return ', '.join(spans)
 
 
 def main():
@@ -66,6 +101,12 @@ def main():
             data = fetch(url.group(1))
             if data[:4] != b'wOF2':
                 sys.exit(f'{url.group(1)} is not a WOFF2 file')
+            # Only claim the characters the file can draw, so a browser never downloads it for
+            # a character it will draw in another font anyway
+            drawn = parse_range(field(body, 'unicode-range')) & set(TTFont(io.BytesIO(data)).getBestCmap())
+            if not drawn:
+                print(f'skipped {name}: it draws none of the characters Google gives it')
+                continue
             (Path(tmp) / name).write_bytes(data)
             files[name] = len(data)
 
@@ -77,7 +118,7 @@ def main():
                 f"  font-weight: {field(body, 'font-weight')};\n"
                 '  font-display: swap;\n'
                 f'  src: url(/fonts/{name}) format("woff2");\n'
-                f"  unicode-range: {field(body, 'unicode-range')};\n"
+                f'  unicode-range: {format_range(drawn)};\n'
                 '}\n'
             )
 
@@ -94,7 +135,8 @@ def main():
         '/* Lora and Open Sans, served from this site. Written by _tools/fonts/update.py from\n'
         '   Google Fonts: run that to update them rather than editing this file. Both fonts are\n'
         '   under the SIL Open Font License (fonts/*-OFL.txt). Rules are in Google\'s order, which\n'
-        '   puts latin last so it wins where subsets overlap. */\n\n'
+        '   puts latin last so it wins where subsets overlap. Each unicode-range lists only the\n'
+        '   characters its file can draw. */\n\n'
         + '\n'.join(rules)
     )
     print(f'{len(files)} font files, {sum(files.values()) // 1024} KB, and {CSS_FILE} written')
