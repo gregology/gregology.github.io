@@ -35,6 +35,25 @@ jobs:
       - name: Build site
         run: bundle exec jekyll build --trace
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: _tools/reduce/package-lock.json
+
+      # The trimmed jQuery build, which reduce.mjs makes from jQuery's source
+      - name: Cache the reduce step's builds
+        uses: actions/cache@v4
+        with:
+          path: _tools/reduce/.cache
+          key: reduce-${{ hashFiles('_tools/reduce/reduce.mjs', '_tools/reduce/package-lock.json') }}
+
+      - name: Shrink fonts, CSS and JavaScript
+        run: |
+          npm ci --prefix _tools/reduce --no-audit --no-fund
+          node _tools/reduce/reduce.mjs _site
+
       - name: Generate resume PDF
         run: |
           awk '/^---$/{c++;next} c>=2' resume.md | \
