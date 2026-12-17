@@ -1,8 +1,12 @@
 {% comment %}
   Loads linked pages before they are clicked, so navigating feels instant.
   Chrome and Edge read these rules; other browsers ignore them.
-  - The navbar's pages are prerendered (fully drawn in the background) as soon as the page loads.
-  - Any other page link is prerendered once the pointer rests on it.
+  - The likeliest next pages are prerendered (fully drawn in the background) as soon as the page
+    loads: the navbar's always-visible links (home, Posts, Contact), and links marked
+    data-prerender, which are a post's Previous and Next and the five newest posts on the home page
+    and /posts/. Chrome stops at 10 a page, so keep the total under that.
+  - Any other page link is prerendered once the pointer rests on it for about 10 ms, or on a phone
+    once it scrolls into view. Chrome keeps 2 of these at a time, dropping the oldest.
   - The HTML of other page links is prefetched straight away (Chrome stops at 50 a page).
   Files that aren't pages (signatures, sources, PDFs, images, feeds, keys) are never fetched.
   See DECISIONS.md, "Pages are loaded before they are clicked".
@@ -12,7 +16,7 @@
   "prerender": [
     {
       "where": { "and": [
-        { "selector_matches": "#main-navbar a" },
+        { "selector_matches": "[data-prerender], .navbar-brand, #main-navbar .navbar-nav > li > a" },
         { "href_matches": "/*" },
         { "not": { "selector_matches": "[download]" } }
       ] },
@@ -27,7 +31,7 @@
         ] } },
         { "not": { "selector_matches": "[download], [target=_blank], [rel~=nofollow]" } }
       ] },
-      "eagerness": "moderate"
+      "eagerness": "eager"
     }
   ],
   "prefetch": [
