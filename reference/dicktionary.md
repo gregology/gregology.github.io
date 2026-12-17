@@ -33,8 +33,6 @@ clippy_help: It looks like you're writing a cover letter and need euphemisms for
 
 The largest list of penis euphemisms  
 
-{% include footionary.html type='dicktionary' submit_slogan='Submit your own dick!'%}
-
 {::options parse_block_html="true" /}
 
 

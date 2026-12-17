@@ -6,8 +6,6 @@ search_terms: [slang, synonyms, intercourse]
 ---
  The largest list of sex euphemisms  
 
-{% include footionary.html type='sextionary' submit_slogan='Submit your own sex euphemism!'%}
-
 **[A](#A)**
 
   * A bit of the old in & out

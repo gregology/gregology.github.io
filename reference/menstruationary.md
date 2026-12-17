@@ -6,8 +6,6 @@ search_terms: [period, periods, time of the month, aunt flo, slang, synonyms]
 ---
  The largest list of menstruation euphemisms  
 
-{% include footionary.html type='menstruationary' submit_slogan='Submit your own menstruation!'%}
-
 **[A](#A)**
 
   * All anal sex week
