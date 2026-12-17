@@ -10,10 +10,6 @@ redirect_from:
 
 List of prime numbers in binary from 0 to 2¹⁶. I was searching for this and couldn't find it.
   
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100&display=swap');
-</style>
-
 <script>
   function dec2bin(dec) {
     return (dec >>> 0).toString(2);
