@@ -18,8 +18,7 @@ clippy_help: It looks like you're trying to hire Greg. Consider paying him in ch
 
 Email: [greg@gho.st](mailto:greg@gho.st)  
 Signal: [+1 613 262 6705](https://signal.me/#p/+16132626705)  
-Book a call: [cal.com/gregclarke](https://cal.com/gregclarke)  
-More: [secure contact](https://gregology.net/secure/) (PGP key, Telegram)
+Book a call: [cal.clar.ke](https://cal.clar.ke)  
 
 ## Summary
 
