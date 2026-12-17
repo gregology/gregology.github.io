@@ -18,8 +18,9 @@ Publishing is handled by GitHub Actions in `.github/workflows/pages.yml`. Pushin
 
 1. Installs Ruby and the gems defined in `Gemfile.lock`.
 2. Builds the site with `bundle exec jekyll build`.
-3. Checks that every link in `_site/llms.txt` resolves to a file under `_site`, failing the build if any don't.
-4. Deploys the generated `_site` folder with the official `actions/deploy-pages@v4`.
+3. Shrinks the built site's fonts, CSS and JavaScript with `_tools/reduce/reduce.mjs` (see `DECISIONS.md`). `rake reduce` does the same locally, to preview what will be deployed; it needs Node 22 and git.
+4. Checks that every link in `_site/llms.txt` resolves to a file under `_site`, failing the build if any don't.
+5. Deploys the generated `_site` folder with the official `actions/deploy-pages@v4`.
 
 Make sure the repository Settings → Pages “Build and deployment” source is set to GitHub Actions so the workflow can publish updates.
 
