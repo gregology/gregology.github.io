@@ -929,6 +929,20 @@ Agent.prototype.playFirst = function playFirst (animations, timeout, cb) {
 };
 
 /***
+ * Like playFirst, but only animations whose sprite sheets have already
+ * downloaded are considered, so nothing is fetched. For reactions the reader
+ * didn't ask the assistant for.
+ */
+Agent.prototype.playFirstReady = function playFirstReady (animations, timeout, cb) {
+    for (var i = 0; i < animations.length; i++) {
+        if (this.hasAnimation(animations[i]) && this._animator.isReady(animations[i])) {
+            return this.play(animations[i], timeout, cb);
+        }
+    }
+    return false;
+};
+
+/***
  *
  * @param {Boolean=} fast
  */
@@ -1070,11 +1084,17 @@ Agent.prototype.animations = function animations () {
 
 /***
  * Play a random animation (not an idle, Show, Hide or RestPose).
+ *
+ * @param {Boolean=} readyOnly  choose only from animations whose sprite sheets
+ *                              have downloaded, so nothing is fetched for it
  */
-Agent.prototype.animate = function animate () {
+Agent.prototype.animate = function animate (readyOnly) {
+    var animator = this._animator;
     var animations = $.grep(this.animations(), function (a) {
-        return a.indexOf('Idle') !== 0 && a !== 'Show' && a !== 'Hide' && a !== 'RestPose';
+        return a.indexOf('Idle') !== 0 && a !== 'Show' && a !== 'Hide' && a !== 'RestPose' &&
+            (!readyOnly || animator.isReady(a));
     });
+    if (!animations.length) { return false; }
     var anim = animations[Math.floor(Math.random() * animations.length)];
     return this.play(anim);
 };

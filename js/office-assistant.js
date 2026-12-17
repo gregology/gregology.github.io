@@ -147,14 +147,6 @@
         }, ms);
     }
 
-    function whenIdle(fn) {
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(fn, { timeout: 5000 });
-        } else {
-            window.setTimeout(fn, 500);
-        }
-    }
-
     function saveData() {
         return !!(navigator.connection && navigator.connection.saveData);
     }
@@ -215,6 +207,7 @@
         var c = character(a.name);
         a.element().attr('aria-label', c.name + ', the Office Assistant. Press Enter for help, or Shift+F10 for more options.');
         a.setSounds(settings.sounds);
+        prefetchOnTouch(a);
         a.on('click', function (e) {
             if (a.asking() === 'help') {
                 a.closeBalloon();
@@ -242,22 +235,26 @@
                 a.speak(message);
             }
         });
-        later(10000, a, function () { a.animate(); });
-        prefetchLater(a);
+        later(10000, a, function () { a.animate(true); });
         scheduleTip(TIP_DELAY);
     }
 
     function introduce(a) {
         a.playFirst(['Greeting', 'Wave']);
         a.speak(character(a.name).intro);
-        prefetchLater(a);
         scheduleTip(TIP_DELAY);
     }
 
-    // fetch the rest of the sprite sheet once the page has settled
-    function prefetchLater(a) {
-        later(4000, a, function () {
-            if (!saveData()) { whenIdle(function () { a.prefetch(); }); }
+    // Fetch the rest of the sprite sheets the first time the reader points at, touches or
+    // focuses the assistant: most readers never do, and the extra sheet is about 1 MB.
+    // Until then, reactions the reader didn't ask for use only what has downloaded
+    // (playFirstReady, animate(true)), and anything the reader asks for loads on demand.
+    function prefetchOnTouch(a) {
+        var done = false;
+        a.element().on('pointerenter pointerdown focusin', function () {
+            if (done || saveData()) { return; }
+            done = true;
+            a.prefetch();
         });
     }
 
@@ -383,7 +380,7 @@
             window.location.href = url;
         };
         agent.interrupt();
-        if (!agent.playFirst(['Searching', 'Processing', 'Thinking'], 2500, go)) { go(); }
+        if (!agent.playFirstReady(['Searching', 'Processing', 'Thinking'], 2500, go)) { go(); }
         // don't keep the reader waiting if the animation is slow to download
         window.setTimeout(go, 4000);
     }
@@ -409,7 +406,7 @@
                 }
             }
         }, true);
-        agent.playFirst(['GetAttention', 'Alert']);
+        agent.playFirstReady(['GetAttention', 'Alert', 'Explain', 'Wave']);
     }
 
     /**************************** Tips ************************************/
@@ -471,7 +468,7 @@
                 if (choice && choice.action === 'next') { showTip(); }
             }
         }, true);
-        agent.playFirst(['Explain', 'GestureUp']);
+        agent.playFirstReady(['Explain', 'GestureUp', 'Wave']);
         scheduleTip(NEXT_TIP_DELAY);
     }
 
@@ -482,7 +479,7 @@
         window.addEventListener('beforeprint', function () {
             if (!visibleAgent()) { return; }
             agent.interrupt();
-            agent.playFirst(['Print', 'Writing']);
+            agent.playFirstReady(['Print', 'Writing', 'Thinking']);
         });
         window.addEventListener('afterprint', function () {
             if (!visibleAgent()) { return; }
@@ -494,7 +491,7 @@
             if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 's') { return; }
             if (!visibleAgent()) { return; }
             agent.interrupt();
-            agent.playFirst(['Save', 'Writing']);
+            agent.playFirstReady(['Save', 'Writing', 'Thinking']);
             agent.speak("It looks like you're trying to save a web page. Good idea. The Internet could run out any day now.");
         });
 
@@ -512,7 +509,7 @@
                 }
             } else if (field.id === 'search-input' && Date.now() - lastSearchReaction > 15000) {
                 lastSearchReaction = Date.now();
-                agent.playFirst(['Searching', 'Processing']);
+                agent.playFirstReady(['Searching', 'Processing', 'Thinking']);
             }
         }, true);
 
@@ -529,7 +526,7 @@
             }
             if (!idleNoticed && visibleAgent() && !document.hidden) {
                 idleNoticed = true;
-                agent.playFirst(['GetAttention', 'Alert']);
+                agent.playFirstReady(['GetAttention', 'Alert', 'Wave']);
             }
         };
         var noteActivity = function () {
