@@ -1,4 +1,5 @@
-<!-- Office Assistant: nothing loads until the page has finished loading and the browser is idle -->
+<!-- Office Assistant: nothing loads until the page has finished loading and the browser is idle,
+     and, on a page prerendered before the click (speculation-rules.html), until the reader opens it -->
 <script>
   window.CLIPPY_PAGE = {
     base: {{ site.baseurl | jsonify | replace: "</", "<\/" }},
@@ -37,10 +38,19 @@
       }
     }
 
-    if (document.readyState === 'complete') {
-      whenIdle();
+    function whenLoaded() {
+      if (document.readyState === 'complete') {
+        whenIdle();
+      } else {
+        window.addEventListener('load', whenIdle);
+      }
+    }
+
+    // A prerendered page loads in a hidden tab: greeting there would play the wave before anyone sees it
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', whenLoaded, { once: true });
     } else {
-      window.addEventListener('load', whenIdle);
+      whenLoaded();
     }
   })();
 </script>

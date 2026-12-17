@@ -36,7 +36,7 @@ redirect_from:
       {% endif %}
 
           <li>
-            <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+            <a href="{{ post.url | prepend: site.baseurl }}"{% if forloop.index <= 5 %} data-prerender{% endif %}>{{ post.title }}</a>
           </li>
       {% if forloop.last %}
         </ul>

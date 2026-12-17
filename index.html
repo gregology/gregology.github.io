@@ -18,7 +18,7 @@ search: false
     {% for post in site.posts limit: 10 %}
 
         <li>
-            <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+            <a href="{{ post.url | prepend: site.baseurl }}"{% if forloop.index <= 5 %} data-prerender{% endif %}>{{ post.title }}</a>
             <small class="d-none d-sm-inline">{{ post.date | date: "%B %-d, %Y" }}</small>
         </li>
 
