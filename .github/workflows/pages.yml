@@ -1,4 +1,4 @@
-name: Deploy Jekyll with GitHub Pages
+name: Deploy Jekyll to Cloudflare
 
 on:
   push:
@@ -8,11 +8,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: true
 
 jobs:
@@ -63,18 +61,11 @@ jobs:
             --pdf-engine=xelatex \
             -V geometry:margin=1in
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      # Serves _site from the gregology-net Worker (wrangler.jsonc)
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: _site
-
-  deploy:
-    runs-on: ubuntu-latest
-    needs: build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: deploy

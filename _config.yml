@@ -103,6 +103,11 @@ exclude:
   - vendor
   - script
   - Rakefile
+  - wrangler.jsonc
+
+# Cloudflare reads it from the built site
+include:
+  - _headers
 
 prose:
   rooturl: '_posts'
