@@ -228,6 +228,44 @@
   "width": 500,
   "height": 364
  },
+ "/wp-content/uploads/2007/07/DSC08063.JPG": {
+  "sha256": "0690a35ab88af11f51dc50656388eec45552b358f35469747cd7594ff8f21902",
+  "srcset": [
+   [
+    400,
+    "/img/sized/wp-content/uploads/2007/07/DSC08063-jpg-400.webp"
+   ],
+   [
+    800,
+    "/img/sized/wp-content/uploads/2007/07/DSC08063-jpg-800.webp"
+   ],
+   [
+    1600,
+    "/img/sized/wp-content/uploads/2007/07/DSC08063-jpg-1600.webp"
+   ]
+  ],
+  "width": 1944,
+  "height": 2592
+ },
+ "/wp-content/uploads/2007/07/DSC08631.JPG": {
+  "sha256": "b4fc6e700c0b7b2d93b5cdce4e433706edc72effc5f1454bb67b9ed79986c542",
+  "srcset": [
+   [
+    400,
+    "/img/sized/wp-content/uploads/2007/07/DSC08631-jpg-400.webp"
+   ],
+   [
+    800,
+    "/img/sized/wp-content/uploads/2007/07/DSC08631-jpg-800.webp"
+   ],
+   [
+    1600,
+    "/img/sized/wp-content/uploads/2007/07/DSC08631-jpg-1600.webp"
+   ]
+  ],
+  "width": 2592,
+  "height": 1944
+ },
  "/wp-content/uploads/2010/04/1.jpg": {
   "sha256": "6ee585dfbba5f1146fa071ee3ce9825dbd3a1334b9539cd9a903b93bf83d10de",
   "srcset": [

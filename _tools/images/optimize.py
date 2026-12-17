@@ -35,15 +35,21 @@ GRAPHIC_QUALITY = 85    # PNG and GIF sources: screenshots and drawings, where t
 ANIMATION_QUALITY = 70
 SKIP = ('img/sized/', 'agents/')  # already WebP; the assistant sprites are built by _tools/clippy
 
-IMG_SRC = re.compile(r'<img\b[^>]*?\bsrc="(/[^/"][^"]*)"')
+IMG_SRC = re.compile(r'<img\b[^>]*?\bsrc=(["\'])(/[^/"\'][^"\']*)\1')
 
 
-def shown_images(site):
-    """Repo paths of the local raster images the built site shows."""
+def shown_images(site, manifest):
+    """Repo paths of the local raster images the built site shows.
+
+    The built HTML already points listed images at their copies, so a copy
+    counts as its original being shown.
+    """
+    original_of = {s.lstrip('/'): key.lstrip('/') for key, e in manifest.items() for _, s in e['srcset']}
     paths = set()
     for page in Path(site).rglob('*.html'):
-        for src in IMG_SRC.findall(page.read_text(encoding='utf-8', errors='replace')):
+        for _, src in IMG_SRC.findall(page.read_text(encoding='utf-8', errors='replace')):
             path = urllib.parse.unquote(src.split('?')[0].split('#')[0]).lstrip('/')
+            path = original_of.get(path, path)
             if path.lower().endswith(('.jpg', '.jpeg', '.png', '.gif', '.webp')) and not path.startswith(SKIP):
                 if (ROOT / path).is_file():
                     paths.add(path)
@@ -116,7 +122,7 @@ def main():
 
     old = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     manifest, todo = {}, []
-    for path in shown_images(args.site):
+    for path in shown_images(args.site, old):
         sha = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
         entry = old.get('/' + path)
         if entry and entry['sha256'] == sha and all((ROOT / s.lstrip('/')).is_file() for _, s in entry['srcset']):
