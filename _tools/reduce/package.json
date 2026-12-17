@@ -1,0 +1,16 @@
+{
+  "name": "gregology-reduce",
+  "private": true,
+  "description": "Shrinks the built site's fonts, CSS and JavaScript before it's deployed. See reduce.mjs.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.8",
+    "entities": "9.0.0",
+    "esbuild": "0.28.2",
+    "purgecss": "9.1.0",
+    "subset-font": "2.10.0"
+  }
+}

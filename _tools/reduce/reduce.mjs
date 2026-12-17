@@ -1,0 +1,299 @@
+#!/usr/bin/env node
+// Shrinks the built site's fonts, CSS and JavaScript before it's deployed. The repository keeps
+// the full files, so `jekyll serve` uses them; only the deployed copy is reduced.
+//
+//   node _tools/reduce/reduce.mjs _site
+//
+// Run by .github/workflows/pages.yml after the build, and by `rake reduce` to preview it locally.
+// It needs Node 22 and the packages in package.json (`npm ci --prefix _tools/reduce`), plus git
+// to fetch jQuery's source. Anything that goes wrong stops it with an error, so a deploy fails
+// rather than going out half reduced.
+//
+// 1. Fonts: each font file is cut down to the characters the site uses. The full files move to
+//    fonts/full/ and stay declared, so a character the cut-down files lack, such as one in a
+//    comment loaded after the page, still draws in the same font. See reduceFonts.
+// 2. Libraries: Bootstrap's JavaScript is rebuilt with only the components in BOOTSTRAP, and
+//    jQuery without the modules in JQUERY.exclude. Unlike fonts and CSS, what a script uses
+//    can't be worked out by reading the site, so these lists are kept by hand.
+// 3. The site's own scripts in js/ are minified.
+// 4. CSS: rules no page or script uses are removed, then every stylesheet is minified.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import esbuild from 'esbuild';
+import { PurgeCSS } from 'purgecss';
+import subsetFont from 'subset-font';
+import { decodeHTML } from 'entities';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const CACHE = path.join(HERE, '.cache');
+
+// The Bootstrap components the site's pages use: only the navbar's menu button (data-bs-toggle="collapse").
+// The site's Bootstrap CSS and JS must be the same version as the bootstrap package in package.json.
+const BOOTSTRAP = ['collapse'];
+
+// The jQuery modules the Office Assistant (js/clippy.js, js/office-assistant.js) doesn't use. It needs
+// the rest: effects, Deferred, dimensions, events, the full selector engine (for :visible), and
+// deprecated ($.proxy, $.trim, .focus()). Built from jQuery's source at this version, which must match
+// js/jquery.min.js.
+const JQUERY = { version: '3.8.0', exclude: ['ajax', 'wrap', 'exports/amd'] };
+
+// Classes added by scripts under names no file spells out, which the CSS step must keep: the ones
+// Bootstrap's collapse adds while the navbar menu opens and closes. CSS variables are always kept,
+// as timeline.js builds their names ('--chapter-' + name).
+const KEEP_CLASSES = [/^show$/, /^collapsing$/, /^collapse$/, /^collapsed$/];
+
+const site = path.resolve(process.argv[2] || '_site');
+const inSite = (...parts) => path.join(site, ...parts);
+
+function files(dir, test) {
+  return fs.readdirSync(dir, { withFileTypes: true, recursive: true })
+    .filter(entry => entry.isFile() && test(entry.name))
+    .map(entry => path.join(entry.parentPath, entry.name));
+}
+
+function gzipSize(file) {
+  return zlib.gzipSync(fs.readFileSync(file), { level: 9 }).length;
+}
+
+function sizes() {
+  const found = new Map();
+  for (const dir of ['css', 'js', 'fonts']) {
+    for (const file of files(inSite(dir), () => true)) {
+      found.set(path.relative(site, file), { bytes: fs.statSync(file).size, gzip: gzipSize(file) });
+    }
+  }
+  return found;
+}
+
+/**************************** Fonts ************************************/
+
+// Every character the site can show: the text of its pages, and of the JSON and scripts that put
+// text on the page (search results, the Office Assistant's speech), with CSS's content strings.
+// Both cases of every letter are kept, as CSS can change case (text-transform).
+function siteCharacters() {
+  const chars = new Set();
+  const add = text => { for (const c of text) chars.add(c); };
+  const unescapeHex = (text, pattern) =>
+    text.replace(pattern, (_, hex) => { try { return String.fromCodePoint(parseInt(hex, 16)); } catch { return ''; } });
+
+  for (const file of files(site, name => /\.(html|json|js|css)$/.test(name))) {
+    if (file.startsWith(inSite('fonts') + path.sep)) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    if (file.endsWith('.html')) {
+      add(decodeHTML(text));
+    } else if (file.endsWith('.json')) {
+      try { add(JSON.stringify(JSON.parse(text))); } catch { add(text); }
+    } else if (file.endsWith('.js')) {
+      add(text);
+      add(unescapeHex(text, /\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g));
+    } else {
+      add(unescapeHex(text, /\\([0-9a-fA-F]{1,6})\s?/g));
+    }
+  }
+  const points = new Set();
+  for (const c of chars) {
+    for (const form of [c, c.toUpperCase(), c.toLowerCase()]) {
+      if ([...form].length === 1 && form.codePointAt(0) >= 0x20) points.add(form.codePointAt(0));
+    }
+  }
+  return points;
+}
+
+function parseRange(text) {
+  const points = new Set();
+  for (const part of text.split(',')) {
+    const [first, last] = part.trim().replace(/^U\+/i, '').split('-').map(hex => parseInt(hex, 16));
+    for (let point = first; point <= (last ?? first); point++) points.add(point);
+  }
+  return points;
+}
+
+function formatRange(points) {
+  const ordered = [...points].sort((a, b) => a - b);
+  const spans = [];
+  const hex = point => point.toString(16).toUpperCase().padStart(4, '0');
+  for (let i = 0; i < ordered.length; i++) {
+    let j = i;
+    while (j + 1 < ordered.length && ordered[j + 1] === ordered[j] + 1) j++;
+    spans.push(i === j ? `U+${hex(ordered[i])}` : `U+${hex(ordered[i])}-${hex(ordered[j])}`);
+    i = j;
+  }
+  return spans.join(', ');
+}
+
+// css/fonts.css (written by _tools/fonts/update.py) gets two rules per file: the full file, with
+// its range, and after it the cut-down file with only the site's characters. For a character in
+// both, a browser uses the rule declared last, so it only downloads a full file for a character
+// the cut-down one lacks. Cut-down files keep their names, as _includes/head.html preloads two.
+async function reduceFonts() {
+  const cssFile = inSite('css', 'fonts.css');
+  const css = fs.readFileSync(cssFile, 'utf8');
+  const faces = [...css.matchAll(/(\/\*[^*]*\*\/\s*)?@font-face\s*\{([^}]*)\}/g)];
+  if (!faces.length) throw new Error('found no @font-face rules in css/fonts.css');
+
+  const used = siteCharacters();
+  fs.mkdirSync(inSite('fonts', 'full'));
+  const full = [];
+  const cut = [];
+  for (const [, comment = '', body] of faces) {
+    const name = body.match(/url\(\/fonts\/([^)]+\.woff2)\)/)?.[1];
+    const range = body.match(/unicode-range:\s*([^;]+);/)?.[1];
+    if (!name || !range) throw new Error(`a rule in css/fonts.css has no /fonts/ file or unicode-range: ${body.trim()}`);
+
+    const file = inSite('fonts', name);
+    const original = fs.readFileSync(file);
+    fs.writeFileSync(inSite('fonts', 'full', name), original);
+    full.push(`${comment}@font-face {${body.replace(`/fonts/${name}`, `/fonts/full/${name}`)}}\n`);
+
+    const keep = [...parseRange(range)].filter(point => used.has(point));
+    if (!keep.length) {
+      fs.rmSync(file);
+      continue;
+    }
+    fs.writeFileSync(file, await subsetFont(original, String.fromCodePoint(...keep), { targetFormat: 'woff2' }));
+    cut.push(`${comment}@font-face {${body.replace(/unicode-range:\s*[^;]+;/, `unicode-range: ${formatRange(keep)};`)}}\n`);
+  }
+  fs.writeFileSync(cssFile,
+    '/* The full fonts, for characters the cut-down files below lack. */\n' + full.join('\n') +
+    '\n/* Cut down to the characters the site uses (_tools/reduce/reduce.mjs). */\n' + cut.join('\n'));
+  console.log(`Fonts: ${cut.length} of ${faces.length} files cut down to the ${used.size} characters the site uses`);
+}
+
+/**************************** Libraries ************************************/
+
+function committedVersion(file, pattern) {
+  const version = fs.readFileSync(inSite(file), 'utf8').slice(0, 400).match(pattern)?.[1];
+  if (!version) throw new Error(`couldn't read the version at the top of ${file}`);
+  return version;
+}
+
+async function reduceBootstrap() {
+  const installed = JSON.parse(fs.readFileSync(path.join(HERE, 'node_modules', 'bootstrap', 'package.json'), 'utf8')).version;
+  for (const file of ['js/bootstrap.bundle.min.js', 'css/bootstrap.min.css']) {
+    const version = committedVersion(file, /Bootstrap\s+v(\d+\.\d+\.\d+)/);
+    if (version !== installed) throw new Error(`${file} is Bootstrap ${version}, but _tools/reduce/package.json has ${installed}`);
+  }
+  await esbuild.build({
+    stdin: { contents: BOOTSTRAP.map(name => `import 'bootstrap/js/dist/${name}.js';`).join('\n'), resolveDir: HERE },
+    bundle: true,
+    minify: true,
+    format: 'iife',
+    charset: 'utf8',
+    logLevel: 'warning',
+    outfile: inSite('js', 'bootstrap.bundle.min.js'),
+  });
+  console.log(`Bootstrap ${installed}: JavaScript rebuilt with only ${BOOTSTRAP.join(', ')}`);
+}
+
+// jQuery 3's source isn't in a form esbuild can bundle, so it's built with jQuery's own build
+// script, from a clone of the release. Only the built file is kept, in .cache/ (which the deploy
+// workflow caches): the clone and its packages are about 200 MB.
+function reduceJquery() {
+  const version = committedVersion('js/jquery.min.js', /jQuery v(\d+\.\d+\.\d+)/);
+  if (version !== JQUERY.version) throw new Error(`js/jquery.min.js is jQuery ${version}, but reduce.mjs builds ${JQUERY.version}`);
+
+  const name = `jquery-${JQUERY.version}-without-${JQUERY.exclude.join('-').replace(/\//g, '_')}`;
+  const built = path.join(CACHE, `${name}.min.js`);
+  if (!fs.existsSync(built)) {
+    const dir = path.join(CACHE, name);
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(CACHE, { recursive: true });
+    const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: ['ignore', 'ignore', 'inherit'] });
+    run('git', ['-c', 'advice.detachedHead=false', 'clone', '--quiet', '--depth', '1', '--branch', JQUERY.version,
+      'https://github.com/jquery/jquery.git', dir], CACHE);
+    run('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error'], dir);
+    run('npm', ['run', '--silent', 'build', '--', ...JQUERY.exclude.flatMap(module => ['--exclude', module])], dir);
+    fs.copyFileSync(path.join(dir, 'dist', 'jquery.min.js'), built);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  fs.copyFileSync(built, inSite('js', 'jquery.min.js'));
+  console.log(`jQuery ${JQUERY.version}: built without ${JQUERY.exclude.join(', ')}`);
+}
+
+/**************************** The site's own scripts ************************************/
+
+async function minifyScripts() {
+  const scripts = files(inSite('js'), name => name.endsWith('.js') && !name.endsWith('.min.js'));
+  for (const file of scripts) {
+    const { code } = await esbuild.transform(fs.readFileSync(file, 'utf8'), { loader: 'js', minify: true, charset: 'utf8' });
+    fs.writeFileSync(file, code);
+  }
+  console.log(`Scripts: ${scripts.length} minified`);
+}
+
+/**************************** CSS ************************************/
+
+async function reduceStyles() {
+  const stylesheets = files(inSite('css'), name => name.endsWith('.css'));
+  const purged = await new PurgeCSS().purge({
+    content: [`${site}/**/*.html`, `${site}/js/**/*.js`],
+    css: stylesheets.filter(file => path.basename(file) !== 'fonts.css'),
+    safelist: { standard: KEEP_CLASSES },
+    variables: false,
+    keyframes: true,
+    fontFace: false,
+  });
+  for (const { file, css } of purged) fs.writeFileSync(file, css);
+  for (const file of stylesheets) {
+    const { code } = await esbuild.transform(fs.readFileSync(file, 'utf8'), { loader: 'css', minify: true, charset: 'utf8' });
+    fs.writeFileSync(file, code);
+  }
+  console.log(`CSS: unused rules removed from ${purged.length} stylesheets, and ${stylesheets.length} minified`);
+}
+
+/**************************** Checks ************************************/
+
+// Every page preloads two font files by name, so they must still exist. And a browser treats a
+// rule whose unicode-range it can't read as covering every character, so check each one.
+function checkOutput() {
+  const html = fs.readFileSync(inSite('index.html'), 'utf8');
+  for (const [, href] of html.matchAll(/<link rel="preload" href="(\/[^"]+)"/g)) {
+    if (!fs.existsSync(inSite(href))) throw new Error(`index.html preloads ${href}, which the reduced site doesn't have`);
+  }
+  const span = 'U\\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?';
+  const valid = new RegExp(`^${span}(,\\s*${span})*$`, 'i');
+  for (const [, range] of fs.readFileSync(inSite('css', 'fonts.css'), 'utf8').matchAll(/unicode-range:\s*([^;}]+)/g)) {
+    if (!valid.test(range.trim())) throw new Error(`css/fonts.css has a unicode-range browsers can't read: ${range.slice(0, 80)}`);
+  }
+}
+
+// Sizes before and after, gzipped as GitHub Pages sends them. The fonts are one line: a page only
+// downloads the few its text needs.
+function report(before) {
+  const after = sizes();
+  const kb = bytes => `${(bytes / 1024).toFixed(1).padStart(6)} KB`;
+  const fonts = [0, 0, 0];
+  for (const [file, was] of before) {
+    const now = after.get(file) ?? { gzip: 0 };
+    if (file.startsWith('fonts/') && file.endsWith('.woff2')) {
+      fonts[0] += was.gzip;
+      fonts[1] += now.gzip;
+      fonts[2] += 1;
+    } else if (now.gzip !== was.gzip) {
+      console.log(`  ${file.padEnd(32)} ${kb(was.gzip)} -> ${kb(now.gzip)}`);
+    }
+  }
+  console.log(`  ${`fonts/ (${fonts[2]} files)`.padEnd(32)} ${kb(fonts[0])} -> ${kb(fonts[1])}, with the full files in fonts/full/`);
+}
+
+async function main() {
+  if (!fs.existsSync(inSite('index.html'))) throw new Error(`${site} has no index.html: build the site first`);
+  if (fs.existsSync(inSite('fonts', 'full'))) throw new Error(`${site} has already been reduced: build it again first`);
+  const before = sizes();
+  await reduceFonts();
+  await reduceBootstrap();
+  reduceJquery();
+  await minifyScripts();
+  await reduceStyles();
+  checkOutput();
+  report(before);
+}
+
+main().catch(error => {
+  console.error(`reduce: ${error.message}`);
+  process.exit(1);
+});

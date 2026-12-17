@@ -12,3 +12,7 @@ __pycache__/
 *.key
 
 .env
+
+# The reduce step's packages, and its cached jQuery build
+_tools/reduce/node_modules/
+_tools/reduce/.cache/
