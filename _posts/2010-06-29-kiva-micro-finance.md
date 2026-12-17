@@ -21,7 +21,7 @@ While studying on Gov Love (Centrelink calls it youth allowance) my income was i
 You can see where I've chosen to invest my money [here][3]. Ideally I would like to target my loans towards education and health projects but there aren't many options in those fields, I suppose everyone wants to support those fields. If you find something especially worthy of support please let me know so I can help out :)
 
 FYI This is an F chord on a Ukulele :) but I still don't have a mic :(  
-[<img class="aligncenter size-full wp-image-438" title="F chord" src="/wp-content/uploads/2010/06/2010-06-29-213650.jpg" alt="" width="640" height="480" />][4]
+[<img class="aligncenter size-full wp-image-438" title="F chord" src="/wp-content/uploads/2010/06/2010-06-29-213650.jpg" alt="Me playing an F chord on my ukulele" width="640" height="480" />][4]
 
  [1]: https://www.kiva.org
  [2]: https://en.wikipedia.org/wiki/Micro_finance

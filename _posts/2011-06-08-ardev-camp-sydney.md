@@ -45,10 +45,10 @@ I'm currently at the Augmented Reality Developers Camp at the Powerhouse Museum 
   * Junaio
 
 **Images**  
-<img title="318820697" src="/wp-content/uploads/2011/06/318820697.png" alt="" width="100%" height="auto"/>  
+<img title="318820697" src="/wp-content/uploads/2011/06/318820697.png" alt="A green Android robot standing on an AR marker on a laptop screen" width="100%" height="auto"/>  
 AndAR model
 
-<img src="/wp-content/uploads/2011/06/wpid-IMAG0518.jpg" width="100%" height="auto"/>  
+<img alt="A phone showing a smiling photo, held up in front of a woman pulling a face" src="/wp-content/uploads/2011/06/wpid-IMAG0518.jpg" width="100%" height="auto"/>  
 The ultimate goal :)
 
  [2]: http://www.ardevcamp.org/wiki/index.php?title=ARDevCamp_Sydney_2011_resources "ARDevCamp Sydney 2011 Resources"

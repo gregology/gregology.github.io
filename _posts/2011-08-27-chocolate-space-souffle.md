@@ -29,7 +29,7 @@ This is my chocolate space soufflé recipe (note: some of the technology require
 **Preparation**  
 For the fluffiest result ensure the tractor beam in your zero gravity automatic rotational specific euthermic (arse) cooker has the ability to slowly rotate partial liquids in multiple directions, this is required for centrifugal expansion.
 
-<span class="Apple-style-span" style="color: #000000; font-family: Georgia, 'Times New Roman', 'Bitstream Charter', Times, serif; font-size: 12px; line-height: 18px;"><img class="alignnone size-medium wp-image-1062" title="Chocolate ball in arse" src="/wp-content/uploads/2011/08/5313460269_e1f5d3a3ee_b.jpg" alt="" width="100%" height="auto" /></span>
+<span class="Apple-style-span" style="color: #000000; font-family: Georgia, 'Times New Roman', 'Bitstream Charter', Times, serif; font-size: 12px; line-height: 18px;"><img class="alignnone size-medium wp-image-1062" title="Chocolate ball in arse" src="/wp-content/uploads/2011/08/5313460269_e1f5d3a3ee_b.jpg" alt="A chocolate ball floating between the parts of a machine" width="100%" height="auto" /></span>
 
 **Step 1**  
 Melt chocolate and butter to 50°C in your arse (note: egg white coagulates at 65°C so it is important to keep the chocolate below this temperature)
@@ -43,7 +43,7 @@ After 5 minutes of mixing in your arse set the rotational speed to 3rpm and over
 **Step 4**  
 Enjoy!
 
-[<img class="alignnone size-medium wp-image-1060" title="Floating chocolate ball" src="/wp-content/uploads/2011/08/5768109758_6405797943_b.jpg" alt="" width="300" height="225" />][1]
+[<img class="alignnone size-medium wp-image-1060" title="Floating chocolate ball" src="/wp-content/uploads/2011/08/5768109758_6405797943_b.jpg" alt="A chocolate ball floating above a spotty tablecloth" width="300" height="225" />][1]
 
 Remember, no one can weigh you in space 😉
 

@@ -188,6 +188,8 @@ img::-moz-selection {
 
 img {
   max-width: 100%;
+  /* keeps the shape when max-width narrows an image that has width and height set */
+  height: auto;
 }
 
 /* --- Comments (_includes/comments.html) --- */

@@ -33,7 +33,7 @@ search_terms: [pictures, gallery, warm cider, hot cider, cider, rum, ice skating
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2013/01/DSCN7148.jpg'><img width="200" height="150" src="/wp-content/uploads/2013/01/DSCN7148.jpg" class="attachment-responsive-200" alt="DSCN7148" /></a>
+      <a href='/wp-content/uploads/2013/01/DSCN7148.jpg'><img width="200" height="150" src="/wp-content/uploads/2013/01/DSCN7148.jpg" class="attachment-responsive-200" alt="Two friends laughing in the falling snow at night" /></a>
     </dt>
   </dl>
 
@@ -61,7 +61,7 @@ search_terms: [pictures, gallery, warm cider, hot cider, cider, rum, ice skating
 
   <dl class='gallery-item'>
     <dt class='gallery-icon portrait'>
-      <a href='/wp-content/uploads/2013/01/DSCN7162.jpg'><img width="200" height="267" src="/wp-content/uploads/2013/01/DSCN7162.jpg" class="attachment-responsive-200" alt="DSCN7162" /></a>
+      <a href='/wp-content/uploads/2013/01/DSCN7162.jpg'><img width="200" height="267" src="/wp-content/uploads/2013/01/DSCN7162.jpg" class="attachment-responsive-200" alt="Two friends posing on skates at the outdoor rink" /></a>
     </dt>
   </dl>
 
@@ -111,13 +111,13 @@ search_terms: [pictures, gallery, warm cider, hot cider, cider, rum, ice skating
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2013/01/PC290010.jpg'><img width="200" height="150" src="/wp-content/uploads/2013/01/PC290010.jpg" class="attachment-responsive-200" alt="OLYMPUS DIGITAL CAMERA" /></a>
+      <a href='/wp-content/uploads/2013/01/PC290010.jpg'><img width="200" height="150" src="/wp-content/uploads/2013/01/PC290010.jpg" class="attachment-responsive-200" alt="A tunnel of blue light arching over the snow at night" /></a>
     </dt>
   </dl>
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2013/01/PC290011.jpg'><img width="200" height="150" src="/wp-content/uploads/2013/01/PC290011.jpg" class="attachment-responsive-200" alt="OLYMPUS DIGITAL CAMERA" /></a>
+      <a href='/wp-content/uploads/2013/01/PC290011.jpg'><img width="200" height="150" src="/wp-content/uploads/2013/01/PC290011.jpg" class="attachment-responsive-200" alt="Friends walking through the blue light tunnel" /></a>
     </dt>
   </dl>
 

@@ -22,39 +22,19 @@ I have been catching the train from Newcastle to Sydney a couple of times a week
 <div id='gallery-1' class='gallery galleryid-912 gallery-columns-3 gallery-size-responsive-200'>
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0064.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0064.jpg" class="attachment-responsive-200" alt="IMAG0064" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0064.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0064.jpg" class="attachment-responsive-200" alt="Sun coming up over the river, with oyster racks in the water" /></a>
     </dt>
   </dl>
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0078.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0078.jpg" class="attachment-responsive-200" alt="IMAG0078" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0078.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0078.jpg" class="attachment-responsive-200" alt="Bushy hills across a wide stretch of river" /></a>
     </dt>
   </dl>
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0079.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0079.jpg" class="attachment-responsive-200" alt="IMAG0079" /></a>
-    </dt>
-  </dl>
-
-  <br style="clear: both" />
-
-  <dl class='gallery-item'>
-    <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0080.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0080.jpg" class="attachment-responsive-200" alt="IMAG0080" /></a>
-    </dt>
-  </dl>
-
-  <dl class='gallery-item'>
-    <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0082.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0082.jpg" class="attachment-responsive-200" alt="IMAG0082" /></a>
-    </dt>
-  </dl>
-
-  <dl class='gallery-item'>
-    <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0180.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0180.jpg" class="attachment-responsive-200" alt="IMAG0180" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0079.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0079.jpg" class="attachment-responsive-200" alt="Calm brown water between steep bush-covered hills" /></a>
     </dt>
   </dl>
 
@@ -62,39 +42,19 @@ I have been catching the train from Newcastle to Sydney a couple of times a week
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0182.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0182.jpg" class="attachment-responsive-200" alt="IMAG0182" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0080.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0080.jpg" class="attachment-responsive-200" alt="The track running right along the water's edge" /></a>
     </dt>
   </dl>
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0186.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0186.jpg" class="attachment-responsive-200" alt="IMAG0186" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0082.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0082.jpg" class="attachment-responsive-200" alt="A quiet bay ringed by bush-covered hills" /></a>
     </dt>
   </dl>
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0207.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0207.jpg" class="attachment-responsive-200" alt="IMAG0207" /></a>
-    </dt>
-  </dl>
-
-  <br style="clear: both" />
-
-  <dl class='gallery-item'>
-    <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0212.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0212.jpg" class="attachment-responsive-200" alt="IMAG0212" /></a>
-    </dt>
-  </dl>
-
-  <dl class='gallery-item'>
-    <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0215.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0215.jpg" class="attachment-responsive-200" alt="IMAG0215" /></a>
-    </dt>
-  </dl>
-
-  <dl class='gallery-item'>
-    <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0216.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0216.jpg" class="attachment-responsive-200" alt="IMAG0216" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0180.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0180.jpg" class="attachment-responsive-200" alt="Pink sky over still water and dark hills" /></a>
     </dt>
   </dl>
 
@@ -102,13 +62,53 @@ I have been catching the train from Newcastle to Sydney a couple of times a week
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0223.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0223.jpg" class="attachment-responsive-200" alt="IMAG0223" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0182.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0182.jpg" class="attachment-responsive-200" alt="Hills reflected in the river at dusk, blurred by the moving train" /></a>
     </dt>
   </dl>
 
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='/wp-content/uploads/2011/07/IMAG0229.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0229.jpg" class="attachment-responsive-200" alt="IMAG0229" /></a>
+      <a href='/wp-content/uploads/2011/07/IMAG0186.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0186.jpg" class="attachment-responsive-200" alt="Pink sky and hills mirrored in flat water" /></a>
+    </dt>
+  </dl>
+
+  <dl class='gallery-item'>
+    <dt class='gallery-icon landscape'>
+      <a href='/wp-content/uploads/2011/07/IMAG0207.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0207.jpg" class="attachment-responsive-200" alt="Boats moored in a sunny bay, seen through the trees" /></a>
+    </dt>
+  </dl>
+
+  <br style="clear: both" />
+
+  <dl class='gallery-item'>
+    <dt class='gallery-icon landscape'>
+      <a href='/wp-content/uploads/2011/07/IMAG0212.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0212.jpg" class="attachment-responsive-200" alt="A marina on the far shore of a wide river" /></a>
+    </dt>
+  </dl>
+
+  <dl class='gallery-item'>
+    <dt class='gallery-icon landscape'>
+      <a href='/wp-content/uploads/2011/07/IMAG0215.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0215.jpg" class="attachment-responsive-200" alt="A boat's wake cutting across the river" /></a>
+    </dt>
+  </dl>
+
+  <dl class='gallery-item'>
+    <dt class='gallery-icon landscape'>
+      <a href='/wp-content/uploads/2011/07/IMAG0216.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0216.jpg" class="attachment-responsive-200" alt="A bush-covered island in the middle of the river" /></a>
+    </dt>
+  </dl>
+
+  <br style="clear: both" />
+
+  <dl class='gallery-item'>
+    <dt class='gallery-icon landscape'>
+      <a href='/wp-content/uploads/2011/07/IMAG0223.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0223.jpg" class="attachment-responsive-200" alt="Gum trees reflected in a still creek" /></a>
+    </dt>
+  </dl>
+
+  <dl class='gallery-item'>
+    <dt class='gallery-icon landscape'>
+      <a href='/wp-content/uploads/2011/07/IMAG0229.jpg'><img width="100%" height="auto" src="/wp-content/uploads/2011/07/IMAG0229.jpg" class="attachment-responsive-200" alt="Sun on the water behind a dead tree and power lines" /></a>
     </dt>
   </dl>
 
