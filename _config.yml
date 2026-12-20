@@ -102,6 +102,7 @@ exclude:
   - "public_key_site"
   - vendor
   - script
+  - worker
   - Rakefile
   - wrangler.jsonc
 

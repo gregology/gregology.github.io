@@ -61,7 +61,12 @@ jobs:
             --pdf-engine=xelatex \
             -V geometry:margin=1in
 
-      # Serves _site from the gregology-net Worker (wrangler.jsonc)
+      # The rules the Worker uses to redirect old and mistyped addresses (worker/resolve.js)
+      - name: Test the 404 Worker
+        run: node --test worker/test/*.test.mjs
+
+      # Serves _site from the gregology-net Worker (wrangler.jsonc). Its build command lists
+      # the paths in _site for the Worker, so this has to come after every step that adds files.
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:

@@ -1,0 +1,38 @@
+# Old addresses that have no page of their own, read by _plugins/redirects.rb for the
+# 404 Worker (worker/, DECISIONS.md "Missing pages are redirected by a Worker").
+#
+# A page or post that moved lists its old paths in its own `redirect_from` front matter.
+# This file is for the rest.
+
+# Each old path and the page it now lives at, sent as a 301. Paths match exactly,
+# including case and the trailing slash, so list both forms if both were linked.
+aliases:
+  /feed: /feed.xml
+  /feed/: /feed.xml
+  /contact-us: /secure/
+  /contact_us: /secure/
+  /contactus: /secure/
+  /contact-me: /secure/
+  /get-in-touch: /secure/
+  /about/contact: /secure/
+  /projects: /deprecated/
+  /projects/: /deprecated/
+  /deprecated_projects: /deprecated/
+  /glog/photos/: /posts/
+  /gregsguidetochivalry/: /reference/guide-to-chivalry/
+  /gregsguidetochivalry: /reference/guide-to-chivalry/
+
+# Addresses that were taken down on purpose, answered with 410 Gone, so no rule guesses
+# a lookalike page for them. Each is a regular expression matched against the whole
+# path; `note` is the body sent with the 410 instead of the 404 page.
+gone:
+  # Posts removed from the site
+  - path: ^/2026/06/learning-to-read/?$
+  - path: ^/2011/07/fibs-from-a-3-year-old/?$
+  - path: ^/2021/01/trump-presidency-rca/?$
+  # The PGP signatures, replaced by detached SLH-DSA signatures on 2026-12-04
+  - path: ^/.+\.md\.asc$
+    note: |
+      The PGP signatures of posts and pages were retired on 2026-12-04.
+      Each post is now signed with SLH-DSA: its source is at <page>.source.md and its
+      signature at <page>.source.md.sig. The public key is at https://gregology.net/public_key.pem

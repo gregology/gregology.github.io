@@ -1,61 +1,63 @@
-require 'cgi'
 require 'json'
 require 'set'
+require 'fileutils'
 
-# A page or post's `redirect_from` front matter lists old paths that should lead to it.
-# GitHub Pages can't answer with a real redirect, so each old path gets a small page that
-# sends the browser on: "/old/" becomes old/index.html and "/old" becomes old.html.
+# Collects every old address the 404 Worker (worker/) answers from a list rather than a rule:
+#
+# - a page or post's `redirect_from` front matter, the old paths that should lead to it (301)
+# - the `aliases` in _data/redirects.yml, old paths with no page of their own (301)
+# - the `gone` patterns in _data/redirects.yml, addresses taken down on purpose (410)
+#
+# and writes them to worker/generated/redirects.json, which `wrangler deploy` bundles into
+# the Worker. No page is written at the old path: the Worker only runs when no file matches,
+# so a page there would hide the redirect. See DECISIONS.md.
 module Jekyll
-  class RedirectPage < PageWithoutAFile
-    def initialize(site, from, to)
-      super(site, site.source, '', 'redirect.html')
-      # The old path itself, so Jekyll writes "/old" to old.html rather than old/index.html
-      data['permalink'] = from.start_with?('/') ? from : "/#{from}"
-      self.content = self.class.html(to)
-      data['layout'] = nil
-      data['sitemap'] = false
-      data['redirect_to'] = to
+  module Redirects
+    OUTPUT = File.join('worker', 'generated', 'redirects.json')
+
+    def self.normalize(path)
+      path = path.to_s.strip
+      path.start_with?('/') ? path : "/#{path}"
     end
 
-    # location.replace keeps the old address out of the history, so Back doesn't land on
-    # this page and bounce forward again, and carries over the #anchor of the old link.
-    # The refresh covers browsers without JavaScript.
-    def self.html(to)
-      url = CGI.escapeHTML(to)
-      <<~HTML
-        <!DOCTYPE html>
-        <html lang="en">
-        <meta charset="utf-8">
-        <title>Redirecting…</title>
-        <link rel="canonical" href="#{url}">
-        <meta name="robots" content="noindex">
-        <script>location.replace(#{to.to_json.gsub('</', '<\/')} + location.search + location.hash)</script>
-        <meta http-equiv="refresh" content="0; url=#{url}">
-        <p>This page has moved to <a href="#{url}">#{url}</a>.</p>
-        </html>
-      HTML
+    def self.collect(site)
+      taken = (site.pages + site.posts.docs + site.static_files).map { |item| item.url.to_s }.to_set
+      redirects = {}
+
+      add = lambda do |from, to, origin|
+        from = normalize(from)
+        if taken.include?(from)
+          Jekyll.logger.warn 'Redirects:', "#{from} in #{origin} is already a page, so it isn't redirected"
+        elsif redirects.key?(from) && redirects[from] != to
+          Jekyll.logger.warn 'Redirects:', "#{from} in #{origin} already leads to #{redirects[from]}, so it isn't redirected"
+        else
+          redirects[from] = to
+        end
+      end
+
+      (site.posts.docs + site.pages).each do |doc|
+        Array(doc.data['redirect_from']).each { |from| add.call(from, doc.url, doc.relative_path) }
+      end
+
+      data = site.data['redirects'] || {}
+      (data['aliases'] || {}).each do |from, to|
+        to = normalize(to)
+        Jekyll.logger.warn 'Redirects:', "#{from} in _data/redirects.yml leads to #{to}, which isn't a page" unless taken.include?(to)
+        add.call(from, to, '_data/redirects.yml')
+      end
+
+      gone = (data['gone'] || []).map do |entry|
+        Regexp.new(entry['path']) # fails the build on a bad pattern
+        { 'path' => entry['path'], 'note' => entry['note'] }.compact
+      end
+
+      { 'redirects' => redirects.sort.to_h, 'gone' => gone }
     end
   end
 
-  class RedirectGenerator < Generator
-    safe true
-    # After the other generators, so redirect pages get no markdown twin
-    priority :lowest
-
-    def generate(site)
-      # Paths are case-sensitive on GitHub Pages, so /Gazillion and /gazillion are both kept
-      taken = (site.pages + site.posts.docs + site.static_files).map { |item| item.url.to_s }.to_set
-      (site.posts.docs + site.pages).each do |doc|
-        Array(doc.data['redirect_from']).each do |from|
-          page = RedirectPage.new(site, from.to_s, site.config['url'] + doc.url)
-          if taken.include?(page.url)
-            Jekyll.logger.warn 'Redirects:', "#{from} in #{doc.relative_path} is already a page, so it isn't redirected"
-            next
-          end
-          taken << page.url
-          site.pages << page
-        end
-      end
-    end
+  Hooks.register :site, :post_write do |site|
+    path = site.in_source_dir(Redirects::OUTPUT)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, JSON.pretty_generate(Redirects.collect(site)) + "\n")
   end
 end
