@@ -1,13 +1,24 @@
-// gregology.net is served by this Worker as static assets: the Jekyll build in _site, with no script.
-// .github/workflows/pages.yml builds the site and deploys it with `wrangler deploy`.
+// gregology.net is served by this Worker: the Jekyll build in _site as static assets, plus
+// worker/index.js for requests that match no file, which redirects old and mistyped addresses
+// and otherwise answers with the 404 page. .github/workflows/pages.yml builds the site and
+// deploys it with `wrangler deploy`.
 {
   "name": "gregology-net",
   "compatibility_date": "2026-12-17",
+  "main": "worker/index.js",
+  // Lists the paths in _site for the Worker's rules; the Jekyll build writes the redirect list
+  "build": {
+    "command": "node worker/build-index.mjs"
+  },
   "assets": {
     "directory": "./_site",
+    "binding": "ASSETS",
     // /foo serves foo.html, and /foo redirects to /foo/ when foo/index.html exists, as on GitHub Pages
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    // A request that matches no file goes to the Worker. With "404-page", browsers' page loads
+    // would get 404.html without the Worker running. Files are served without running it, so
+    // only these requests count against the Workers free plan's daily limit.
+    "not_found_handling": "none"
   },
   // Served only at its custom domains, gregology.net and www.gregology.net, which were attached
   // in Cloudflare once and stay attached across deploys. A zone Redirect Rule sends www to gregology.net.

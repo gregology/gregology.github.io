@@ -20,7 +20,8 @@ Publishing is handled by GitHub Actions in `.github/workflows/pages.yml`. Pushin
 2. Builds the site with `bundle exec jekyll build`.
 3. Shrinks the built site's fonts, CSS, JavaScript and HTML with `_tools/reduce/reduce.mjs` (see `DECISIONS.md`). `rake reduce` does the same locally, to preview what will be deployed; it needs Node 22 and git.
 4. Checks that every link in `_site/llms.txt` resolves to a file under `_site`, failing the build if any don't.
-5. Deploys the generated `_site` folder to Cloudflare with `wrangler deploy`, as the static assets of the `gregology-net` Worker (`wrangler.jsonc`). gregology.net and www.gregology.net are that Worker's custom domains, and a Redirect Rule in the zone sends www to gregology.net. `_headers` sets the headers Cloudflare sends with every file.
+5. Tests the 404 Worker's rules with `node --test worker/test/*.test.mjs`.
+6. Deploys the generated `_site` folder to Cloudflare with `wrangler deploy`, as the static assets of the `gregology-net` Worker (`wrangler.jsonc`), with `worker/index.js` for requests that match no file. It redirects old and mistyped addresses and otherwise serves the 404 page (see `DECISIONS.md`); `_data/redirects.yml` lists old addresses and removed pages. gregology.net and www.gregology.net are that Worker's custom domains, and a Redirect Rule in the zone sends www to gregology.net. `_headers` sets the headers Cloudflare sends with every file.
 
 The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN`, a token that can edit Workers scripts and read account settings, and `CLOUDFLARE_ACCOUNT_ID`.
 
