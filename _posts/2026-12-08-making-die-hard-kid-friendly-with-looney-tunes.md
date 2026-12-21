@@ -17,7 +17,7 @@ tags:
 search_terms: [die hard, kids cut, kid friendly, family friendly, christmas movie, christmas classic, holiday movie, home alone, looney tunes, cartoons, wile e coyote, road runner, meep meep, elmer fudd, daffy duck, bugs bunny, hans gruber, john mcclane, nakatomi plaza, yippee-ki-yay, swearing, profanity, censorship, movie violence, parenting, dad, kids, child, preschooler, video editing, ffmpeg, speech to text, whisper, ai agent]
 ---
 
-{% include youtube_player.html id='QkG5c_uwfHo' %}
+{% include video_player.html id='kids-cut-die-hard' %}
 
 Die Hard is my favourite Christmas movie but my daughter is 5. So I built a tool that makes a kid friendly cut of a film. Every death scene becomes a classic Looney Tunes clip and the swearing is covered with cartoon sound effects. Violence against cartoons is fine for some reason.
 
