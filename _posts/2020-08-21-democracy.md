@@ -88,6 +88,7 @@ This disturbing trend isn't seen in the other [Five Eyes](https://en.wikipedia.o
 | 2022 | 87.1 | 88.8 | 96.1 | 82.8 | 78.5 |
 | 2023 | 86.6 | 86.9 | 96.1 | 82.8 | 78.5 |
 | 2024 | 88.5 | 86.9 | 96.1 | 83.4 | 78.5 |
+| 2025 | 88.5 | 90.8 | 96.2 | 83.4 | 76.5 |
 {: #five-eyes data-chart="line" data-y-label="Index"}
 
 Democracy is dying by a thousand cuts in the United States. People like Sheriff Daniel Coverley who threatened to stop responding to 911 calls from a local library because he disagreed with their proposed diversity statement[¹](https://atlantablackstar.com/2020/07/31/nevada-sheriff-threatens-to-ignore-911-calls-from-library-after-pro-blm-statement-please-do-not-feel-the-need-to-call-911-a-or-help/) is a threat to US democracy. Superdelegates in the Democratic Party that have more voting power then other citizens are a threat to US democracy. Gerrymandered is a threat to US democracy. And then there are the more obvious [voter suppression](https://en.wikipedia.org/wiki/Voter_suppression_in_the_United_States) attacks on US democracy. **The attacks are coming from all sides and all levels of government**.
@@ -186,5 +187,6 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
  - [The Economist Intelligence Unit's Democracy Index 2017](https://pages.eiu.com/rs/753-RIQ-438/images/Democracy_Index_2017.pdf)
  - [The Economist Intelligence Unit's Democracy Index 2018](https://www.eiu.com/topic/democracy-index)
  - [The Economist Intelligence Unit's Democracy Index 2019](http://www.eiu.com/Handlers/WhitepaperHandler.ashx?fi=Democracy-Index-2019.pdf&mode=wp&campaignid=democracyindex2019)
+ - [The Economist Intelligence Unit's Democracy Index 2025](https://www.eiu.com/n/campaigns/democracy-index-2025/)
 
 [EIU-Democracy Indices Dataset - v3 via Gapminder](https://docs.google.com/spreadsheets/d/1d0noZrwAWxNBTDSfDgG06_aLGWUz4R6fgDhRaUZbDzE/edit#gid=935776888) ([mirror](https://docs.google.com/spreadsheets/d/1oBib9N6fJv-pWIqsShweCUFaZIiqhxqDnbGIZyDjNbs/edit?usp=sharing)) is a well organised Democracy Index dataset if you want to explore.
