@@ -60,10 +60,15 @@
   max-width: 240px;
 }
 
+/* narrow, so long text wraps into a taller balloon rather than spanning a phone's screen; the cap
+   only shrinks it on screens too small for these widths */
 @media (max-width: 400px) {
-  .clippy-content,
+  .clippy-content {
+    max-width: min(200px, calc(100vw - 50px));
+  }
+
   .clippy-asking .clippy-content {
-    max-width: calc(100vw - 50px);
+    max-width: min(240px, calc(100vw - 50px));
   }
 }
 
