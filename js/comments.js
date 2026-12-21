@@ -79,10 +79,15 @@
   }
 
   function render(comment, depth) {
-    var item = element('li', 'comment ' + DEPTH_CLASSES[depth]);
+    var item = element('li', 'comment ' + DEPTH_CLASSES[depth] +
+      (comment.owner === true ? ' comment-by-owner' : ''));
     item.id = 'comment-' + comment.id;
     var meta = element('p', 'comment-meta');
     meta.appendChild(element('span', 'comment-author', comment.author));
+    if (comment.owner === true) {
+      meta.appendChild(document.createTextNode(' '));
+      meta.appendChild(element('span', 'comment-owner-label', 'site owner'));
+    }
     meta.appendChild(document.createTextNode(' '));
     var link = element('a', 'comment-date');
     link.href = '#comment-' + comment.id;
