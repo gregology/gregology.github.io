@@ -256,6 +256,68 @@ img {
   font-style: italic;
 }
 
+/* Added by js/comments.js, which also shows the form */
+.comment-reply,
+.comment-reply-cancel {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: -10px 0 15px;
+  color: #808080;
+  font-family: 'Open Sans', 'Open Sans fallback', sans-serif;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.comment-reply-cancel {
+  margin: 0;
+}
+
+.comment-form {
+  margin-top: 30px;
+  font-family: 'Open Sans', 'Open Sans fallback', sans-serif;
+}
+
+.comment-form-heading {
+  font-size: 1.25rem;
+}
+
+.comment-form label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.comment-help,
+.comment-replying {
+  margin: 5px 0 0;
+  color: #808080;
+  font-size: 14px;
+}
+
+.comment-submit {
+  margin-top: 20px;
+}
+
+.comment-status {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.comment-status-error {
+  color: #b00020;
+}
+
+/* The honeypot: off screen rather than display: none, which bots look for */
+.comment-website {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* --- Navbar --- */
 
 .navbar-custom {

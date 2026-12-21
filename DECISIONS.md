@@ -85,20 +85,22 @@ The rules were written against 2.5 days of Cloudflare's 404 logs from December 2
 
 `search: false` is a separate flag, for site search only: the home page has it but belongs in the sitemap.
 
-## Comments are JSON files rendered at build time
+## Comments live in a comments service and are baked in when the site deploys
 
 Disqus's ads are terrible now so I'm getting rid of it. I use ad blockers so I had no idea how bad it is. There are loads of AI slop ads on my site.
 
-Each page's comments are a JSON file at the page's path under `comments/`: `/2018/09/raspberry-pi-time-machine/` has `comments/2018/09/raspberry-pi-time-machine.json`. `_plugins/archived_comments.rb` reads a page's file at build time and `_includes/comments.html` renders it, replies indented under the comment they answer, oldest first.
+Comments live in [gregology/gregology_api](https://github.com/gregology/gregology_api), a FastAPI and Postgres service on host00, at `https://api.gregology.net`. Its own `DECISIONS.md` explains how it works.
 
-- Comments are part of the page's HTML, so they show without JavaScript, with no extra request, and in prerendered pages. Fetching the JSON in the browser was rejected for those reasons.
-- The JSON files are also published at the same paths, and the comments section carries `data-thread` (the page's path) and `data-archive` (its file), so a comment service can add newer comments after these.
-- A comment's element is `id="comment-<id>"`, the anchor Disqus used, so old links to a comment still land on it. The existing ids are all numbers, so newer comments need ids that aren't.
-- Comments are stored as HTML. Only formatting tags, http(s)/mailto links and images in `img/comments/` are kept when building, so a hand-edited file can't add script or load anything from another site.
+- **Baked in at deploy.** Before building, the deploy workflow takes a snapshot of every published comment from the service and writes each page's comments to `comments/<page path>.json` (`_tools/comments/comments.py`): `/2018/09/raspberry-pi-time-machine/` gets `comments/2018/09/raspberry-pi-time-machine.json`. `_plugins/archived_comments.rb` reads a page's file and `_includes/comments.html` renders it, replies indented under the comment they answer, oldest first. Comments are part of the page's HTML, so they show without JavaScript, with no extra request, and in prerendered pages. The files aren't in git, and they're published at the same paths.
+- **Newer comments are fetched in the background.** After the page has loaded and the browser is idle, `js/comments.js` asks the service for comments posted since the deploy, which for nearly every page is none (`204`). The service knows which snapshot is live, because the workflow reports each deployment after `wrangler deploy` succeeds, so the request is only the page's path. If the service is down, readers see the comments from the deploy and no error; only posting fails, with a plain message, and the commenter's text stays in the box.
+- **`.md` versions have the comments, `.source.md` files don't.** A `.source.md` file is what I wrote and signed. The `.md` version gets the comments as Markdown after the text, introduced as written by readers, not by me, since agents read these files. `llms-full.txt` is built without them. The `.md` version can be a deploy behind the HTML, which is fine at a few comments a year.
+- **Posting is a form on the page.** It asks for a name, the comment (Markdown) and "What is the name of the owner of this site?". A field hidden from people catches bots that fill in everything. The form is shown by the script, so readers without JavaScript don't get a form that can't work.
+- **The pages that take comments are the ones that show the form**: every post (`comments: true` in `_config.yml`'s defaults), and pages with `comments: true` or archived comments. The build writes the list to `.jekyll-cache/comment-threads.json`, and the workflow sends it with the deployment, so the service refuses comments for any other path.
+- Comments are stored as HTML. Only formatting tags, http(s)/mailto links and images in `img/comments/` are kept when building, and `js/comments.js` applies the same rule before inserting a newer comment, so the service can't add script or load anything from another site even if it were compromised.
 - A deleted comment is kept only when it has replies, as "This comment was deleted.", without its author or text.
 - `comments: False` in front matter hides a page's comments.
 
-The files were converted once from the Disqus export of December 2026: 598 comments on 69 pages, after dropping spam and 1,111 deleted comments (spam removed by hand, mostly 2013 to 2015). The converter was then deleted, along with each file's record of its Disqus threads, so nothing refers to Disqus. Commenters' email and IP addresses, avatars and Disqus profile links were not kept. Eight images commenters had uploaded to Disqus were copied into `img/comments/`. 29 comments, on 12 pages that no longer exist, such as the YOURLS script and the Kitten Cannon, were left out.
+The comments were converted from the Disqus export of December 2026: 598 comments on 69 pages, after dropping spam and 1,111 deleted comments (spam removed by hand, mostly 2013 to 2015). Commenters' email and IP addresses, avatars and Disqus profile links were not kept. Eight images commenters had uploaded to Disqus were copied into `img/comments/`. 29 comments, on 12 pages that no longer exist, such as the YOURLS script and the Kitten Cannon, were left out. The JSON files were kept in this repo until 2026-12-21, when they were imported into the comments service with new ids. Links to a comment's old Disqus anchor (`#comment-<number>`) now land on the comments section's page without scrolling to the comment.
 
 ## Pages are loaded before they are clicked
 

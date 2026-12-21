@@ -20,3 +20,6 @@ _tools/reduce/.cache/
 # The 404 Worker's lists, made by the Jekyll build and worker/build-index.mjs
 worker/generated/
 .wrangler/
+
+# Written before each build from the comments service (_tools/comments/comments.py)
+/comments/
