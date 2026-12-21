@@ -158,6 +158,15 @@
       .then(function () { clearTimeout(timer); });
   }
 
+  // The first fetch is also what lets this reader comment: the service accepts a comment only
+  // from an address that asked for the page's comments first. Started once, by whichever comes
+  // first: the browser going idle after load, or the reader posting.
+  var firstFetch = null;
+  function fetchOnce() {
+    if (!firstFetch) { firstFetch = fetchChanges(false); }
+    return firstFetch;
+  }
+
   // Replies
 
   var parentField = form.querySelector('[name=parent]');
@@ -202,14 +211,15 @@
     data.set('elapsed', (performance.now() / 1000).toFixed(1));
     submit.disabled = true;
     say('Posting…');
-    fetch(url, { method: 'POST', body: data })
+    fetchOnce()
+      .then(function () { return fetch(url, { method: 'POST', body: data }); })
       .then(function (response) {
         return response.json().catch(function () { return {}; }).then(function (answer) {
           if (response.status === 201 || response.status === 202) {
             form.querySelector('[name=body]').value = '';
             cancelReply();
             if (response.status === 202) {
-              say("Thanks. Your comment will appear once it's approved.");
+              say(answer.message || 'Comment awaiting moderation.');
               return null;
             }
             say('Thanks. Your comment is posted.');
@@ -235,9 +245,9 @@
   // After the page has loaded and the browser has a moment, so it never slows the page down
   function whenIdle() {
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(function () { fetchChanges(false); }, { timeout: 3000 });
+      requestIdleCallback(fetchOnce, { timeout: 3000 });
     } else {
-      setTimeout(function () { fetchChanges(false); }, 200);
+      setTimeout(fetchOnce, 200);
     }
   }
   if (document.readyState === 'complete') {
