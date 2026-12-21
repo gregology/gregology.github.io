@@ -88,6 +88,7 @@ This disturbing trend isn't seen in the other [Five Eyes](https://en.wikipedia.o
 | 2022 | 87.1 | 88.8 | 96.1 | 82.8 | 78.5 |
 | 2023 | 86.6 | 86.9 | 96.1 | 82.8 | 78.5 |
 | 2024 | 88.5 | 86.9 | 96.1 | 83.4 | 78.5 |
+| 2025 | 88.5 | 90.8 | 96.2 | 83.4 | 76.5 |
 {: #five-eyes data-chart="line" data-y-label="Index"}
 
 Democracy is dying by a thousand cuts in the United States. People like Sheriff Daniel Coverley who threatened to stop responding to 911 calls from a local library because he disagreed with their proposed diversity statement[¹](https://atlantablackstar.com/2020/07/31/nevada-sheriff-threatens-to-ignore-911-calls-from-library-after-pro-blm-statement-please-do-not-feel-the-need-to-call-911-a-or-help/) is a threat to US democracy. Superdelegates in the Democratic Party that have more voting power then other citizens are a threat to US democracy. Gerrymandered is a threat to US democracy. And then there are the more obvious [voter suppression](https://en.wikipedia.org/wiki/Voter_suppression_in_the_United_States) attacks on US democracy. **The attacks are coming from all sides and all levels of government**.
@@ -174,17 +175,23 @@ Further details of the model are on page 55 of The Economist Intelligence Unit's
 
 ### Sources
 
- - [The Economist Intelligence Unit's Democracy Index 2006](https://www.economist.com/media/pdf/DEMOCRACY_INDEX_2007_v3.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2008](http://graphics.eiu.com/pdf/democracy%20index%202008.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2010](https://graphics.eiu.com/PDF/Democracy_Index_2010_web.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2011](https://www.sida.se/globalassets/global/about-sida/sa-arbetar-vi/eiu_democracy_index_dec2011.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2012](https://archive.org/details/F6465DemocracyIndex2012/page/n0)
- - [The Economist Intelligence Unit's Democracy Index 2013](https://siyosat.files.wordpress.com/2014/10/democracy_index_2013_web-2.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2014](https://www.sudestada.com.uy/Content/Articles/421a313a-d58f-462e-9b24-2504a37f6b56/Democracy-index-2014.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2015](https://www.yabiladi.com/img/content/EIU-Democracy-Index-2015.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2016](https://www.documentcloud.org/documents/3673454-Democracy-Index-2016.html)
- - [The Economist Intelligence Unit's Democracy Index 2017](https://pages.eiu.com/rs/753-RIQ-438/images/Democracy_Index_2017.pdf)
- - [The Economist Intelligence Unit's Democracy Index 2018](https://www.eiu.com/topic/democracy-index)
- - [The Economist Intelligence Unit's Democracy Index 2019](http://www.eiu.com/Handlers/WhitepaperHandler.ashx?fi=Democracy-Index-2019.pdf&mode=wp&campaignid=democracyindex2019)
+ - [The Economist Intelligence Unit's Democracy Index 2006](https://web.archive.org/web/20070122152342/http://www.economist.com/media/pdf/DEMOCRACY_INDEX_2007_v3.pdf) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2008](https://web.archive.org/web/20090612015124/http://graphics.eiu.com/PDF/Democracy%20Index%202008.pdf) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2010](https://web.archive.org/web/20101218091426/http://graphics.eiu.com/PDF/Democracy_Index_2010_web.pdf) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2011](https://web.archive.org/web/20120131164943/http://pages.eiu.com/rs/eiu2/images/Democracy_Index_Dec2011.pdf) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2012](https://web.archive.org/web/20130512022655/http://pages.eiu.com/rs/eiu2/images/Democracy-Index-2012.pdf) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2013](https://web.archive.org/web/20140615033134/http://www.eiu.com/public/topical_report.aspx?campaignid=Democracy0814) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2014](https://web.archive.org/web/20150213170033/http://www.eiu.com/public/topical_report.aspx?campaignid=Democracy0115) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2015](https://web.archive.org/web/20160302130621/http://www.eiu.com/public/topical_report.aspx?campaignid=DemocracyIndex2015) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2016](https://web.archive.org/web/20170126013742/http://www.eiu.com/Handlers/WhitepaperHandler.ashx?fi=Democracy-Index-2016.pdf&mode=wp&campaignid=DemocracyIndex2016) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2017](https://web.archive.org/web/20180218023942/http://pages.eiu.com/rs/753-RIQ-438/images/Democracy_Index_2017.pdf) (archived)
+ - [The Economist Intelligence Unit's Democracy Index 2018](https://www.eiu.com/n/campaigns/democracy-index-2018/)
+ - [The Economist Intelligence Unit's Democracy Index 2019](https://www.eiu.com/n/campaigns/democracy-index-2019/)
+ - [The Economist Intelligence Unit's Democracy Index 2020](https://www.eiu.com/n/campaigns/democracy-index-2020/)
+ - [The Economist Intelligence Unit's Democracy Index 2021](https://www.eiu.com/n/campaigns/democracy-index-2021/)
+ - [The Economist Intelligence Unit's Democracy Index 2022](https://www.eiu.com/n/campaigns/democracy-index-2022/)
+ - [The Economist Intelligence Unit's Democracy Index 2023](https://www.eiu.com/n/campaigns/democracy-index-2023/)
+ - [The Economist Intelligence Unit's Democracy Index 2024](https://www.eiu.com/n/campaigns/democracy-index-2024/)
+ - [The Economist Intelligence Unit's Democracy Index 2025](https://www.eiu.com/n/campaigns/democracy-index-2025/)
 
-[EIU-Democracy Indices Dataset - v3 via Gapminder](https://docs.google.com/spreadsheets/d/1d0noZrwAWxNBTDSfDgG06_aLGWUz4R6fgDhRaUZbDzE/edit#gid=935776888) ([mirror](https://docs.google.com/spreadsheets/d/1oBib9N6fJv-pWIqsShweCUFaZIiqhxqDnbGIZyDjNbs/edit?usp=sharing)) is a well organised Democracy Index dataset if you want to explore.
+[EIU-Democracy Indices Dataset via Gapminder](http://gapm.io/ddemocrix_eiu) is a well organised Democracy Index dataset covering 2006 to 2020, if you want to explore.
