@@ -1,14 +1,14 @@
 {% comment %}
 A page's comments, rendered at build time from page.archived_comments
-(_plugins/archived_comments.rb). The section is also where newer comments can be added:
-data-thread is the page's path, and data-archive the JSON file these were rendered from.
+(_plugins/archived_comments.rb), which the deploy workflow fetched from the comments service.
+js/comments.js adds comments posted since the deploy, and shows the form: without JavaScript
+readers see the comments and no form. data-thread is the page's path, data-api the service.
 `comments: False` in front matter hides the section.
 {% endcomment %}
 {% unless page.comments == false %}
 {% if page.comments or page.archived_comment_count > 0 %}
-<section class="comments" id="comments" data-thread="{{ page.url }}"{% if page.archived_comments_url %} data-archive="{{ page.archived_comments_url }}"{% endif %}>
-  {% if page.archived_comments.size > 0 %}
-  <h2 class="comments-heading">{{ page.archived_comment_count }} {% if page.archived_comment_count == 1 %}comment{% else %}comments{% endif %}</h2>
+<section class="comments" id="comments" data-thread="{{ page.url }}" data-api="{{ site.comments_api }}"{% if page.archived_comments_url %} data-archive="{{ page.archived_comments_url }}"{% endif %}>
+  <h2 class="comments-heading"{% unless page.archived_comment_count > 0 %} hidden{% endunless %}>{{ page.archived_comment_count }} {% if page.archived_comment_count == 1 %}comment{% else %}comments{% endif %}</h2>
   <ol class="comment-list">
     {% for comment in page.archived_comments %}
     <li class="comment comment-depth-{{ comment.depth }}" id="comment-{{ comment.id }}">
@@ -24,7 +24,26 @@ data-thread is the page's path, and data-archive the JSON file these were render
     </li>
     {% endfor %}
   </ol>
-  {% endif %}
+  <form class="comment-form" id="comment-form" hidden>
+    <h3 class="comment-form-heading">Leave a comment</h3>
+    <p class="comment-replying" hidden>Replying to <span class="comment-replying-to"></span>. <button type="button" class="comment-reply-cancel">Cancel</button></p>
+    <input type="hidden" name="parent" value="">
+    <label for="comment-author">Name</label>
+    <input class="form-control" id="comment-author" name="author" maxlength="80" autocomplete="name" required>
+    <label for="comment-body">Comment</label>
+    <textarea class="form-control" id="comment-body" name="body" rows="5" maxlength="5000" required></textarea>
+    <p class="comment-help">Markdown works: **bold**, _italic_, [links](https://example.com).</p>
+    <label for="comment-owner">What is the name of the owner of this site?</label>
+    <input class="form-control" id="comment-owner" name="owner" autocomplete="off" required>
+    {% comment %}Hidden from people; a bot that fills it in is caught{% endcomment %}
+    <div class="comment-website" aria-hidden="true">
+      <label for="comment-website">Website</label>
+      <input id="comment-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <button type="submit" class="btn btn-primary comment-submit">Post comment</button>
+    <p class="comment-status" role="status"></p>
+  </form>
+  <script src="/js/comments.js" defer></script>
 </section>
 {% endif %}
 {% endunless %}

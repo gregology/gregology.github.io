@@ -1,6 +1,8 @@
 url: "https://gregology.net"
 baseurl: ""
 title: "Gregology"
+# The comments service (gregology/gregology_api): _includes/comments.html, js/comments.js
+comments_api: "https://api.gregology.net"
 description: "The world according to Greg Clarke. Plus links to my online self."
 
 navbar-links:
