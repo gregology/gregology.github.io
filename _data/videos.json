@@ -4,27 +4,31 @@
     "width": 1920,
     "height": 1080,
     "duration": 66.23,
-    "fallback": "720p.mp4"
+    "fallback": "720p.mp4",
+    "captions": false
   },
   "school-run": {
     "path": "school-run/bd963dbc2d",
     "width": 1920,
     "height": 1080,
     "duration": 195.37,
-    "fallback": "720p.mp4"
+    "fallback": "720p.mp4",
+    "captions": false
   },
   "vr-with-my-daughter": {
     "path": "vr-with-my-daughter/5a9d15dabb",
     "width": 1920,
     "height": 1080,
     "duration": 195.41,
-    "fallback": "720p.mp4"
+    "fallback": "720p.mp4",
+    "captions": false
   },
   "wake-up-daddy": {
     "path": "wake-up-daddy/c8d875af22",
     "width": 1920,
     "height": 1080,
     "duration": 108.63,
-    "fallback": "720p.mp4"
+    "fallback": "720p.mp4",
+    "captions": false
   }
 }

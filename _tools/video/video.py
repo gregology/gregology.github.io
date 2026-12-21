@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Make a video ready for _includes/video_player.html, and upload it.
 
-    python3 _tools/video/video.py encode school-run ~/videos/school_run.mp4 --poster thumbnail.jpg
+    python3 _tools/video/video.py encode school-run ~/videos/school_run.mp4 --poster thumbnail.jpg \
+        --captions school_run.srt
     python3 _tools/video/video.py upload school-run
 
 `encode` renders the video for adaptive streaming (HLS): 360p, 720p and 1080p copies, none taller
 than the original, each one MP4 file the player reads in 6 second pieces, plus the playlists
-that list them and a WebP poster. They go to _videos/<handle>/<hash>/, which git ignores, and
+that list them, a WebP poster and, given an .srt, captions as WebVTT for the player's subtitles
+button. Leave the captions out for a video that has them burned in, or they'd show twice. They go to _videos/<handle>/<hash>/, which git ignores, and
 _data/videos.json records the folder and the video's size for the include. The hash is of the
 rendered files, so a video that's encoded again gets a new folder, and the files can be cached
 for a year without a stale copy ever meeting a new playlist.
@@ -52,6 +54,7 @@ CONTENT_TYPES = {
     '.m3u8': 'application/vnd.apple.mpegurl',
     '.mp4': 'video/mp4',
     '.webp': 'image/webp',
+    '.vtt': 'text/vtt; charset=utf-8',
 }
 
 
@@ -157,6 +160,9 @@ def encode(args):
         tmp = Path(tmp)
         copies = encode_hls(source, info, tmp)
         make_poster(source, args.poster and Path(args.poster).expanduser(), tmp)
+        if args.captions:
+            subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
+                            '-i', str(Path(args.captions).expanduser()), str(tmp / 'captions.vtt')], check=True)
         version = folder_hash(tmp)
         final = VIDEOS_DIR / args.handle / version
         if final.exists():
@@ -175,6 +181,7 @@ def encode(args):
         'duration': round(info['duration'], 2),
         # The copy linked to when the player can't stream, and without JavaScript
         'fallback': '720p.mp4' if '720p' in copies else f'{copies[-1]}.mp4',
+        'captions': bool(args.captions),
     }
     save_manifest(manifest)
     print(f"{args.handle}: {final.relative_to(ROOT)}, {sum(sizes.values()) / 1e6:.1f} MB")
@@ -229,6 +236,7 @@ def main():
     encode_parser.add_argument('handle', help="the include's id, such as school-run")
     encode_parser.add_argument('source', help='the finished video')
     encode_parser.add_argument('--poster', help='the image shown before it plays (default: a frame 1 s in)')
+    encode_parser.add_argument('--captions', help="an .srt of what's said, for a video without burned-in captions")
     encode_parser.set_defaults(run=encode)
 
     upload_parser = commands.add_parser('upload', help='copy an encoded video to R2')
