@@ -2,6 +2,7 @@
 title: Political Compass
 layout: page
 comments: True
+signed: True
 chart: True
 licence: Creative Commons
 description: "I take the Political Compass test every six months and chart the results. So far I'm drifting left."
