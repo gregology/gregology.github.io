@@ -46,6 +46,7 @@ module Jekyll
         permalink = markdown_url_for(post.url)
         post.data['markdown_url'] = permalink
         page = make_md_page(site, permalink, post.data['title'], post.url, post.content, 'post')
+        page.data['twin_comments'] = post.data['archived_comments'] if ArchivedComments.takes_comments?(post)
         site.pages << page
       end
     end
@@ -55,6 +56,7 @@ module Jekyll
         permalink = markdown_url_for(source_page.url)
         source_page.data['markdown_url'] = permalink
         page = make_md_page(site, permalink, source_page.data['title'], source_page.url, source_page.content, 'page')
+        page.data['twin_comments'] = source_page.data['archived_comments'] if ArchivedComments.takes_comments?(source_page)
         site.pages << page
       end
     end
@@ -98,7 +100,7 @@ Jekyll::Hooks.register :site, :post_render do |site|
   post_twins = site.pages.select { |page| page.data['twin_kind'] == 'post' }.reverse
   sections = (page_twins + post_twins)
              .reject { |twin| twin.data['title'].to_s.strip.empty? }
-             .map { |twin| twin.output.strip }
+             .map { |twin| (twin.data['output_without_comments'] || twin.output).strip }
 
   header = "# #{site.config['title']}\n\n> #{site.config['description']}\n\n"
   llms_full.output = header + sections.join("\n\n") + "\n"
