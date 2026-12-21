@@ -32,7 +32,7 @@ readers see the comments and no form. data-thread is the page's path, data-api t
     <input class="form-control" id="comment-author" name="author" maxlength="80" autocomplete="name" required>
     <label for="comment-body">Comment</label>
     <textarea class="form-control" id="comment-body" name="body" rows="5" maxlength="5000" required></textarea>
-    <p class="comment-help">Markdown works: **bold**, _italic_, [links](https://example.com).</p>
+    <p class="comment-help">Plain text only. Links aren't allowed.</p>
     <label for="comment-owner">What is the name of the owner of this site?</label>
     <input class="form-control" id="comment-owner" name="owner" autocomplete="off" required>
     {% comment %}Hidden from people; a bot that fills it in is caught{% endcomment %}
