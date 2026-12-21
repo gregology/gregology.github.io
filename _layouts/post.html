@@ -34,15 +34,18 @@ layout: base
       <ul class="pager blog-pager">
         {% if page.previous.url %}
         <li class="previous">
-          <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-prerender data-bs-toggle="tooltip" data-bs-placement="top" title="{{page.previous.title}}">&larr; Previous Post</a>
+          <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" rel="prev" data-prerender data-bs-toggle="tooltip" data-bs-placement="top" title="{{page.previous.title}}">&larr; Previous Post</a>
         </li>
         {% endif %}
         {% if page.next.url %}
         <li class="next">
-          <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-prerender data-bs-toggle="tooltip" data-bs-placement="top" title="{{page.next.title}}">Next Post &rarr;</a>
+          <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" rel="next" data-prerender data-bs-toggle="tooltip" data-bs-placement="top" title="{{page.next.title}}">Next Post &rarr;</a>
         </li>
         {% endif %}
       </ul>
+      {% if page.previous.url or page.next.url %}
+      <script src="/js/post-nav.js" defer></script>
+      {% endif %}
 
       {% include comments.html %}
     </div>
