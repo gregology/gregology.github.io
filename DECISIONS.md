@@ -126,6 +126,12 @@ Safari and Firefox ignore the rules and load pages on click, as before. A servic
 
 Nav, tag and footer links end in a slash. Without one, GitHub Pages answers with a 301 to the slashed URL, and every click on those links paid that round trip first. `/contact` is a redirect to `/secure/`, so the footer links straight to `/secure/`.
 
+## Arrow keys move between posts
+
+On a post, the left arrow key opens the previous (older) post and the right arrow key the next (newer) one, matching the pager's "← Previous Post" and "Next Post →" (`js/post-nav.js`). Those two posts are already prerendered (above), so the key shows them at once in Chrome and Edge. Other browsers ignore speculation rules, so the script prefetches the two posts' HTML for them; Firefox honours that, Safari doesn't.
+
+The keys are left alone wherever they already do something: in the comment form or any other field, where they move the caret; in a menu, tabs or a dialog, such as the Office Assistant's; and in a box that scrolls sideways, such as a wide code block or table. With Alt, Ctrl, Shift or Meta they keep the browser's meaning, so Alt+Left is still Back. Taking over the browser's own Back and Forward (the toolbar buttons and the mouse's side buttons) was ruled out: they must go back through the reader's history, and a page can't reliably redirect them.
+
 ## Images are served as WebP copies at the size they're shown
 
 Most photos are WordPress-era originals, often 2–4 MB each, shown in a column at most 856 px wide. The Montreal photos post loaded 25.5 MB of images and the Hong Kong post 20 MB. They now load 214 KB and 1.5 MB.
