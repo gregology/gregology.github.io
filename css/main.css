@@ -859,6 +859,30 @@ table tr td :last-child {
   margin-bottom: 0;
 }
 
+/* --- Charts (js/charts.js): a chart, then its table folded away --- */
+
+figure.chart {
+  position: relative;
+  aspect-ratio: 2;
+  margin: 1em 0 0.5em;
+}
+@media only screen and (max-width: 576px) {
+  figure.chart {
+    aspect-ratio: 1;
+  }
+}
+details.chart-data {
+  margin-bottom: 1.5em;
+}
+details.chart-data summary {
+  cursor: pointer;
+  color: #777777;
+  font-size: 0.9em;
+}
+details.chart-data table {
+  margin-top: 0.5em;
+}
+
 /* --- Code blocks --- */
 
 pre {

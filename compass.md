@@ -2,6 +2,7 @@
 title: Political Compass
 layout: page
 comments: True
+signed: True
 chart: True
 licence: Creative Commons
 description: "I take the Political Compass test every six months and chart the results. So far I'm drifting left."
@@ -12,211 +13,44 @@ Every 6 months I take the [Political Compass test](https://www.politicalcompass.
 
 ### Economic
 
-<canvas id="economicChart" width="400" height="150"></canvas>
+| Date | Economic |
+|---|---|
+| 2019-12-04 | -5.25 |
+| 2020-07-01 | -6.38 |
+| 2021-02-04 | -7.38 |
+| 2021-08-01 | -5.13 |
+| 2022-02-02 | -5.75 |
+| 2022-08-19 | -7.25 |
+| 2023-02-02 | -6.88 |
+| 2023-08-19 | -5.5 |
+| 2024-07-17 | -5.63 |
+| 2025-02-01 | -5.13 |
+{: #economic data-chart="line" data-y-min="-10" data-y-max="10" data-overlay="#economic-sides"}
+
+| Side | From | To |
+|---|---|---|
+| Left | -10 | 0 |
+| Right | 0 | 10 |
+{: #economic-sides data-colors="Left: #f25f5c, Right: #247ba0"}
 
 ### Social
 
-<canvas id="socialChart" width="400" height="150"></canvas>
+| Date | Social |
+|---|---|
+| 2019-12-04 | -7.28 |
+| 2020-07-01 | -6.05 |
+| 2021-02-04 | -6.51 |
+| 2021-08-01 | -5.33 |
+| 2022-02-02 | -5.79 |
+| 2022-08-19 | -6.36 |
+| 2023-02-02 | -6.92 |
+| 2023-08-19 | -7.18 |
+| 2024-07-17 | -6.1 |
+| 2025-02-01 | -6.1 |
+{: #social data-chart="line" data-y-min="-10" data-y-max="10" data-overlay="#social-sides"}
 
-<script>
-var economicChartData = {
-    datasets: [
-      {
-        fill: false,
-        data: [
-          {
-            x: new Date(2019, 11, 4),
-            y: -5.25
-          }, {
-            x: new Date(2020, 6, 1),
-            y: -6.38
-          }, {
-            x: new Date(2021, 1, 4),
-            y: -7.38
-          }, {
-            x: new Date(2021, 7, 1),
-            y: -5.13
-          }, {
-            x: new Date(2022, 1, 2),
-            y: -5.75
-          }, {
-            x: new Date(2022, 7, 19),
-            y: -7.25
-          }, {
-            x: new Date(2023, 1, 2),
-            y: -6.88
-          }, {
-            x: new Date(2023, 7, 19),
-            y: -5.5
-          }, {
-            x: new Date(2024, 6, 17),
-            y: -5.63
-          }, {
-            x: new Date(2025, 1, 1),
-            y: -5.13
-          }
-        ],
-        borderColor: '#70c1b3',
-        backgroundColor: '#70c1b3',
-        borderWidth: 3
-      }
-    ]
-  }
-  var ctx2 = document.getElementById("economicChart").getContext("2d");
-  var economicChart = new Chart(ctx2, {
-    type: 'line',
-    data: economicChartData,
-    options: {
-      elements: {
-        point: { radius: 0 },
-        line: { tension: 0.4 }
-      },
-      plugins: {
-        legend: { display: false },
-        annotation: {
-          annotations: [
-          {
-            drawTime: "afterDatasetsDraw",
-            type: "line",
-            scaleID: "x",
-            value: new Date(2021, 8, 1),
-            borderColor: "rgba(0,0,0,0)",
-            borderWidth: 0,
-            label: {
-              backgroundColor: "#247ba0",
-              content: "Right",
-              display: true,
-              position: "start"
-            },
-          },
-          {
-            drawTime: "afterDatasetsDraw",
-            type: "line",
-            scaleID: "x",
-            value: new Date(2021, 8, 1),
-            borderColor: "rgba(0,0,0,0)",
-            borderWidth: 0,
-            label: {
-              backgroundColor: "#f25f5c",
-              content: "Left",
-              display: true,
-              position: "end"
-            },
-          }
-        ]
-        }
-      },
-      scales: {
-        x: { type: 'time', time: { unit: 'year' } },
-        y: {
-          suggestedMin: -10,
-          suggestedMax: 10,
-          // A darker line at 0, the middle of the compass
-          grid: { color: function (c) { return c.tick.value === 0 ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.1)'; } }
-        }
-      }
-    }
-  });
-</script>
-
-
-<script>
-var socialChartData = {
-    datasets: [
-      {
-        fill: false,
-        data: [
-          {
-            x: new Date(2019, 11, 4),
-            y: -7.28
-          }, {
-            x: new Date(2020, 6, 1),
-            y: -6.05
-          }, {
-            x: new Date(2021, 1, 4),
-            y: -6.51
-          }, {
-            x: new Date(2021, 7, 1),
-            y: -5.33
-          }, {
-            x: new Date(2022, 1, 2),
-            y: -5.79
-          }, {
-            x: new Date(2022, 7, 19),
-            y: -6.36
-          }, {
-            x: new Date(2023, 1, 2),
-            y: -6.92
-          }, {
-            x: new Date(2023, 7, 19),
-            y: -7.18
-          }, {
-            x: new Date(2024, 6, 17),
-            y: -6.1
-          }, {
-            x: new Date(2025, 1, 1),
-            y: -6.1
-          }
-        ],
-        borderColor: '#70c1b3',
-        backgroundColor: '#70c1b3',
-        borderWidth: 3
-      }
-    ]
-  }
-  var ctx2 = document.getElementById("socialChart").getContext("2d");
-  var socialChart = new Chart(ctx2, {
-    type: 'line',
-    data: socialChartData,
-    options: {
-      elements: {
-        point: { radius: 0 },
-        line: { tension: 0.4 }
-      },
-      plugins: {
-        legend: { display: false },
-        annotation: {
-          annotations: [
-          {
-            drawTime: "afterDatasetsDraw",
-            type: "line",
-            scaleID: "x",
-            value: new Date(2021, 8, 1),
-            borderColor: "rgba(0,0,0,0)",
-            borderWidth: 0,
-            label: {
-              backgroundColor: "#247ba0",
-              content: "Authoritarian",
-              display: true,
-              position: "start"
-            },
-          },
-          {
-            drawTime: "afterDatasetsDraw",
-            type: "line",
-            scaleID: "x",
-            value: new Date(2021, 8, 1),
-            borderColor: "rgba(0,0,0,0)",
-            borderWidth: 0,
-            label: {
-              backgroundColor: "#f25f5c",
-              content: "Libertarian",
-              display: true,
-              position: "end"
-            },
-          }
-        ]
-        }
-      },
-      scales: {
-        x: { type: 'time', time: { unit: 'year' } },
-        y: {
-          suggestedMin: -10,
-          suggestedMax: 10,
-          // A darker line at 0, the middle of the compass
-          grid: { color: function (c) { return c.tick.value === 0 ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.1)'; } }
-        }
-      }
-    }
-  });
-</script>
+| Side | From | To |
+|---|---|---|
+| Libertarian | -10 | 0 |
+| Authoritarian | 0 | 10 |
+{: #social-sides data-colors="Libertarian: #f25f5c, Authoritarian: #247ba0"}

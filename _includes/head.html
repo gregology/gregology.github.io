@@ -6,10 +6,11 @@
 {% include seo.html %}
 
   {% if page.chart %}
-  <!-- Chart.js 4.6.3, chartjs-adapter-date-fns 3.0.0 (time axes) and chartjs-plugin-annotation 3.1.0 -->
+  <!-- Chart.js 4.6.3, chartjs-adapter-date-fns 3.0.0 (time axes) and chartjs-plugin-annotation 3.1.0. js/charts.js draws the page's tables with them -->
   <script src="/js/chart.umd.min.js"></script>
   <script src="/js/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script src="/js/chartjs-plugin-annotation.min.js"></script>
+  <script src="/js/charts.js" defer></script>
   {% endif %}
 
   {%- if page.markdown_url %}
