@@ -1080,6 +1080,19 @@ a.skip-nav-link:focus, a.skip-nav-link:active {
   color: #8F4A00;
 }
 
+/* --- Video player (_includes/video_player.html, js/video-player.js) --- */
+
+/* The include sets the aspect ratio, so the space is held before the poster arrives */
+.video-player {
+  background: #000;
+}
+
+.video-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* --- YouTube player (_includes/youtube_player.html, js/youtube-player.js) --- */
 
 .embed-container {

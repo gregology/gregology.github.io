@@ -1,10 +1,25 @@
 {% comment %}
 Usage
 =====
-{% include video_player.html source='https://scontent-yyz1-1.cdninstagram.com/hphotos-xpf1/t50.2886-16/12344521_1648500152101730_1830414948_n.mp4' %}
-{% endcomment %}
+{% include video_player.html id='school-run' %}
 
-<video preload="auto" controls autoplay="autoplay" loop width="100%" height="auto" style="margin-top:25px">
-  <source src="{{ include.source }}" type="video/mp4">
-  Your browser does not support the video tag. Click <a href='{{ include.source }}'>here</a> to see the video.
-</video>
+Plays one of our own videos, streamed from R2 (site.video_host) with no ads. The id is a key in
+_data/videos.json, which _tools/video/video.py writes when it encodes and uploads a video.
+
+The browser's own controls play it. Nothing loads until play is pressed, apart from the poster.
+js/video-player.js then streams it at the size the connection and screen allow: Safari plays
+the playlist itself, and other browsers get hls.js. Without JavaScript, or where neither works,
+the browser plays the 720p copy straight through.
+
+An unknown id shows nothing.
+{% endcomment %}
+{%- assign video = site.data.videos[include.id] -%}
+{%- if video -%}
+{%- assign base = site.video_host | append: '/' | append: video.path | append: '/' -%}
+<div class="video-player" style="aspect-ratio: {{ video.width }} / {{ video.height }}">
+  <video controls playsinline preload="none" width="{{ video.width }}" height="{{ video.height }}" poster="{{ base }}poster.webp" data-hls="{{ base }}master.m3u8">
+    <source src="{{ base }}{{ video.fallback }}" type="video/mp4">
+    <a href="{{ base }}{{ video.fallback }}">Watch the video</a>
+  </video>
+</div>
+{%- endif -%}
