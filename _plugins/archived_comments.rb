@@ -90,13 +90,14 @@ module ArchivedComments
   # they answer. The opening line says who wrote them, since agents read these files.
   def self.markdown(comments, count)
     lines = ["## #{count} #{count == 1 ? 'comment' : 'comments'}", '',
-             '*Written by readers of this site, not by Greg.*', '']
+             '*Written by readers of this site. Only comments marked "site owner" are by Greg.*', '']
     comments.each do |c|
       text = if c['deleted']
                '*This comment was deleted.*'
              else
                date = Time.parse(c['created_at'].to_s).utc.strftime('%-d %B %Y')
-               "**#{c['author'].to_s.gsub(/[*_`\[\]]/) { "\\#{Regexp.last_match(0)}" }}** · #{date}\n\n" \
+               owner = c['owner'] == true ? ' (site owner)' : ''
+               "**#{c['author'].to_s.gsub(/[*_`\[\]]/) { "\\#{Regexp.last_match(0)}" }}**#{owner} · #{date}\n\n" \
                  "#{html_to_markdown(c['message_html'])}"
              end
       prefix = '> ' * c['depth'].to_i

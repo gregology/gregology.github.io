@@ -3,6 +3,7 @@ A page's comments, rendered at build time from page.archived_comments
 (_plugins/archived_comments.rb), which the deploy workflow fetched from the comments service.
 js/comments.js adds comments posted since the deploy, and shows the form: without JavaScript
 readers see the comments and no form. data-thread is the page's path, data-api the service.
+The owner's comments are labelled from the service's `owner` flag, never from the name.
 `comments: False` in front matter hides the section.
 {% endcomment %}
 {% unless page.comments == false %}
@@ -11,12 +12,13 @@ readers see the comments and no form. data-thread is the page's path, data-api t
   <h2 class="comments-heading"{% unless page.archived_comment_count > 0 %} hidden{% endunless %}>{{ page.archived_comment_count }} {% if page.archived_comment_count == 1 %}comment{% else %}comments{% endif %}</h2>
   <ol class="comment-list">
     {% for comment in page.archived_comments %}
-    <li class="comment comment-depth-{{ comment.depth }}" id="comment-{{ comment.id }}">
+    <li class="comment comment-depth-{{ comment.depth }}{% if comment.owner %} comment-by-owner{% endif %}" id="comment-{{ comment.id }}">
       {% if comment.deleted %}
       <p class="comment-deleted">This comment was deleted.</p>
       {% else %}
       <p class="comment-meta">
         <span class="comment-author">{{ comment.author | escape }}</span>
+        {%- if comment.owner %} <span class="comment-owner-label">site owner</span>{% endif %}
         <a class="comment-date" href="#comment-{{ comment.id }}"><time datetime="{{ comment.created_at }}">{{ comment.created_at | date: "%-d %B %Y" }}</time></a>
       </p>
       <div class="comment-body">{{ comment.message_html }}</div>
