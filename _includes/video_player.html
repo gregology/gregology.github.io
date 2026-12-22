@@ -1,10 +1,35 @@
 {% comment %}
 Usage
 =====
-{% include video_player.html source='https://scontent-yyz1-1.cdninstagram.com/hphotos-xpf1/t50.2886-16/12344521_1648500152101730_1830414948_n.mp4' %}
-{% endcomment %}
+{% include video_player.html id='school-run' %}
 
-<video preload="auto" controls autoplay="autoplay" loop width="100%" height="auto" style="margin-top:25px">
-  <source src="{{ include.source }}" type="video/mp4">
-  Your browser does not support the video tag. Click <a href='{{ include.source }}'>here</a> to see the video.
-</video>
+Plays one of our own videos, streamed from R2 (site.video_host) with no ads. The id is a key in
+_data/videos.json, which _tools/video/video.py writes when it encodes and uploads a video.
+
+Until it's played it's the poster, a play button and the video's length. Nothing else loads.
+js/video-player.js then gives it its controls and streams it at the size the connection and
+screen allow: Safari plays the playlist itself, and other browsers get hls.js. Without
+JavaScript the play button links to the 720p copy, which the browser plays on its own.
+
+A video encoded with captions gets a subtitles button; they start off.
+
+An unknown id shows nothing.
+{% endcomment %}
+{%- assign video = site.data.videos[include.id] -%}
+{%- if video -%}
+{%- assign base = site.video_host | append: '/' | append: video.path | append: '/' -%}
+{%- assign minutes = video.duration | divided_by: 60 | floor -%}
+{%- assign seconds = video.duration | modulo: 60 | floor | prepend: '0' | slice: -2, 2 -%}
+<div class="video-player" style="aspect-ratio: {{ video.width }} / {{ video.height }}">
+  <video playsinline preload="none" crossorigin="anonymous" width="{{ video.width }}" height="{{ video.height }}" poster="{{ base }}poster.webp" data-hls="{{ base }}master.m3u8" data-duration="{{ video.duration }}">
+    <source src="{{ base }}{{ video.fallback }}" type="video/mp4">
+    {%- if video.captions %}
+    <track kind="captions" srclang="en" label="English" src="{{ base }}captions.vtt">
+    {%- endif %}
+  </video>
+  <a class="video-player-start" href="{{ base }}{{ video.fallback }}" aria-label="Play video ({{ minutes }}:{{ seconds }})">
+    <svg class="video-player-start-button" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="38"/><path d="M33 26.5c0-1.6 1.7-2.5 3-1.7l20.4 13.5c1.2.8 1.2 2.6 0 3.4L36 55.2c-1.3.8-3-.1-3-1.7z"/></svg>
+    <span class="video-player-length">{{ minutes }}:{{ seconds }}</span>
+  </a>
+</div>
+{%- endif -%}

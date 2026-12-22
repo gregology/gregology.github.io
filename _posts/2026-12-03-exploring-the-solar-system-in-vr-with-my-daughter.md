@@ -19,7 +19,7 @@ tags:
 search_terms: [virtual reality, vr headset, steam frame, steam machine, valve, couch co-op, co-op, local multiplayer, seated vr, vr for kids, kids, child, preschooler, parenting, dad, baby wearing, babywearing, game development, gamedev, godot, blender, solar system, space, planets, moon, mars, jupiter, io, saturn, pluto, earthrise, astronomy, science, stem, aliens, robots, water hose, cats, tuxedo cat, feature requests, school run, driving game, ai generated]
 ---
 
-{% include youtube_player.html id='7CoDwECOPB4' %}
+{% include video_player.html id='vr-with-my-daughter' %}
 
 I made two VR games for my 4 year old daughter and me to play together. She sits beside me on the couch in a Steam Frame headset while I drive on the TV.
 

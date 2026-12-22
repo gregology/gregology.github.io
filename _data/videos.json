@@ -1,0 +1,34 @@
+{
+  "kids-cut-die-hard": {
+    "path": "kids-cut-die-hard/f7f6af6f08",
+    "width": 1920,
+    "height": 1080,
+    "duration": 66.23,
+    "fallback": "720p.mp4",
+    "captions": true
+  },
+  "school-run": {
+    "path": "school-run/777314906b",
+    "width": 1920,
+    "height": 1080,
+    "duration": 195.37,
+    "fallback": "720p.mp4",
+    "captions": true
+  },
+  "vr-with-my-daughter": {
+    "path": "vr-with-my-daughter/095b0a3610",
+    "width": 1920,
+    "height": 1080,
+    "duration": 195.41,
+    "fallback": "720p.mp4",
+    "captions": true
+  },
+  "wake-up-daddy": {
+    "path": "wake-up-daddy/3bf53e5921",
+    "width": 1920,
+    "height": 1080,
+    "duration": 108.63,
+    "fallback": "720p.mp4",
+    "captions": true
+  }
+}

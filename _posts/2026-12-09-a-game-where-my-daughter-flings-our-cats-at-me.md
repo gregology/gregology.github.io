@@ -18,7 +18,7 @@ tags:
 search_terms: [wake up daddy, angry birds, angry birds clone, slingshot game, physics game, ipad game, ipad, tablet, ios, spritekit, swift, kids game, game for kids, kids, child, preschooler, parenting, dad, coordination, fine motor skills, unlimited lives, no score, cats, tuxedo cat, grey cat, koala, panda, badger, easter eggs, moon, gravity, low gravity, science, stem, game development, gamedev, ai]
 ---
 
-{% include youtube_player.html id='SrGowLZCzfI' %}
+{% include video_player.html id='wake-up-daddy' %}
 
 I made my daughter an Angry Birds style game where she slings our cats at me to wake me up. It's called Wake Up Daddy.
 

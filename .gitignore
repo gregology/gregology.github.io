@@ -23,3 +23,6 @@ worker/generated/
 
 # Written before each build from the comments service (_tools/comments/comments.py)
 /comments/
+
+# Videos rendered by _tools/video/video.py, which are served from R2, not from the site
+/_videos/
