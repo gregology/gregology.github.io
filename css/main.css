@@ -325,28 +325,17 @@ img {
   font-size: 14px;
 }
 
-.comment-status-failed,
-.comment-status-held,
-.comment-status-posted {
-  width: fit-content;
-  padding: 5px 12px;
-  border-radius: 3px;
-  font-weight: 700;
-}
-
+/* Red, yellow and green, dark enough to read on white */
 .comment-status-failed {
-  background: #b00020;
-  color: #fff;
+  color: #a94442;
 }
 
 .comment-status-held {
-  background: #ffd54a;
-  color: #3d2f00;
+  color: #8a6d00;
 }
 
 .comment-status-posted {
-  background: #1b7a3d;
-  color: #fff;
+  color: #3c763d;
 }
 
 /* The honeypot: off screen rather than display: none, which bots look for */
