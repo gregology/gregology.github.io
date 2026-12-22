@@ -325,8 +325,28 @@ img {
   font-size: 14px;
 }
 
-.comment-status-error {
-  color: #b00020;
+.comment-status-failed,
+.comment-status-held,
+.comment-status-posted {
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.comment-status-failed {
+  background: #b00020;
+  color: #fff;
+}
+
+.comment-status-held {
+  background: #ffd54a;
+  color: #3d2f00;
+}
+
+.comment-status-posted {
+  background: #1b7a3d;
+  color: #fff;
 }
 
 /* The honeypot: off screen rather than display: none, which bots look for */
