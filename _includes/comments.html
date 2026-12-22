@@ -3,7 +3,7 @@ A page's comments, rendered at build time from page.archived_comments
 (_plugins/archived_comments.rb), which the deploy workflow fetched from the comments service.
 js/comments.js adds comments posted since the deploy, and shows the form: without JavaScript
 readers see the comments and no form. data-thread is the page's path, data-api the service.
-The owner's comments are labelled from the service's `owner` flag, never from the name.
+Labels beside a name, such as "site owner", come from the service with their text and style.
 `comments: False` in front matter hides the section.
 {% endcomment %}
 {% unless page.comments == false %}
@@ -18,7 +18,7 @@ The owner's comments are labelled from the service's `owner` flag, never from th
       {% else %}
       <p class="comment-meta">
         <span class="comment-author">{{ comment.author | escape }}</span>
-        {%- if comment.owner %} <span class="comment-owner-label">site owner</span>{% endif %}
+        {%- for label in comment.labels %} <span class="comment-label{% if label.style == 'owner' %} comment-label-owner{% elsif label.style == 'caution' %} comment-label-caution{% endif %}">{{ label.text | escape }}</span>{% endfor %}
         <a class="comment-date" href="#comment-{{ comment.id }}"><time datetime="{{ comment.created_at }}">{{ comment.created_at | date: "%-d %B %Y" }}</time></a>
       </p>
       <div class="comment-body">{{ comment.message_html }}</div>

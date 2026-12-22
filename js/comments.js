@@ -11,6 +11,7 @@
   var DEPTH_CLASSES = ['comment-depth-0', 'comment-depth-1', 'comment-depth-2', 'comment-depth-3'];
   // The tags _plugins/archived_comments.rb keeps. The service sanitises too; this is in case
   // it's ever compromised, since its HTML goes into this page.
+  var LABEL_CLASSES = { owner: 'comment-label-owner', caution: 'comment-label-caution' };
   var ALLOWED = ['P', 'BR', 'A', 'IMG', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'DEL', 'BLOCKQUOTE',
     'CODE', 'PRE', 'UL', 'OL', 'LI'];
   var DROPPED = ['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH',
@@ -78,16 +79,25 @@
     return date.getUTCDate() + ' ' + MONTHS[date.getUTCMonth()] + ' ' + date.getUTCFullYear();
   }
 
+  // The labels beside a name, such as "site owner", replacing any already there
+  function setLabels(meta, labels) {
+    meta.querySelectorAll('.comment-label').forEach(function (label) { label.remove(); });
+    var last = meta.querySelector('.comment-author');
+    (labels || []).forEach(function (label) {
+      var style = LABEL_CLASSES[label.style];
+      var el = element('span', 'comment-label' + (style ? ' ' + style : ''), label.text);
+      last.after(' ', el);
+      last = el;
+    });
+  }
+
   function render(comment, depth) {
     var item = element('li', 'comment ' + DEPTH_CLASSES[depth] +
       (comment.owner === true ? ' comment-by-owner' : ''));
     item.id = 'comment-' + comment.id;
     var meta = element('p', 'comment-meta');
     meta.appendChild(element('span', 'comment-author', comment.author));
-    if (comment.owner === true) {
-      meta.appendChild(document.createTextNode(' '));
-      meta.appendChild(element('span', 'comment-owner-label', 'site owner'));
-    }
+    setLabels(meta, comment.labels);
     meta.appendChild(document.createTextNode(' '));
     var link = element('a', 'comment-date');
     link.href = '#comment-' + comment.id;
@@ -135,7 +145,9 @@
       var existing = document.getElementById('comment-' + comment.id);
       var body = existing && existing.querySelector('.comment-body');
       if (body) {
-        body.replaceChildren(sanitize(comment.message_html)); // edited since the deploy
+        // Edited or labelled since the deploy
+        body.replaceChildren(sanitize(comment.message_html));
+        setLabels(existing.querySelector('.comment-meta'), comment.labels);
       } else if (!existing) {
         insert(comment);
       }
