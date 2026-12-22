@@ -198,11 +198,14 @@
 
   var status = form.querySelector('.comment-status');
   var submit = form.querySelector('.comment-submit');
-  var UNAVAILABLE = "Comments can't be posted right now. Please try again later.";
+  // Red, yellow and green. Written out in full so the unused-CSS step keeps their rules
+  var FAILED = 'comment-status-failed';
+  var HELD = 'comment-status-held';
+  var POSTED = 'comment-status-posted';
 
-  function say(message, isError) {
+  function say(message, outcome) {
     status.textContent = message;
-    status.classList.toggle('comment-status-error', !!isError);
+    status.className = 'comment-status' + (outcome ? ' ' + outcome : '');
   }
 
   form.addEventListener('submit', function (event) {
@@ -219,23 +222,24 @@
             form.querySelector('[name=body]').value = '';
             cancelReply();
             if (response.status === 202) {
-              say(answer.message || 'Comment awaiting moderation.');
+              say('Awaiting moderation', HELD);
               return null;
             }
-            say('Thanks. Your comment is posted.');
+            say('Posted', POSTED);
             return fetchChanges(true);
           }
           if (answer.error && response.status < 500) {
-            say(answer.error, true);
+            // A reason the reader can fix, such as a link, or just "Failed to post"
+            say(answer.error, FAILED);
             var field = answer.field && form.querySelector('[name=' + answer.field + ']');
             if (field && field.type !== 'hidden') { field.focus(); }
           } else {
-            say(UNAVAILABLE, true);
+            say('Failed to post', FAILED);
           }
           return null;
         });
       })
-      .catch(function () { say(UNAVAILABLE, true); })
+      .catch(function () { say('Failed to post', FAILED); })
       .then(function () { submit.disabled = false; });
   });
 
