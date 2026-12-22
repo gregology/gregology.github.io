@@ -19,8 +19,6 @@ aliases:
   /projects/: /deprecated/
   /deprecated_projects: /deprecated/
   /glog/photos/: /posts/
-  /gregsguidetochivalry/: /reference/guide-to-chivalry/
-  /gregsguidetochivalry: /reference/guide-to-chivalry/
 
 # Addresses that were taken down on purpose, answered with 410 Gone, so no rule guesses
 # a lookalike page for them. Each is a regular expression matched against the whole

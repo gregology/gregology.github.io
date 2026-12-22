@@ -3,20 +3,17 @@ title: Reference Tools
 subtitle: Like Wikipedia but not useful
 author: greg
 layout: page
-description: "Euphemisms, conspiracy theories, prime numbers, chivalry tips, and other things I've catalogued over the years."
+description: "Euphemisms, prime numbers, and other things I've catalogued over the years."
 search_terms: [humour, humor, jokes, lists, trivia]
 ---
 
-* [Conspiracy Theories](conspiracies/)
 * [Dicktionary](dicktionary)
-* [Funny One-liners](funnyoneliners)
-* [Funny Sayings](funnysayings)
 * [Gazillion](gazillion)
-* [Genarrsis](genarrsis)
-* [Guide to Chivalry](guide-to-chivalry)
 * [Koumpounophobia](koumpounophobia)
 * [Menstruationary](menstruationary)
-* [Guide to Phlegm](phlegm)
+* [Raspberry Pi Cheatsheet](pi-cheatsheet)
+* [Power of 2](power-of-2)
+* [Decimal prime numbers](primes-base-10)
+* [First 2¹⁶ prime numbers in base 2](primes-base-2)
 * [Sextionary](sextionary)
 * [Vagitionary](vagitionary)
-* [Women](women)
