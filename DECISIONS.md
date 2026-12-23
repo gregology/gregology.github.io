@@ -128,6 +128,15 @@ Safari and Firefox ignore the rules and load pages on click, as before. A servic
 
 Nav, tag and footer links end in a slash. Without one, GitHub Pages answers with a 301 to the slashed URL, and every click on those links paid that round trip first. `/contact` is a redirect to `/secure/`, so the footer links straight to `/secure/`.
 
+## Page views are recorded by our own service
+
+Each page sends one small message to `stat.gregology.net` ([gregology/stat](https://github.com/gregology/stat), private) when it's read, from `_includes/stat.html`. Cloudflare's own analytics script isn't added to pages a Worker serves, and what was read is worth keeping in a database we control.
+
+- It uses `sendBeacon`, which browsers send in the background, so a page never waits for it. If the service is down the view isn't counted and nothing else changes.
+- Pages are prerendered before they're clicked (above), and a prerendered page runs its scripts. So the message waits for `prerenderingchange`, or every page would count as up to ten views.
+- It's inline because an extra file would cost a request for about 1 KB of script.
+- Nothing is stored in the reader's browser, and copies of the site on other hostnames, such as `localhost`, send nothing.
+
 ## Arrow keys move between posts
 
 On a post, the left arrow key opens the previous (older) post and the right arrow key the next (newer) one, matching the pager's "← Previous Post" and "Next Post →" (`js/post-nav.js`). Those two posts are already prerendered (above), so the key shows them at once in Chrome and Edge. Other browsers ignore speculation rules, so the script prefetches the two posts' HTML for them; Firefox honours that, Safari doesn't.
