@@ -1,0 +1,54 @@
+{% comment %}
+  Tells the visit recorder (gregology/stat) that this page was read. See DECISIONS.md, "Page
+  views are recorded by our own service".
+  - A prerendered page (_includes/speculation-rules.html) is sent only once the reader opens it.
+  - A page the browser brings back from memory, with the Back button, is a new view.
+  - Other events about a view, such as time spent on it, should send the same id.
+{% endcomment %}
+<script>
+(function () {
+  if (!/^(www\.)?gregology\.net$/.test(location.hostname) || !navigator.sendBeacon) { return; }
+
+  function newId() {
+    if (crypto.randomUUID) { return crypto.randomUUID(); }
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (byte) {
+      return byte.toString(16).padStart(2, '0');
+    }).join('');
+  }
+
+  function sendView(arrival) {
+    navigator.sendBeacon('{{ site.stat_url }}', JSON.stringify({
+      v: 1,
+      type: 'pageview',
+      id: newId(),
+      ts: Date.now(),
+      host: location.hostname,
+      path: location.pathname,
+      query: location.search,
+      ref: document.referrer,
+      title: document.title,
+      data: {
+        arrival: arrival,
+        screen: screen.width + 'x' + screen.height,
+        viewport: innerWidth + 'x' + innerHeight,
+        dpr: devicePixelRatio,
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        lang: navigator.language,
+        langs: navigator.languages,
+        webdriver: navigator.webdriver,
+        visibility: document.visibilityState
+      }
+    }));
+  }
+
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', function () { sendView('prerender'); }, { once: true });
+  } else {
+    var entry = performance.getEntriesByType('navigation')[0];
+    sendView(entry ? entry.type : null);
+  }
+  addEventListener('pageshow', function (event) {
+    if (event.persisted) { sendView('bfcache'); }
+  });
+})();
+</script>
