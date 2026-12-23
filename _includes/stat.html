@@ -3,7 +3,8 @@
   views are recorded by our own service".
   - A prerendered page (_includes/speculation-rules.html) is sent only once the reader opens it.
   - A page the browser brings back from memory, with the Back button, is a new view.
-  - Other events about a view, such as time spent on it, should send the same id.
+  - window.stat.send(type, data) sends another event about the same view. js/engagement.js uses it
+    for how the page was read.
 {% endcomment %}
 <script>
 (function () {
@@ -16,30 +17,39 @@
     }).join('');
   }
 
-  function sendView(arrival) {
+  var id;
+
+  function send(type, data) {
     navigator.sendBeacon('{{ site.stat_url }}', JSON.stringify({
       v: 1,
-      type: 'pageview',
-      id: newId(),
+      type: type,
+      id: id,
       ts: Date.now(),
       host: location.hostname,
       path: location.pathname,
       query: location.search,
       ref: document.referrer,
       title: document.title,
-      data: {
-        arrival: arrival,
-        screen: screen.width + 'x' + screen.height,
-        viewport: innerWidth + 'x' + innerHeight,
-        dpr: devicePixelRatio,
-        tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        lang: navigator.language,
-        langs: navigator.languages,
-        webdriver: navigator.webdriver,
-        visibility: document.visibilityState
-      }
+      data: data
     }));
   }
+
+  function sendView(arrival) {
+    id = newId();
+    send('pageview', {
+      arrival: arrival,
+      screen: screen.width + 'x' + screen.height,
+      viewport: innerWidth + 'x' + innerHeight,
+      dpr: devicePixelRatio,
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      lang: navigator.language,
+      langs: navigator.languages,
+      webdriver: navigator.webdriver,
+      visibility: document.visibilityState
+    });
+  }
+
+  window.stat = { send: send };
 
   if (document.prerendering) {
     document.addEventListener('prerenderingchange', function () { sendView('prerender'); }, { once: true });
@@ -52,3 +62,4 @@
   });
 })();
 </script>
+<script src="{{ '/js/engagement.js' | prepend: site.baseurl | replace: '//', '/' }}" defer></script>
