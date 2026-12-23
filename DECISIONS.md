@@ -135,6 +135,8 @@ Each page sends one small message to `stat.gregology.net` ([gregology/stat](http
 - It uses `sendBeacon`, which browsers send in the background, so a page never waits for it. If the service is down the view isn't counted and nothing else changes.
 - Pages are prerendered before they're clicked (above), and a prerendered page runs its scripts. So the message waits for `prerenderingchange`, or every page would count as up to ten views.
 - It's inline because an extra file would cost a request for about 1 KB of script.
+- How the page was read follows in a second message with the same id, from `js/engagement.js`: time on screen, time active, how far down the article the reader got, and counts of clicks, taps and key presses. The mouse is summed up in five numbers, such as how straight its path was, to help tell people from scripts. Its path isn't recorded, nor which keys were pressed.
+- That message goes each time the tab is hidden, because phones often close a page without telling it. Each one carries the totals so far. Some views never send one, so a missing one means unknown, not zero.
 - Nothing is stored in the reader's browser, and copies of the site on other hostnames, such as `localhost`, send nothing.
 
 ## Arrow keys move between posts
