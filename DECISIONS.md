@@ -97,6 +97,14 @@ The rules were written against 2.5 days of Cloudflare's 404 logs from December 2
 
 `search: false` is a separate flag, for site search only: the home page has it but belongs in the sitemap.
 
+## The feeds carry whole posts
+
+`feed.xml` (RSS) and `atom.xml` (Atom) have the 20 latest posts in full, so they can be read in a feed reader. RSS keeps a short summary in `description`, with the post in `content:encoded`. Both use the post's address as its ID, so a reader doesn't show old posts as new.
+
+`_plugins/feed_content.rb` prepares each post, because a feed reader has none of the site's CSS or JavaScript. Links get full addresses, and a video or photo gallery becomes a link. Images are the originals, not the WebP copies.
+
+The feeds are templates rather than jekyll-feed, which writes only Atom and leaves videos and relative links as they are. WordPress's old feed addresses are in `_data/redirects.yml`.
+
 ## Comments live in a comments service and are baked in when the site deploys
 
 Disqus's ads are terrible now so I'm getting rid of it. I use ad blockers so I had no idea how bad it is. There are loads of AI slop ads on my site.
