@@ -9,6 +9,11 @@
 aliases:
   /feed: /feed.xml
   /feed/: /feed.xml
+  /rss: /feed.xml
+  /rss/: /feed.xml
+  /rss.xml: /feed.xml
+  /feed/atom: /atom.xml
+  /feed/atom/: /atom.xml
   /contact-us: /secure/
   /contact_us: /secure/
   /contactus: /secure/
