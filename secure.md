@@ -40,7 +40,10 @@ This public key is also available at [gregology.net/public_key.pem](/public_key.
 
 ### GPG Keychain
 
-I signed my posts and some pages with this key from 2022-02-02 until 2026-12-04. It still signs my git commits. This public key is also avaliable at [gregology.crypto](https://gregology.crypto).
+I signed my posts and some pages with this key from 2022-02-02 until 2026-12-04. It still signs my git commits. I also own [gregology.crypto](https://gregology.crypto), a blockchain domain:
+
+- **Browsers:** `.crypto` isn't in the [DNS root zone](https://data.iana.org/TLD/tlds-alpha-by-domain.txt), so most browsers can't open it. [Brave](https://brave.com/blog/brave-crypto-dns-strategy/) can, and others need [Unstoppable Domains' extension](https://unstoppabledomains.com/extension).
+- **Record:** the name is a token on the [Polygon blockchain](https://polygonscan.com/token/0xa9a6a3626993d487d2dbda3173cf58ca1a9d9e9f?a=42978996453090544449370810684475437423322176935978005936595271513985315136829). It [points to a page on IPFS](https://api.unstoppabledomains.com/metadata/gregology.crypto), a peer-to-peer file network. I found no host serving that page on 2026-12-24, so the domain may not load.
 
 ```
 {% include_relative public_key.asc %}
