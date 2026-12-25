@@ -93,7 +93,7 @@ The rules were written against 2.5 days of Cloudflare's 404 logs from December 2
 
 ## The sitemap and robots.txt are templates
 
-`sitemap.xml` lists every post (with `last_modified_at`, else its date), every HTML page and the PDFs. A page, post or generated page with `sitemap: false` is left out: redirect pages, the search page, the 404 page and `tmp.md`. `robots.txt` points crawlers at it. They replaced jekyll-sitemap, which listed the search page and `tmp.md`, and dated the PDFs with their file times, which on GitHub's builders are just when the repo was checked out.
+`sitemap.xml` lists every post (with `last_modified_at`, else its date), every HTML page and the PDFs. A page, post or generated page with `sitemap: false` is left out: redirect pages, the search page and the 404 page. `robots.txt` points crawlers at it. They replaced jekyll-sitemap, which listed the search page, and dated the PDFs with their file times, which on GitHub's builders are just when the repo was checked out.
 
 `search: false` is a separate flag, for site search only: the home page has it but belongs in the sitemap.
 
