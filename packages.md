@@ -44,7 +44,7 @@ Extracts, transforms, and loads your Facebook data from the Download Your Inform
 
 [![Package](https://badge.fury.io/py/fbetl.svg)](https://pypi.python.org/pypi/fbetl)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg?style=flat)](https://github.com/gregology/fbetl/blob/master/LICENSE)
-[![Status](https://img.shields.io/pypi/status/fbetl.svg)](https://pypi.python.org/pypi/fbetl/commits/master)
+[![Status](https://img.shields.io/pypi/status/fbetl.svg)](https://pypi.org/project/fbetl/)
 [![Development](https://img.shields.io/badge/development-active-green.svg)](https://github.com/gregology/fbetl)
 [![Gregology](https://img.shields.io/badge/contact-Gregology-blue.svg?style=flat)](https://gregology.net/contact/)
 [![GitHub stars](https://img.shields.io/github/stars/gregology/fbetl.svg?style=social&label=Star)](https://github.com/gregology/fbetl)
@@ -57,7 +57,7 @@ An SDK for the Find Me Spot
 
 [![Package](https://badge.fury.io/py/spot-sdk.svg)](https://pypi.python.org/pypi/spot-sdk)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg?style=flat)](https://github.com/gregology/spot-sdk/blob/master/LICENSE)
-[![Status](https://img.shields.io/pypi/status/spot-sdk.svg)](https://pypi.python.org/pypi/spot-sdk/commits/master)
+[![Status](https://img.shields.io/pypi/status/spot-sdk.svg)](https://pypi.org/project/spot-sdk/)
 [![Development](https://img.shields.io/badge/development-active-green.svg)](https://github.com/gregology/spot-sdk)
 [![Gregology](https://img.shields.io/badge/contact-Gregology-blue.svg?style=flat)](https://gregology.net/contact/)
 [![GitHub stars](https://img.shields.io/github/stars/gregology/spot-sdk.svg?style=social&label=Star)](https://github.com/gregology/spot-sdk)

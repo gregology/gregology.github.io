@@ -18,14 +18,6 @@
           </li>
           {% endif %}
 
-          {% if site.author.telegram %}
-          <li>
-            <a href="https://t.me/{{ site.author.telegram }}" title="Telegram">
-              {% include icon.html name="telegram" circle="#0088cc" %}
-            </a>
-          </li>
-          {% endif %}
-
           {% if site.author.mastodon %}
             <li>
               <a href="{{ site.author.mastodon }}" title="Mastodon">
@@ -68,7 +60,7 @@
           
           {% if site.author.discord %}
           <li>
-            <a href="https://discordapp.com/users/{{ site.author.discord }}" title="Discord">
+            <a href="https://discord.com/users/{{ site.author.discord }}" title="Discord">
               {% include icon.html name="discord" circle="#5865F2" %}
             </a>
           </li>
@@ -86,14 +78,6 @@
             <li>
               <a href="https://stackoverflow.com/users/{{ site.author.stackoverflow }}" title="StackOverflow">
                 {% include icon.html name="stack-overflow" circle="#f48024" %}
-              </a>
-            </li>
-          {% endif %}
-
-          {% if site.author.tiktok %}
-            <li>
-              <a href="https://www.tiktok.com/@{{ site.author.tiktok }}" title="TikTok">
-                {% include icon.html name="tiktok" circle="#69C9D0" %}
               </a>
             </li>
           {% endif %}
