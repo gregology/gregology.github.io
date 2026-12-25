@@ -33,6 +33,8 @@ gone:
   - path: ^/2026/06/learning-to-read/?$
   - path: ^/2011/07/fibs-from-a-3-year-old/?$
   - path: ^/2021/01/trump-presidency-rca/?$
+  # A page of Fire TV links
+  - path: ^/tmp(/|\.md)?$
   # The PGP signatures, replaced by detached SLH-DSA signatures on 2026-12-04
   - path: ^/.+\.md\.asc$
     note: |

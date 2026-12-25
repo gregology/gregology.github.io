@@ -71,7 +71,7 @@ I need to turn off and on again. An IRL retreat is out of the question so this i
 
 ## Saturday
 
-08:00 [Face Yoga](https://upwarddogyoga.ca/)  
+08:00 [Face Yoga](https://web.archive.org/web/20201220171905/https://upwarddogyoga.ca/)  
 08:30 Breakfast  
 09:30 Pack lunch, Ride to Beach, & read  
 12:00 Lunch  
@@ -105,7 +105,7 @@ I need to turn off and on again. An IRL retreat is out of the question so this i
 
 ## Tuesday
 
-08:00 [Face Yoga](https://upwarddogyoga.ca/)  
+08:00 [Face Yoga](https://web.archive.org/web/20201220171905/https://upwarddogyoga.ca/)  
 08:45 Breakfast  
 09:30 Rode to Experimental Farm and read  
 12:00 Lunch  

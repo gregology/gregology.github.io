@@ -21,4 +21,4 @@ Tips for new squatters; aim forward and make sure there is a toilet brush availa
 
 Yet again, not obeying a sign has worked out well for me.
 
- [1]: http://www.naturesplatform.com/health_benefits.html
+ [1]: https://web.archive.org/web/20100216151748/http://www.naturesplatform.com/health_benefits.html
