@@ -21,5 +21,5 @@ A clip from QandA was shown where Joe attacks Kevin for breaking his promises. T
 *"...the event is aimed at raising money for youth cancer."*  
 To be fair, they did make mention of Kevin's attendance at the dinner too but this was done while showing images of Tony talking to an attractive lady and no actually footage of Kevin at the event was shown. Ninemsn managed to report a story about a politician admitting they sometimes lie without actually showing the gaff. Well done! This is the motivation I need for my vote for policies site.
 
- [2]: http://www.abc.net.au/news/video/2010/05/17/2901971.htm
+ [2]: https://web.archive.org/web/20100520025046/http://www.abc.net.au/news/video/2010/05/17/2901971.htm
  [3]: /wp-content/uploads/2010/05/Screenshot.png

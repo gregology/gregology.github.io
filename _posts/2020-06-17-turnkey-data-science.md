@@ -82,7 +82,7 @@ According to the Internet research company Pew Research Center, 62% of adults in
   <img width="75%" height="75%" src="/wp-content/uploads/2020/06/political bias.png" alt="political bias reporting" title="political bias reporting">
 </p>
 
-Ground News also have a weekly [Blindspot](https://ground.news/blindspot-subscribe) email highlighting notability biased articles and how different media outlets describe the same event or person.
+Ground News also have a weekly Blindspot email (link no longer works) highlighting notability biased articles and how different media outlets describe the same event or person.
 
 <p align="center">
   <img width="75%" height="75%" src="/wp-content/uploads/2020/06/split reporting.png" alt="split reporting" title="split reporting">

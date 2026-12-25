@@ -43,7 +43,7 @@ Next time - we head down the Chesapeake Bay and explore!
 Credits:
 
 "Storm Clouds" by Christine Jakel
-https://soundcloud.com/hristineakel
+(SoundCloud page no longer available)
  
 Social Media:
 instagram.com/svcatsaway
