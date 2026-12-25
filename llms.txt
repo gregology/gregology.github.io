@@ -11,7 +11,7 @@ Greg Clarke's personal site and blog. Greg is a staff engineer building AI-assis
 ## Hiring
 
 - [Résumé (markdown)]({{ site.url }}/resume.md): roles he's open to, engagement types, location, right to work, contact details and work history. Also as [HTML]({{ site.url }}/resume/) and [PDF]({{ site.url }}/resume.pdf)
-- [Secure contact (markdown)]({{ site.url }}/secure.md): email, Signal, Telegram and his public key
+- [Secure contact (markdown)]({{ site.url }}/secure.md): email, Signal and his public key
 - Contact: [greg@gho.st](mailto:greg@gho.st) or [book a call](https://cal.com/gregclarke)
 - Location: remote from Prince Edward County, Ontario, Canada (Eastern time)
 - Signed copy of the résumé: [resume.source.md]({{ site.url }}/resume.source.md), [signature]({{ site.url }}/resume.source.md.sig), [public key]({{ site.url }}/public_key.pem)
