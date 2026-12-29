@@ -1,49 +1,16 @@
 {% comment %}
-A page's comments, rendered at build time from page.archived_comments
-(_plugins/archived_comments.rb), which the deploy workflow fetched from the comments service.
-js/comments.js adds comments posted since the deploy, and shows the form: without JavaScript
-readers see the comments and no form. data-thread is the page's path, data-api the service.
-Labels beside a name, such as "site owner", come from the service with their text and style.
-`comments: False` in front matter hides the section.
+A page's comments, in HTML from the build (_plugins/archived_comments.rb), so readers see them
+without JavaScript. js/comments.js adds the form and any comments posted since the site was
+deployed. It and css/comments.css, which _includes/head.html links to, are copies of page/ in
+gregology/comments, whose AGENTS.md describes this markup. `comments: False` in front matter
+hides the section.
 {% endcomment %}
-{% unless page.comments == false %}
-{% if page.comments or page.archived_comment_count > 0 %}
-<section class="comments" id="comments" data-thread="{{ page.url }}" data-api="{{ site.comments_api }}"{% if page.archived_comments_url %} data-archive="{{ page.archived_comments_url }}"{% endif %}>
-  <h2 class="comments-heading"{% unless page.archived_comment_count > 0 %} hidden{% endunless %}>{{ page.archived_comment_count }} {% if page.archived_comment_count == 1 %}comment{% else %}comments{% endif %}</h2>
-  <ol class="comment-list">
-    {% for comment in page.archived_comments %}
-    <li class="comment comment-depth-{{ comment.depth }}{% if comment.owner %} comment-by-owner{% endif %}" id="comment-{{ comment.id }}">
-      {% if comment.deleted %}
-      <p class="comment-deleted">This comment was deleted.</p>
-      {% else %}
-      <p class="comment-meta">
-        <span class="comment-author">{{ comment.author | escape }}</span>
-        {%- for label in comment.labels %} <span class="comment-label{% if label.style == 'owner' %} comment-label-owner{% elsif label.style == 'caution' %} comment-label-caution{% endif %}">{{ label.text | escape }}</span>{% endfor %}
-        <a class="comment-date" href="#comment-{{ comment.id }}"><time datetime="{{ comment.created_at }}">{{ comment.created_at | date: "%-d %B %Y" }}</time></a>
-      </p>
-      <div class="comment-body">{{ comment.message_html }}</div>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ol>
-  <form class="comment-form" id="comment-form" hidden>
-    <h3 class="comment-form-heading">Leave a comment</h3>
-    <p class="comment-replying" hidden>Replying to <span class="comment-replying-to"></span>. <button type="button" class="comment-reply-cancel">Cancel</button></p>
-    <input type="hidden" name="parent" value="">
-    <label for="comment-author">Name</label>
-    <input class="form-control" id="comment-author" name="author" maxlength="80" autocomplete="name" required>
-    <label for="comment-body">Comment</label>
-    <textarea class="form-control" id="comment-body" name="body" rows="5" maxlength="5000" required></textarea>
-    <p class="comment-help">Plain text only. Links aren't allowed.</p>
-    {% comment %}Hidden from people; a bot that fills it in is caught{% endcomment %}
-    <div class="comment-website" aria-hidden="true">
-      <label for="comment-website">Website</label>
-      <input id="comment-website" name="website" tabindex="-1" autocomplete="off">
-    </div>
-    <button type="submit" class="btn btn-primary comment-submit">Post comment</button>
-    <p class="comment-status" role="status"></p>
-  </form>
-  <script src="/js/comments.js" defer></script>
-</section>
+{% if page.comments_address %}
+<comment-thread id="comments" address="{{ page.comments_address }}">
+  {% if page.archived_comment_count > 0 %}
+  <h2 class="comments-heading">{{ page.archived_comment_count }} {% if page.archived_comment_count == 1 %}comment{% else %}comments{% endif %}</h2>
+  {% include comment_list.html class="comment-list" comments=page.archived_comments %}
+  {% endif %}
+</comment-thread>
+<script src="/js/comments.js" data-service="https://comments.{{ site.comments_site }}" data-page="{{ page.comments_address }}" defer></script>
 {% endif %}
-{% endunless %}

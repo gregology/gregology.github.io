@@ -1,8 +1,9 @@
 url: "https://gregology.net"
 baseurl: ""
 title: "Gregology"
-# The comments service (gregology/gregology_api): _includes/comments.html, js/comments.js
-comments_api: "https://api.gregology.net"
+# What the comments service (gregology/comments) calls this site. It's at comments.<this>
+# (_includes/comments.html), and addresses here start with it.
+comments_site: "gregology.net"
 # Where _includes/video_player.html streams videos from: the gregology-videos R2 bucket (_tools/video/video.py)
 video_host: "https://videos.gregology.net"
 # Records page views (gregology/stat, _includes/stat.html)

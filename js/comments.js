@@ -1,274 +1,266 @@
-// Comments (_includes/comments.html). The comments that existed when the site was deployed are
-// in the page. Once the page has loaded and the browser is idle, this asks the comments
-// service (gregology/gregology_api) for any posted since, which for most pages is none (204).
-// It also shows the comment form. If the service can't be reached, readers see the comments
-// from the deploy and no error.
+// Comments on a page. Version 1. Each site serves its own copy of this file and comments.css, from
+// page/ in gregology/comments. AGENTS.md there says what a page needs.
+//
+// <comment-thread address="..."> is one thread. It may hold comments from when the site was built.
+// Once the page has loaded and the browser is idle, one request asks the service what has changed
+// since in all the page's threads. If the service can't be reached, readers see the comments that
+// came with the page and no error.
 
-(function () {
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
-    'September', 'October', 'November', 'December'];
-  // Written out in full so the build's unused-CSS step (_tools/reduce) keeps their rules
-  var DEPTH_CLASSES = ['comment-depth-0', 'comment-depth-1', 'comment-depth-2', 'comment-depth-3'];
-  // The tags _plugins/archived_comments.rb keeps. The service sanitises too; this is in case
-  // it's ever compromised, since its HTML goes into this page.
-  var LABEL_CLASSES = { owner: 'comment-label-owner', caution: 'comment-label-caution' };
-  var ALLOWED = ['P', 'BR', 'A', 'IMG', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'DEL', 'BLOCKQUOTE',
-    'CODE', 'PRE', 'UL', 'OL', 'LI'];
-  var DROPPED = ['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH',
-    'NOSCRIPT', 'FORM', 'LINK', 'META', 'BASE', 'TITLE', 'HEAD'];
-  var IMAGE_SRC = /^\/img\/comments\/[\w-]+\.(png|jpe?g|gif|webp)$/;
+(() => {
+  const { service, page } = document.currentScript.dataset;
+  const api = `${service}/v1`;
 
-  var section = document.getElementById('comments');
-  if (!section || !section.dataset.api) { return; }
-  var url = section.dataset.api.replace(/\/$/, '') + '/v1/threads' + section.dataset.thread;
-  var list = section.querySelector('.comment-list');
-  var heading = section.querySelector('.comments-heading');
-  var form = section.querySelector('.comment-form');
+  const day = new Intl.DateTimeFormat('en-GB',
+    { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // Class names are written out in full, here and below, so a build that drops unused CSS sees them
+  const LABEL_CLASSES = { owner: 'comment-label-owner', caution: 'comment-label-caution' };
+  const FAILED = 'comment-status-failed', HELD = 'comment-status-held', POSTED = 'comment-status-posted';
 
-  function depthOf(item) {
-    var match = item.className.match(/comment-depth-(\d)/);
-    return match ? Number(match[1]) : 0;
+  const FORM = `
+    <h3 class="comment-form-heading">Leave a comment</h3>
+    <p class="comment-replying" hidden>Replying to <span class="comment-replying-to"></span>.
+      <button type="button" class="comment-reply-cancel">Cancel</button></p>
+    <input type="hidden" name="parent">
+    <label class="comment-field">Name
+      <input class="comment-input" name="author" maxlength="80" autocomplete="name" required></label>
+    <label class="comment-field">Comment
+      <textarea class="comment-input" name="body" rows="5" maxlength="5000" required></textarea></label>
+    <p class="comment-help">Plain text only. Links aren't allowed.</p>
+    <!-- Hidden from people; a bot that fills it in is caught -->
+    <div class="comment-website" aria-hidden="true"><label>Website
+      <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="comment-submit">Post comment</button>
+    <p class="comment-status" role="status"></p>`;
+
+  // What the service last said, by thread, and the threads on the page to show it in
+  let news = {};
+  const threads = new Set();
+
+  // Never rejects: a failure only means that nothing newer is shown
+  async function ask(cache) {
+    try {
+      const response = await fetch(`${api}/pages/${page}`, { cache, signal: AbortSignal.timeout(5000) });
+      if (!response.ok) { return; }
+      news = response.status === 204 ? {} : (await response.json()).threads;
+    } catch { return; }
+    const id = location.hash.slice(1);
+    const missing = id && !document.getElementById(id);
+    threads.forEach((thread) => thread.draw());
+    // The page was opened with a link to a comment that has only just arrived
+    if (missing && scrollY === 0) { document.getElementById(id)?.scrollIntoView(); }
   }
 
-  function sanitize(html) {
-    var doc = new DOMParser().parseFromString('<body>' + html, 'text/html');
-    clean(doc.body);
-    var fragment = document.createDocumentFragment();
-    while (doc.body.firstChild) { fragment.appendChild(document.adoptNode(doc.body.firstChild)); }
-    return fragment;
+  function create(tag, className, text = '') {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    return element;
   }
 
+  // Comments
+
+  const ALLOWED = new Set(['P', 'BR', 'A', 'IMG', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'DEL', 'BLOCKQUOTE',
+    'CODE', 'PRE', 'UL', 'OL', 'LI']);
+  const DROPPED = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH',
+    'NOSCRIPT', 'FORM', 'LINK', 'META', 'BASE', 'TITLE', 'HEAD']);
+  const IMAGE = /^\/img\/comments\/[\w-]+\.(png|jpe?g|gif|webp)$/;
+
+  // The service sends safe HTML. This is in case it's ever compromised, since it goes in this page.
   function clean(node) {
-    Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-      if (child.nodeType === Node.TEXT_NODE) { return; }
-      if (child.nodeType !== Node.ELEMENT_NODE || DROPPED.indexOf(child.tagName) !== -1) {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === Node.TEXT_NODE) { continue; }
+      const tag = child.nodeName.toUpperCase();
+      if (child.nodeType !== Node.ELEMENT_NODE || DROPPED.has(tag)) {
         child.remove();
-        return;
+        continue;
       }
       clean(child);
-      var href = (child.getAttribute('href') || '').trim();
-      var src = (child.getAttribute('src') || '').trim();
-      while (child.attributes.length) { child.removeAttribute(child.attributes[0].name); }
-      if (ALLOWED.indexOf(child.tagName) === -1) {
-        child.replaceWith.apply(child, Array.prototype.slice.call(child.childNodes));
-      } else if (child.tagName === 'A') {
-        if (/^(https?:|mailto:)/i.test(href)) {
-          child.setAttribute('href', href);
-          child.setAttribute('rel', 'nofollow ugc noopener');
-        } else {
-          child.replaceWith.apply(child, Array.prototype.slice.call(child.childNodes));
-        }
-      } else if (child.tagName === 'IMG') {
-        if (!IMAGE_SRC.test(src)) { child.remove(); return; }
-        child.setAttribute('src', src);
-        child.setAttribute('alt', 'Image posted with the comment');
-        child.setAttribute('loading', 'lazy');
+      const href = child.getAttribute('href')?.trim() ?? '', src = child.getAttribute('src')?.trim() ?? '';
+      [...child.attributes].forEach(({ name }) => child.removeAttribute(name));
+      if (tag === 'IMG') {
+        if (!IMAGE.test(src)) { child.remove(); continue; }
+        Object.assign(child, { loading: 'lazy', alt: 'Image posted with the comment', src });
+      } else if (tag === 'A' && /^(https?:|mailto:)/i.test(href)) {
+        Object.assign(child, { href, rel: 'nofollow ugc noopener' });
+      } else if (tag === 'A' || !ALLOWED.has(tag)) {
+        child.replaceWith(...child.childNodes);
       }
-    });
+    }
   }
 
-  function element(tag, className, text) {
-    var el = document.createElement(tag);
-    if (className) { el.className = className; }
-    if (text) { el.textContent = text; }
-    return el;
-  }
-
-  function formatDate(iso) {
-    var date = new Date(iso);
-    return date.getUTCDate() + ' ' + MONTHS[date.getUTCMonth()] + ' ' + date.getUTCFullYear();
-  }
-
-  // The labels beside a name, such as "site owner", replacing any already there
-  function setLabels(meta, labels) {
-    meta.querySelectorAll('.comment-label').forEach(function (label) { label.remove(); });
-    var last = meta.querySelector('.comment-author');
-    (labels || []).forEach(function (label) {
-      var style = LABEL_CLASSES[label.style];
-      var el = element('span', 'comment-label' + (style ? ' ' + style : ''), label.text);
-      last.after(' ', el);
-      last = el;
-    });
-  }
-
-  function render(comment, depth) {
-    var item = element('li', 'comment ' + DEPTH_CLASSES[depth] +
-      (comment.owner === true ? ' comment-by-owner' : ''));
-    item.id = 'comment-' + comment.id;
-    var meta = element('p', 'comment-meta');
-    meta.appendChild(element('span', 'comment-author', comment.author));
-    setLabels(meta, comment.labels);
-    meta.appendChild(document.createTextNode(' '));
-    var link = element('a', 'comment-date');
-    link.href = '#comment-' + comment.id;
-    var time = element('time', '', formatDate(comment.created_at));
-    time.setAttribute('datetime', comment.created_at);
-    link.appendChild(time);
-    meta.appendChild(link);
-    item.appendChild(meta);
-    var body = element('div', 'comment-body');
-    body.appendChild(sanitize(comment.message_html));
-    item.appendChild(body);
-    addReplyButton(item);
+  function render(comment) {
+    const item = create('li', 'comment');
+    item.id = `comment-${comment.id}`;
+    if (comment.deleted) {
+      item.append(create('p', 'comment-deleted', 'This comment was deleted.'));
+      return item;
+    }
+    if (comment.owner) { item.classList.add('comment-by-owner'); }
+    const meta = create('p', 'comment-meta');
+    meta.append(create('span', 'comment-author', comment.author), ' ');
+    for (const { text, style } of comment.labels) {
+      const label = create('span', 'comment-label', text);
+      if (LABEL_CLASSES[style]) { label.classList.add(LABEL_CLASSES[style]); }
+      meta.append(label, ' ');
+    }
+    const time = create('time', '', day.format(new Date(comment.created_at)));
+    time.dateTime = comment.created_at;
+    const link = create('a', 'comment-date');
+    link.href = `#${item.id}`;
+    link.append(time);
+    meta.append(link);
+    const html = new DOMParser().parseFromString(`<body>${comment.message_html}`, 'text/html').body;
+    clean(html);
+    const body = create('div', 'comment-body');
+    body.append(...html.childNodes);
+    item.append(meta, body, replyButton());
     return item;
   }
 
-  // A reply goes after its parent and the parent's replies, one level deeper
-  function insert(comment) {
-    var parent = comment.parent && document.getElementById('comment-' + comment.parent);
-    if (!parent || !list.contains(parent)) {
-      list.appendChild(render(comment, 0));
-      return;
-    }
-    var depth = depthOf(parent);
-    var after = parent;
-    while (after.nextElementSibling && depthOf(after.nextElementSibling) > depth) {
-      after = after.nextElementSibling;
-    }
-    after.after(render(comment, Math.min(depth + 1, DEPTH_CLASSES.length - 1)));
-  }
-
-  function remove(id) {
-    var item = document.getElementById('comment-' + id);
-    if (!item || !list.contains(item)) { return; }
-    var next = item.nextElementSibling;
-    if (next && depthOf(next) > depthOf(item)) {
-      // Its replies stay, under a placeholder, as in the archive
-      item.replaceChildren(element('p', 'comment-deleted', 'This comment was deleted.'));
-    } else {
-      item.remove();
-    }
-  }
-
-  function apply(changes) {
-    (changes.comments || []).forEach(function (comment) {
-      var existing = document.getElementById('comment-' + comment.id);
-      var body = existing && existing.querySelector('.comment-body');
-      if (body) {
-        // Edited or labelled since the deploy
-        body.replaceChildren(sanitize(comment.message_html));
-        setLabels(existing.querySelector('.comment-meta'), comment.labels);
-      } else if (!existing) {
-        insert(comment);
-      }
-    });
-    (changes.removed || []).forEach(remove);
-    var count = list.querySelectorAll('.comment-body').length;
-    heading.textContent = count + (count === 1 ? ' comment' : ' comments');
-    heading.hidden = count === 0;
-  }
-
-  // Never rejects: a failure only means no newer comments are shown
-  function fetchChanges(reload) {
-    var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 5000);
-    return fetch(url, { signal: controller.signal, cache: reload ? 'reload' : 'default' })
-      .then(function (response) {
-        if (response.status === 200) { return response.json().then(apply); }
-      })
-      .catch(function () {})
-      .then(function () { clearTimeout(timer); });
-  }
-
-  // The first fetch is also what lets this reader comment: the service accepts a comment only
-  // from an address that asked for the page's comments first. Started once, by whichever comes
-  // first: the browser going idle after load, or the reader posting.
-  var firstFetch = null;
-  function fetchOnce() {
-    if (!firstFetch) { firstFetch = fetchChanges(false); }
-    return firstFetch;
-  }
-
-  // Replies
-
-  var parentField = form.querySelector('[name=parent]');
-  var replying = form.querySelector('.comment-replying');
-
-  function addReplyButton(item) {
-    if (!item.querySelector('.comment-body')) { return; }
-    var button = element('button', 'comment-reply', 'Reply');
+  function replyButton() {
+    const button = create('button', 'comment-reply', 'Reply');
     button.type = 'button';
-    button.addEventListener('click', function () {
-      parentField.value = item.id.replace(/^comment-/, '');
-      replying.querySelector('.comment-replying-to').textContent =
+    return button;
+  }
+
+  // Replies are in a list inside the comment they answer
+  function repliesTo(item) {
+    const list = item.querySelector(':scope > .comment-replies') ?? create('ol', 'comment-replies');
+    item.append(list);
+    return list;
+  }
+
+  // Bring a list of comments up to date
+  function update(list, comments) {
+    const items = new Map([...list.querySelectorAll('.comment')].map((item) => [item.id, item]));
+    const added = [];
+    for (const comment of comments) {
+      const item = render(comment), before = items.get(item.id);
+      items.set(item.id, item);
+      if (before) {
+        item.append(...before.querySelectorAll(':scope > .comment-replies'));
+        before.replaceWith(item);
+      } else {
+        added.push([item, comment.parent]);
+      }
+    }
+    for (const [item, parent] of added) {
+      const answers = items.get(`comment-${parent}`);
+      (answers ? repliesTo(answers) : list).append(item);
+    }
+    // A deleted comment keeps its place only while a reply needs it. The deepest go first.
+    for (const item of [...list.querySelectorAll('.comment')].reverse()) {
+      const deleted = item.querySelector(':scope > .comment-deleted');
+      if (deleted && !item.querySelector('.comment')) { item.remove(); }
+    }
+  }
+
+  // Threads
+
+  class CommentThread extends HTMLElement {
+    connectedCallback() {
+      if (!this.form) { this.build(); }
+      threads.add(this);
+      this.draw();
+    }
+
+    disconnectedCallback() { threads.delete(this); }
+
+    build() {
+      this.heading = this.querySelector('.comments-heading') ?? create('h2', 'comments-heading');
+      this.list = this.querySelector('.comment-list') ?? create('ol', 'comment-list');
+      this.list.querySelectorAll('.comment-body').forEach((body) => body.after(replyButton()));
+      // What came with the page. It's never changed: each answer is shown on top of a copy of it.
+      this.built = this.list.cloneNode(true);
+      this.form = create('form', 'comment-form');
+      this.form.innerHTML = FORM;
+      this.replaceChildren(this.heading, this.list, this.form);
+
+      this.form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        this.post();
+      });
+      this.addEventListener('click', ({ target }) => {
+        if (target.matches('.comment-reply')) { this.replyTo(target.closest('.comment')); }
+        if (target.matches('.comment-reply-cancel')) { this.replyTo(null); }
+      });
+    }
+
+    get address() { return this.getAttribute('address'); }
+
+    draw() {
+      const comments = news[this.address] ?? [];
+      const drawn = JSON.stringify(comments);
+      if (drawn === this.drawn) { return; }
+      this.drawn = drawn;
+      const list = this.built.cloneNode(true);
+      update(list, comments);
+      this.list.replaceWith(list);
+      this.list = list;
+      const count = list.querySelectorAll('.comment-body').length;
+      this.heading.textContent = count === 1 ? '1 comment' : `${count} comments`;
+      this.heading.hidden = count === 0;
+    }
+
+    replyTo(item) {
+      const { parent, body } = this.form.elements;
+      parent.value = item?.id.replace('comment-', '') ?? '';
+      this.form.querySelector('.comment-replying').hidden = !item;
+      if (!item) { return; }
+      this.form.querySelector('.comment-replying-to').textContent =
         item.querySelector('.comment-author').textContent;
-      replying.hidden = false;
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      form.querySelector('[name=body]').focus({ preventScroll: true });
-    });
-    item.appendChild(button);
+      this.form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      body.focus({ preventScroll: true });
+    }
+
+    say(message, outcome = '') {
+      const status = this.form.querySelector('.comment-status');
+      status.textContent = message;
+      status.className = `comment-status ${outcome}`;
+    }
+
+    async post() {
+      const { form } = this, submit = form.querySelector('.comment-submit');
+      const data = new URLSearchParams(new FormData(form));
+      data.set('elapsed', (performance.now() / 1000).toFixed(1));
+      submit.disabled = true;
+      this.say('Posting…');
+      try {
+        // The service accepts a comment only from an address that has asked for this page. Asking
+        // now covers a reader whose address has changed since the page loaded.
+        await ask('reload');
+        const response = await fetch(`${api}/threads/${this.address}`, { method: 'POST', body: data });
+        const answer = await response.json();
+        if (response.ok) {
+          form.elements.body.value = '';
+          this.replyTo(null);
+          this.say(answer.message, answer.status === 'published' ? POSTED : HELD);
+          if (answer.status === 'published') { await ask('reload'); }
+        } else {
+          // A reason the reader can fix, such as a link, or just "Failed to post"
+          this.say(answer.error ?? 'Failed to post', FAILED);
+          if (answer.field) { form.elements[answer.field]?.focus(); }
+        }
+      } catch {
+        this.say('Failed to post', FAILED);
+      }
+      submit.disabled = false;
+    }
   }
 
-  function cancelReply() {
-    parentField.value = '';
-    replying.hidden = true;
-  }
-
-  replying.querySelector('.comment-reply-cancel').addEventListener('click', cancelReply);
-
-  // Posting
-
-  var status = form.querySelector('.comment-status');
-  var submit = form.querySelector('.comment-submit');
-  // Red, yellow and green. Written out in full so the unused-CSS step keeps their rules
-  var FAILED = 'comment-status-failed';
-  var HELD = 'comment-status-held';
-  var POSTED = 'comment-status-posted';
-
-  function say(message, outcome) {
-    status.textContent = message;
-    status.className = 'comment-status' + (outcome ? ' ' + outcome : '');
-  }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var data = new URLSearchParams(new FormData(form));
-    data.set('elapsed', (performance.now() / 1000).toFixed(1));
-    submit.disabled = true;
-    say('Posting…');
-    fetchOnce()
-      .then(function () { return fetch(url, { method: 'POST', body: data }); })
-      .then(function (response) {
-        return response.json().catch(function () { return {}; }).then(function (answer) {
-          if (response.status === 201 || response.status === 202) {
-            form.querySelector('[name=body]').value = '';
-            cancelReply();
-            if (response.status === 202) {
-              say('Awaiting moderation', HELD);
-              return null;
-            }
-            say('Posted', POSTED);
-            return fetchChanges(true);
-          }
-          if (answer.error && response.status < 500) {
-            // A reason the reader can fix, such as a link, or just "Failed to post"
-            say(answer.error, FAILED);
-            var field = answer.field && form.querySelector('[name=' + answer.field + ']');
-            if (field && field.type !== 'hidden') { field.focus(); }
-          } else {
-            say('Failed to post', FAILED);
-          }
-          return null;
-        });
-      })
-      .catch(function () { say('Failed to post', FAILED); })
-      .then(function () { submit.disabled = false; });
-  });
-
-  list.querySelectorAll('.comment').forEach(addReplyButton);
-  form.hidden = false;
+  customElements.define('comment-thread', CommentThread);
 
   // After the page has loaded and the browser has a moment, so it never slows the page down
   function whenIdle() {
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(fetchOnce, { timeout: 3000 });
+      requestIdleCallback(() => ask('default'), { timeout: 3000 });
     } else {
-      setTimeout(fetchOnce, 200);
+      setTimeout(() => ask('default'), 200);
     }
   }
   if (document.readyState === 'complete') {
     whenIdle();
   } else {
-    window.addEventListener('load', whenIdle);
+    addEventListener('load', whenIdle);
   }
 })();

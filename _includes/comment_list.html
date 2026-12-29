@@ -1,0 +1,23 @@
+{% comment %}
+Comments, each with a list of its replies inside it. Labels beside a name, such as "site owner",
+come from the comments service with their text and style.
+{% endcomment %}
+<ol class="{{ include.class }}">
+  {% for comment in include.comments %}
+  <li class="comment{% if comment.owner %} comment-by-owner{% endif %}" id="comment-{{ comment.id }}">
+    {% if comment.deleted %}
+    <p class="comment-deleted">This comment was deleted.</p>
+    {% else %}
+    <p class="comment-meta">
+      <span class="comment-author">{{ comment.author | escape }}</span>
+      {% for label in comment.labels %}
+      <span class="comment-label{% if label.style == 'owner' %} comment-label-owner{% elsif label.style == 'caution' %} comment-label-caution{% endif %}">{{ label.text | escape }}</span>
+      {% endfor %}
+      <a class="comment-date" href="#comment-{{ comment.id }}"><time datetime="{{ comment.created_at }}">{{ comment.created_at | date: "%-d %B %Y" }}</time></a>
+    </p>
+    <div class="comment-body">{{ comment.message_html }}</div>
+    {% endif %}
+    {% if comment.replies.size > 0 %}{% include comment_list.html class="comment-replies" comments=comment.replies %}{% endif %}
+  </li>
+  {% endfor %}
+</ol>
