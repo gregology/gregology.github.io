@@ -43,10 +43,17 @@
     <!-- Video thumbnails (_includes/youtube_player.html) come from here -->
     <link rel="preconnect" href="https://i.ytimg.com" />
   {% endif %}
-  {% if content contains 'video-player' %}
-    <!-- Posters and streams for _includes/video_player.html -->
-    <link rel="preconnect" href="{{ site.video_host }}" />
+  {% if content contains '<video-player' %}
+    <!-- Posters and streams for _includes/video.html -->
+    <link rel="preconnect" href="{{ site.media.files.ours }}" />
+    <link rel="stylesheet" href="/css/video-player.css" />
     <script src="/js/video-player.js" defer></script>
+  {% endif %}
+  {% if content contains '<photo-album' %}
+    <!-- _includes/album.html -->
+    <link rel="preconnect" href="{{ site.media.files.ours }}" />
+    <link rel="stylesheet" href="/css/viewer.css" />
+    <script src="/js/photo-album.js" type="module"></script>
   {% endif %}
 
   {% if page.ext-css %}
