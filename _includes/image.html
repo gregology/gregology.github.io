@@ -1,0 +1,16 @@
+{% comment %}
+Usage
+=====
+{% include image.html id='front-door' %}
+{% include image.html id='front-door' alt='Our front door after the storm' %}
+
+Shows one of our images. The id is its name in the media service (_plugins/media.rb), the last part of
+its address at img.clar.ke without .webp. It has to be shared there, or in a published album.
+
+It's described to readers who can't see it by `alt`, or else by its title or description there.
+_plugins/responsive_images.rb adds how wide it's shown, so the browser picks a copy of that size.
+{% endcomment %}
+{%- assign item = include.id | media: 'image' -%}
+{%- assign picture = item.picture -%}
+{%- capture alt %}{% if include.alt %}{{ include.alt }}{% elsif item.title != '' %}{{ item.title }}{% else %}{{ item.description }}{% endif %}{% endcapture -%}
+<img src="{{ picture.url }}" srcset="{% include srcset.html picture=picture %}" width="{{ picture.width }}" height="{{ picture.height }}" alt="{{ alt | escape }}">

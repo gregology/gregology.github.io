@@ -942,10 +942,35 @@ a.skip-nav-link:focus, a.skip-nav-link:active {
   color: #8F4A00;
 }
 
-/* --- Videos: css/video-player.css, with this site's font --- */
+/* --- Videos and albums: css/video-player.css and css/viewer.css, with this site's font --- */
 
-video-player {
+video-player,
+photo-album,
+.viewer {
   font-family: 'Open Sans', 'Open Sans fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Smaller rows than on the album's own page. Captions are in the viewer. */
+photo-album {
+  display: block;
+  margin-bottom: 30px;
+  --row: 11rem;
+  --gap: 6px;
+}
+
+photo-album figcaption {
+  display: none;
+}
+
+.photo-album-about {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+@media (max-width: 575px) {
+  photo-album {
+    --row: 7.5rem;
+  }
 }
 
 /* --- YouTube player (_includes/youtube_player.html, js/youtube-player.js) --- */

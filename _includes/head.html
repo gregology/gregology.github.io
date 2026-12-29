@@ -49,6 +49,12 @@
     <link rel="stylesheet" href="/css/video-player.css" />
     <script src="/js/video-player.js" defer></script>
   {% endif %}
+  {% if content contains '<photo-album' %}
+    <!-- _includes/album.html -->
+    <link rel="preconnect" href="{{ site.media.files.ours }}" />
+    <link rel="stylesheet" href="/css/viewer.css" />
+    <script src="/js/photo-album.js" type="module"></script>
+  {% endif %}
 
   {% if page.ext-css %}
     {% for css in page.ext-css %}

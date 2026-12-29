@@ -1,0 +1,2 @@
+{%- comment %} The copies of a picture from the media service, for a srcset {% endcomment -%}
+{%- for size in include.picture.sizes %}{{ size.url }} {{ size.width }}w{% unless forloop.last %}, {% endunless %}{% endfor -%}

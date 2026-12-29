@@ -1,0 +1,45 @@
+{% comment %}
+Usage
+=====
+{% include album.html id='snow-day' %}
+
+Shows an album in rows of small pictures. The id is its name in the media service (_plugins/media.rb),
+the last part of its address at album.clar.ke. A picture opens on top of the post, with the rest of
+the album beside it (js/photo-album.js), and a video plays there. Without JavaScript each one links to
+its own page.
+
+The post shows the album as it was when the site was last deployed.
+{% endcomment %}
+{%- assign album = include.id | media: 'album' -%}
+{%- assign videos = album.items | where: 'kind', 'video' | size -%}
+{%- assign photos = album.count | minus: videos -%}
+{%- capture count -%}
+  {%- if photos > 0 %}{{ photos }} photo{% if photos != 1 %}s{% endif %}{% endif -%}
+  {%- if photos > 0 and videos > 0 %} and {% endif -%}
+  {%- if videos > 0 %}{{ videos }} video{% if videos != 1 %}s{% endif %}{% endif -%}
+{%- endcapture -%}
+{%- if page.twin_kind -%}
+[{{ album.title }}]({{ album.page }}), {{ count }}
+{%- else -%}
+<photo-album aria-label="{{ album.title | escape }}">
+  <div class="tiles">
+    {%- for item in album.items %}
+    {%- assign picture = item.picture -%}
+    {%- assign shape = picture.width | times: 1.0 | divided_by: picture.height | round: 4 -%}
+    {%- capture label %}{% if item.title != '' %}{{ item.title }}{% elsif item.description != '' %}{{ item.description }}{% else %}{{ forloop.index }} of {{ album.count }}{% endif %}{% endcapture %}
+    <figure data-name="{{ item.name }}" style="--shape: {{ shape }}">
+      <a href="{{ item.page }}"><img src="{{ picture.url }}" srcset="{% include srcset.html picture=picture %}" sizes="(max-width: 575px) {{ shape | times: 10 | round: 1 }}rem, {{ shape | times: 14 | round: 1 }}rem" width="{{ picture.width }}" height="{{ picture.height }}" alt="{{ label | escape }}">
+      {%- if item.video %}<span class="length"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="unseen">Video, </span>{{ item.video.duration | clock }}</span>{% endif -%}
+      </a>
+      {%- if item.title != '' or item.description != '' %}
+      <figcaption>{% if item.title != '' %}<strong>{{ item.title | escape }}</strong>{% endif %}{% if item.title != '' and item.description != '' %}<br>{% endif %}{{ item.description | escape | newline_to_br | strip_newlines }}</figcaption>
+      {%- endif %}
+      {%- if item.video %}
+      <template>{% include video.html item=item %}</template>
+      {%- endif %}
+    </figure>
+    {%- endfor %}
+  </div>
+  <p class="photo-album-about"><a href="{{ album.page }}">{{ album.title | escape }}</a>, {{ count }}</p>
+</photo-album>
+{%- endif -%}

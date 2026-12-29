@@ -1,0 +1,52 @@
+/* An album's pictures in rows, and the viewer that shows them one at a time. Version 1. See viewer.js.
+
+   A page can set, for its rows: --row, how high they are, and --gap. */
+
+.tiles, .tiles *, .viewer, .viewer * { box-sizing: border-box; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tiles svg, .viewer svg:not(video-player svg) { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.tiles figcaption, .slide figcaption { white-space: pre-line; overflow-wrap: anywhere; }
+.tiles figcaption strong, .slide figcaption strong { font-weight: 640; }
+
+/* Rows of the same height, filled by growing every picture in one by the same factor, up to a point */
+.tiles { display: flex; flex-wrap: wrap; gap: var(--gap, 1.75rem 1rem); }
+.tiles::after { content: ''; flex-grow: 1e4; }
+.tiles figure { margin: 0; flex: var(--shape) 1 calc(var(--shape) * var(--row, 17rem)); max-width: min(100%, var(--shape) * var(--row, 17rem) * 1.6471); }
+.tiles a { display: block; border-radius: .3rem; position: relative; }
+.tiles img { display: block; width: 100%; height: auto; background: var(--empty, #ececef); border-radius: .3rem; }
+.tiles a:hover img { filter: brightness(1.06); }
+/* On a picture: how long a video is */
+.length, .tiles .count { position: absolute; bottom: .5rem; left: .5rem; display: flex; align-items: center; gap: .2rem; padding: .1rem .5rem .1rem .3rem; border-radius: 99rem; background: #000b; color: #fff; font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tiles .length svg { width: 1.15rem; height: 1.15rem; fill: currentColor; stroke: none; }
+
+/* The viewer. Dark whatever the page is, so the photo stands out. */
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer { --accent: #7fd6e8; position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0c0c0d; color: #f2f2f4; overflow: hidden; }
+.viewer:not([open]), .viewer [hidden] { display: none; }
+.viewer::backdrop { background: #0c0c0d; }
+.bar > button, .step { font: inherit; background: none; border: 0; cursor: pointer; }
+:where(.viewer) :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.strip { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.viewer .strip { outline: none; }
+.strip::-webkit-scrollbar { display: none; }
+/* So a finger moves the enlarged photo and not the strip */
+.strip.enlarged { overflow-x: hidden; }
+.slide { flex: 0 0 100%; min-width: 0; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; scroll-snap-align: center; scroll-snap-stop: always; padding: calc(env(safe-area-inset-top) + 3.5rem) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.stage { container-type: size; display: grid; place-items: center; }
+.stage video-player { width: min(100cqw, 100cqh * var(--shape), var(--width)); }
+.stage img { display: block; width: min(100cqw, 100cqh * var(--shape), var(--width)); height: auto; aspect-ratio: var(--shape); background: #1c1c1f center / cover no-repeat; }
+.slide figcaption { justify-self: center; max-width: 46rem; max-height: 30vh; overflow-y: auto; padding: .9rem 1.25rem 1.1rem; text-align: center; text-wrap: pretty; }
+.bar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; padding: calc(env(safe-area-inset-top) + .25rem) calc(env(safe-area-inset-right) + .25rem) .25rem calc(env(safe-area-inset-left) + .25rem); }
+.viewer .bar > :is(a, button) { color: inherit; padding: .75rem; border-radius: 99rem; display: flex; align-items: center; gap: .3rem; font-variant-numeric: tabular-nums; }
+.viewer .bar > [hidden] { display: none; }
+.viewer .bar > :is(a, button):hover, .viewer .bar > [aria-expanded=true] { background: #ffffff22; }
+.bar :focus-visible, .step:focus-visible { outline-offset: -3px; }
+.place { flex: 1; margin: 0 .25rem; font-variant-numeric: tabular-nums; color: #b9b9c0; }
+.viewer .step { position: absolute; top: 50%; translate: 0 -50%; color: inherit; padding: 1.25rem .75rem; border-radius: .5rem; }
+.viewer .step:hover { background: #ffffff22; }
+.viewer .step svg { width: 2rem; height: 2rem; }
+.viewer .before { left: .25rem; }
+.viewer .after { right: .25rem; }
+/* Fingers swipe. Without the script there's nothing to swipe to. */
+@media (hover: none) { .viewer:modal .step { display: none; } }
+@media (hover: hover) and (min-width: 60rem) { .stage { margin: 0 4rem; } }

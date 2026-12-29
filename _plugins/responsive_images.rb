@@ -51,6 +51,7 @@ module ResponsiveImages
       unlisted << src if local && !entry && src =~ /\.(jpe?g|png|gif|webp)\z/i
 
       size_attrs(attrs, entry) if entry
+      attrs['sizes'] ||= sizes(nil, nil) if attrs['srcset'] # Such as one from _includes/image.html
       if in_content
         if first
           attrs.delete('loading') if attrs['loading'] == 'lazy'

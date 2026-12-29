@@ -3,7 +3,7 @@
 //
 // The keys are left alone when they move something else: the caret in the comment form or any other
 // field, a menu, tabs or a dialog (the Office Assistant's), a video player (_includes/video.html),
-// or a box that scrolls sideways, such as a wide code block or table. With Alt, Ctrl, Shift or Meta they keep the browser's meaning (Alt+Left
+// an open album (_includes/album.html), or a box that scrolls sideways, such as a wide code block or table. With Alt, Ctrl, Shift or Meta they keep the browser's meaning (Alt+Left
 // is Back).
 //
 // Chrome and Edge prerender both posts as the page loads (_includes/speculation-rules.html), so the
@@ -20,7 +20,7 @@
 
   var busy = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), ' +
     '[role="dialog"], [role="menu"], [role="menubar"], [role="tablist"], [role="listbox"], ' +
-    '[role="slider"], [role="radiogroup"], [role="grid"], [role="tree"], audio, video, video-player';
+    '[role="slider"], [role="radiogroup"], [role="grid"], [role="tree"], audio, video, video-player, dialog';
 
   function scrollsSideways(element) {
     for (; element && element !== document.body && element !== document.documentElement;
