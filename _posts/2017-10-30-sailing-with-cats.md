@@ -15,4 +15,4 @@ tags:
 search_terms: [catsaway, sv catsaway, svcatsaway, kitties, pets, boat cats, ship's cat, feline, photos, pictures, gallery, imgur, boat, sailboat, catamaran, liveaboard, cruising]
 ---
 
-{% include imgur_gallery.html id='iuQGM' %}
+{% include album.html id='sailing-with-cats' %}

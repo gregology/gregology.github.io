@@ -19,6 +19,6 @@ TV lied to me about Manhattan and I didn't realise it wasn't finished yet. The s
 
 I'm going to sit back and people watch, here are some pictures.
 
-{% include flickr_album.html album_id='72157659478920074' %}
+{% include album.html id='nyc-2013' %}
 
  [1]: https://web.archive.org/web/20130815190957/http://nycbch.com/ "New York City Bagel Coffee House"

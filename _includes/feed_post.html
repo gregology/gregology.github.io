@@ -1,8 +1,4 @@
 {%- comment -%}
-A post's full HTML for feed.xml and atom.xml (_plugins/feed_content.rb). A gallery is drawn by
-JavaScript from the post's front matter, so a feed gets a link to it instead.
+A post's full HTML for feed.xml and atom.xml (_plugins/feed_content.rb).
 {%- endcomment -%}
-{{ include.post.content | feed_content: include.post.url }}
-{%- if include.post.gallery %}
-<p><a href="{{ site.url }}{{ include.post.url }}">See the photos</a></p>
-{%- endif -%}
+{{ include.post.content | feed_content: include.post.url -}}
