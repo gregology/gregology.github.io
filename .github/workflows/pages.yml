@@ -30,27 +30,27 @@ jobs:
       - name: Install Pandoc and LaTeX
         run: sudo apt-get update && sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended texlive-latex-recommended lmodern
 
-      # Comments live in the comments service (gregology/gregology_api, api.gregology.net), and
+      # Comments live in the comments service (gregology/comments, comments.gregology.net), and
       # every published one is baked into the build. If the service can't be reached, the build
       # uses the last snapshot a run saved, and the deployment isn't reported to the service.
       - name: Restore the last comments snapshot
         uses: actions/cache/restore@v4
         with:
-          path: comments
+          path: _data/comments.json
           key: comments-${{ github.run_id }}
           restore-keys: comments-
 
       - name: Fetch comments
         id: comments
         env:
-          COMMENTS_BUILD_TOKEN: ${{ secrets.COMMENTS_BUILD_TOKEN }}
+          COMMENTS_TOKEN: ${{ secrets.COMMENTS_TOKEN }}
         run: python3 _tools/comments/comments.py snapshot
 
       - name: Save the comments snapshot
         if: steps.comments.outputs.snapshot_id != ''
         uses: actions/cache/save@v4
         with:
-          path: comments
+          path: _data/comments.json
           key: comments-${{ github.run_id }}
 
       - name: Build site
@@ -98,10 +98,10 @@ jobs:
           wranglerVersion: '4'
           command: deploy
 
-      # From now on the service returns only comments newer than this build's snapshot, and
-      # accepts comments on the pages this build shows a comment form on
+      # From now on the service accepts comments on the pages this build shows a form on, and
+      # sends them only what changed since this build's snapshot
       - name: Tell the comments service this build is live
         if: steps.comments.outputs.snapshot_id != ''
         env:
-          COMMENTS_BUILD_TOKEN: ${{ secrets.COMMENTS_BUILD_TOKEN }}
+          COMMENTS_TOKEN: ${{ secrets.COMMENTS_TOKEN }}
         run: python3 _tools/comments/comments.py deployment ${{ steps.comments.outputs.snapshot_id }}

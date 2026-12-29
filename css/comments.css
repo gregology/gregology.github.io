@@ -1,0 +1,65 @@
+/* Comments on a page. Version 1. See comments.js. Text keeps the page's font and colour, and every
+   other colour is mixed from it, so this suits a light page or a dark one. A site sets the accent. */
+
+comment-thread {
+  --comment-accent: #0085a1;
+  --comment-quiet: color-mix(in srgb, currentColor 72%, transparent);
+  --comment-line: color-mix(in srgb, currentColor 16%, transparent);
+  display: block;
+}
+
+.comments-heading { margin: 2rem 0 1rem; font-size: 1.5rem; }
+
+.comment-list, .comment-replies { list-style: none; margin: 0; padding: 0; }
+.comment-replies { margin-left: 1.5rem; }
+@media (max-width: 48rem) { .comment-replies { margin-left: .75rem; } }
+/* Deeper replies are indented no further */
+.comment-replies .comment-replies .comment-replies .comment-replies { margin-left: 0; }
+
+.comment { border-top: 1px solid var(--comment-line); padding-top: 1rem; overflow-wrap: anywhere; }
+.comment-meta { margin: 0 0 .35rem; font-size: .875rem; }
+.comment-author { font-weight: 700; }
+.comment-date { margin-left: .25em; color: var(--comment-quiet); text-decoration: none; }
+.comment-date:hover { text-decoration: underline; }
+
+.comment-label {
+  display: inline-block; padding: 0 .45em; border: 1px solid currentColor; border-radius: 3px;
+  color: var(--comment-quiet); font-size: .6875rem; font-weight: 700; letter-spacing: .03em;
+  text-transform: uppercase; vertical-align: 1px; margin-left: .15em;
+}
+.comment-label-owner { border-color: var(--comment-accent); background: var(--comment-accent); color: #fff; }
+.comment-label-caution { color: color-mix(in srgb, #c49000 55%, currentColor); }
+
+.comment-body p, .comment-deleted { margin: 0 0 1rem; }
+.comment-body img { display: block; max-width: 100%; height: auto; margin: .3rem 0 1rem; }
+.comment-by-owner > .comment-body { border-left: 3px solid var(--comment-accent); padding-left: .65rem; }
+.comment-deleted { color: var(--comment-quiet); font-style: italic; }
+
+.comment-reply, .comment-reply-cancel {
+  background: none; border: 0; padding: 0; color: var(--comment-quiet); font: inherit;
+  font-size: .875rem; text-decoration: underline; cursor: pointer;
+}
+.comment-reply { display: block; margin: -.6rem 0 1rem; }
+
+.comment-form { margin-top: 2rem; }
+.comment-form-heading { margin: 0; font-size: 1.25rem; }
+.comment-field { display: block; margin: 1rem 0 0; font-size: .875rem; font-weight: 700; }
+.comment-input {
+  display: block; box-sizing: border-box; width: 100%; margin-top: .3rem; padding: .5rem .65rem;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 4px;
+  background: transparent; color: inherit; font: inherit; font-size: 1rem; font-weight: 400;
+}
+textarea.comment-input { resize: vertical; }
+.comment-help, .comment-replying { margin: .5rem 0 0; color: var(--comment-quiet); font-size: .875rem; }
+.comment-submit {
+  margin-top: 1rem; padding: .55rem 1.1rem; border: 0; border-radius: 4px;
+  background: var(--comment-accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.comment-submit:disabled { opacity: .6; cursor: default; }
+.comment-status { margin: .65rem 0 0; min-height: 1.5em; font-size: .875rem; }
+.comment-status-failed { color: color-mix(in srgb, #d92d20 65%, currentColor); }
+.comment-status-held { color: color-mix(in srgb, #c49000 55%, currentColor); }
+.comment-status-posted { color: color-mix(in srgb, #1f9d3d 65%, currentColor); }
+
+/* The honeypot: off screen, not display: none, which bots look for */
+.comment-website { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Moves comments between the comments service (gregology/gregology_api) and the build.
+"""Moves comments between the comments service (gregology/comments) and the build.
 
   comments.py snapshot           Before building: write every published comment to
-                                 comments/<page>.json, and the snapshot's id to $GITHUB_OUTPUT.
-  comments.py deployment <id>    After deploying: tell the service that snapshot is live, with
-                                 the pages that take comments (written by the build).
+                                 _data/comments.json, and the snapshot's id to $GITHUB_OUTPUT.
+  comments.py deployment <id>    After deploying: send the service the pages that take comments
+                                 (written by the build), and tell it that snapshot is live.
 
-Needs COMMENTS_BUILD_TOKEN. COMMENTS_API defaults to https://api.gregology.net.
+Needs COMMENTS_TOKEN, this site's token.
 
-If the service can't be reached, `snapshot` warns and leaves comments/ as it is (the workflow
-restores the last snapshot there first), so the site still builds. A snapshot that's never
+If the service can't be reached, `snapshot` warns and leaves _data/comments.json as it is (the
+workflow restores the last one there first), so the site still builds. A snapshot that's never
 reported as deployed changes nothing, so running `snapshot` locally is safe.
 """
 
 import json
 import os
-import shutil
 import subprocess
 import sys
 import time
@@ -24,32 +23,25 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-COMMENTS = ROOT / "comments"
+SERVICE = "https://comments.gregology.net"
+COMMENTS_FILE = ROOT / "_data" / "comments.json"
 # Written by _plugins/archived_comments.rb
-THREADS_FILE = ROOT / ".jekyll-cache" / "comment-threads.json"
-API = os.environ.get("COMMENTS_API", "https://api.gregology.net").rstrip("/")
+PAGES_FILE = ROOT / ".jekyll-cache" / "comment-pages.json"
 
 
-def call(path: str, body: dict) -> dict:
+def call(method: str, path: str, body: dict) -> dict:
     request = urllib.request.Request(
-        f"{API}{path}",
+        f"{SERVICE}/v1/site/{path}",
+        method=method,
         data=json.dumps(body).encode(),
         headers={
-            "Authorization": f"Bearer {os.environ['COMMENTS_BUILD_TOKEN']}",
+            "Authorization": f"Bearer {os.environ['COMMENTS_TOKEN']}",
             "Content-Type": "application/json",
             "User-Agent": "gregology.net-deploy",
         },
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
-
-
-def relative_path(url: str) -> Path:
-    """The same rule as ArchivedComments.relative_path: /2026/11/post/ -> 2026/11/post.json"""
-    path = url.strip("/")
-    for suffix in (".html", ".htm"):
-        path = path.removesuffix(suffix)
-    return Path(f"{path or 'index'}.json")
 
 
 def git_sha() -> str | None:
@@ -70,40 +62,35 @@ def output(name: str, value: str) -> None:
 
 def snapshot() -> None:
     try:
-        result = call("/v1/build/snapshots", {"git_sha": git_sha()})
+        result = call("POST", "snapshots", {"git_sha": git_sha()})
     except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as error:
-        print(f"::warning::Couldn't fetch comments ({error}); building with the comments in "
-              f"{COMMENTS.relative_to(ROOT)}/ as they are")
+        print(f"::warning::Couldn't fetch comments ({error}); building with "
+              f"{COMMENTS_FILE.relative_to(ROOT)} as it is")
         output("snapshot_id", "")
         return
 
-    if COMMENTS.exists():
-        shutil.rmtree(COMMENTS)
-    for url, comments in result["threads"].items():
-        file = COMMENTS / relative_path(url)
-        file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(json.dumps({"url": url, "comments": comments}, indent=2,
-                                   ensure_ascii=False) + "\n")
-    count = sum(len(c) for c in result["threads"].values())
-    print(f"Snapshot {result['snapshot_id']}: {count} comments on {len(result['threads'])} pages")
+    threads = result["threads"]
+    COMMENTS_FILE.write_text(json.dumps(threads, indent=2, ensure_ascii=False) + "\n")
+    print(f"Snapshot {result['snapshot_id']}: {sum(map(len, threads.values()))} comments "
+          f"in {len(threads)} threads")
     output("snapshot_id", str(result["snapshot_id"]))
 
 
 def deployment(snapshot_id: str) -> None:
-    paths = json.loads(THREADS_FILE.read_text())
-    body = {"snapshot_id": int(snapshot_id), "git_sha": git_sha(),
-            "run_id": os.environ.get("GITHUB_RUN_ID"), "paths": paths}
+    pages = json.loads(PAGES_FILE.read_text())
     for attempt in range(1, 4):
         try:
-            result = call("/v1/build/deployments", body)
+            call("PUT", "pages", pages)
+            result = call("POST", "deployments", {"snapshot_id": int(snapshot_id), "git_sha": git_sha(),
+                                                  "run_id": os.environ.get("GITHUB_RUN_ID")})
             print(f"Deployment {result['deployment_id']} recorded: comments up to "
-                  f"{result['watermark']} are live; {len(paths)} pages take comments")
+                  f"{result['watermark']} are live; {len(pages['pages'])} pages take comments")
             return
         except (urllib.error.URLError, TimeoutError) as error:
             print(f"Attempt {attempt}: {error}")
             time.sleep(10 * attempt)
-    # The site is live either way. Until this is recorded, pages may fetch comments they
-    # already show, which the page script skips.
+    # The site is live either way. Until this is recorded, new pages take no comments, and pages
+    # may fetch comments they already show, which the page script puts in the same place.
     print("::error::Couldn't tell the comments service about this deployment")
     sys.exit(1)
 

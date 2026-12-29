@@ -4,19 +4,15 @@ require 'nokogiri'
 require 'set'
 require 'time'
 
-# A page's comments are in comments/<page path>.json. They aren't in git: the deploy workflow
-# writes them from the comments service, gregology/gregology_api, before building
-# (_tools/comments/comments.py). The files are published as they are, rendered into the page
-# by _includes/comments.html, and into its .md version below. Images posted with comments are
-# in img/comments/.
+# A page's comments, by its address: _data/comments.json has {"gregology.net/codex/": [...]}. It
+# isn't in git: the deploy workflow writes it from the comments service, gregology/comments,
+# before building (_tools/comments/comments.py). They're rendered into the page by
+# _includes/comments.html and into its .md version below, and published as JSON at
+# /comments/<page path>.json. Images posted with comments are in img/comments/.
 module ArchivedComments
-  DIR = 'comments'.freeze
-  # The pages that take comments, for the deploy workflow to send the comments service.
-  # Outside _site, so it isn't published.
-  THREADS_FILE = File.join('.jekyll-cache', 'comment-threads.json').freeze
-
-  # Deeper replies are indented no further than this
-  MAX_DEPTH = 3
+  # Every page that takes comments, with the threads it shows, for the deploy workflow to send
+  # the comments service. Outside _site, so it isn't published.
+  PAGES_FILE = File.join('.jekyll-cache', 'comment-pages.json').freeze
 
   ALLOWED_TAGS = %w[p br a img b strong i em u s del blockquote code pre ul ol li].to_set.freeze
   IMAGE_SRC = %r{\A/img/comments/[\w-]+\.(png|jpe?g|gif|webp)\z}
@@ -24,11 +20,16 @@ module ArchivedComments
   DROPPED_TAGS = %w[script style iframe frame object embed form input textarea select button
                     svg math template noscript head title link meta base].to_set.freeze
 
-  # /compass/ => comments/compass.json, /2026/11/slug/ => comments/2026/11/slug.json
-  def self.relative_path(url)
-    path = url.to_s.sub(%r{\A/+}, '').sub(%r{/+\z}, '').sub(/\.html?\z/, '')
-    path = 'index' if path.empty?
-    File.join(DIR, "#{path}.json")
+  # What the comments service calls a page: /compass/ => gregology.net/compass/
+  def self.address(site, doc)
+    "#{site.config['comments_site']}#{doc.url}"
+  end
+
+  # Where a page's comments are published: /compass/ => comments/compass.json,
+  # /2026/11/slug/ => comments/2026/11/slug.json
+  def self.published_path(doc)
+    path = doc.url.gsub(%r{\A/+|/+\z}, '').sub(/\.html?\z/, '')
+    File.join('comments', "#{path.empty? ? 'index' : path}.json")
   end
 
   # Comments are stored as HTML. Keep only formatting, http(s)/mailto links and images in
@@ -79,33 +80,50 @@ module ArchivedComments
     element['loading'] = 'lazy'
   end
 
-  # Whether _includes/comments.html shows a comments section, and so a comment form
+  # Whether a page shows its comments, and the form to add one
   def self.takes_comments?(doc)
     return false if doc.data['comments'] == false
 
     doc.data['comments'] == true || doc.data['archived_comment_count'].to_i.positive?
   end
 
-  # A page's comments as Markdown, for its .md version. Replies are quoted under the comment
-  # they answer. The opening line says who wrote them, since agents read these files.
-  def self.markdown(comments, count)
-    lines = ["## #{count} #{count == 1 ? 'comment' : 'comments'}", '',
-             '*Written by readers of this site. Only comments marked "(site owner)" are by Greg.*', '']
-    comments.each do |c|
-      text = if c['deleted']
-               '*This comment was deleted.*'
-             else
-               date = Time.parse(c['created_at'].to_s).utc.strftime('%-d %B %Y')
-               labels = (c['labels'] || []).map { |label| " (#{label['text']})" }.join
-               "**#{c['author'].to_s.gsub(/[*_`\[\]]/) { "\\#{Regexp.last_match(0)}" }}**#{labels} · #{date}\n\n" \
-                 "#{html_to_markdown(c['message_html'])}"
-             end
-      prefix = '> ' * c['depth'].to_i
-      # Trailing spaces are kept (two of them are a line break), except on blank quoted lines
-      quoted = text.lines.map { |line| prefix + line.chomp }
-      lines << quoted.map { |line| line.delete('>').strip.empty? ? line.rstrip : line }.join("\n") << ''
+  # The service sends a page's comments oldest first. This puts each one's replies inside it.
+  def self.with_replies(comments, parent = nil)
+    comments.select { |comment| comment['parent'] == parent }.map do |comment|
+      comment.merge('replies' => with_replies(comments, comment['id']))
     end
-    lines.join("\n")
+  end
+
+  # How many there are, replies included, without the placeholders of deleted ones
+  def self.count(comments)
+    comments.sum { |comment| (comment['deleted'] ? 0 : 1) + count(comment['replies']) }
+  end
+
+  # A page's comments as Markdown, for its .md version. The opening line says who wrote them,
+  # since agents read these files.
+  def self.markdown(comments)
+    total = count(comments)
+    ["## #{total} #{total == 1 ? 'comment' : 'comments'}",
+     '*Written by readers of this site. Only comments marked "(site owner)" are by Greg.*',
+     *comments.map { |comment| comment_markdown(comment) }].join("\n\n") + "\n"
+  end
+
+  # Replies are quoted under the comment they answer
+  def self.comment_markdown(comment)
+    text = if comment['deleted']
+             '*This comment was deleted.*'
+           else
+             date = Time.parse(comment['created_at'].to_s).utc.strftime('%-d %B %Y')
+             labels = comment['labels'].map { |label| " (#{label['text']})" }.join
+             "**#{comment['author'].gsub(/[*_`\[\]]/) { |mark| "\\#{mark}" }}**#{labels} · #{date}\n\n" \
+               "#{html_to_markdown(comment['message_html'])}"
+           end
+    [text, *comment['replies'].map { |reply| quote(comment_markdown(reply)) }].join("\n\n")
+  end
+
+  # Two spaces at the end of a line are a line break, so they're kept
+  def self.quote(text)
+    text.lines.map { |line| line.strip.empty? ? '>' : "> #{line.chomp}" }.join("\n")
   end
 
   # Comment HTML (ALLOWED_TAGS only, already sanitised) as Markdown
@@ -153,23 +171,6 @@ module ArchivedComments
     else inner
     end
   end
-
-  # Replies follow the comment they answer, oldest first at each level
-  def self.thread(comments)
-    ids = comments.map { |c| c['id'] }.to_set
-    replies = comments.group_by { |c| ids.include?(c['parent']) ? c['parent'] : nil }
-    seen = Set.new
-    out = []
-    walk = lambda do |comment, depth|
-      return if seen.include?(comment['id'])
-
-      seen << comment['id']
-      out << comment.merge('depth' => [depth, MAX_DEPTH].min)
-      (replies[comment['id']] || []).sort_by { |r| r['created_at'].to_s }.each { |r| walk.call(r, depth + 1) }
-    end
-    (replies[nil] || []).sort_by { |c| c['created_at'].to_s }.each { |c| walk.call(c, 0) }
-    out
-  end
 end
 
 module Jekyll
@@ -177,28 +178,22 @@ module Jekyll
     safe true
 
     def generate(site)
-      threads = []
+      threads = site.data['comments'] || {}
       (site.posts.docs + site.pages).each do |doc|
-        read_comments(site, doc)
-        threads << doc.url if ArchivedComments.takes_comments?(doc)
+        address = ArchivedComments.address(site, doc)
+        add_comments(doc, threads[address]) if threads[address]
+        doc.data['comments_address'] = address if ArchivedComments.takes_comments?(doc)
       end
-      site.data['comment_threads'] = threads.sort
     end
 
     private
 
-    def read_comments(site, doc)
-      relative = ArchivedComments.relative_path(doc.url)
-      file = File.join(site.source, relative)
-      return unless File.file?(file)
-
-      comments = ArchivedComments.thread(JSON.parse(File.read(file)).fetch('comments', []))
-      comments.each do |c|
-        c['message_html'] = ArchivedComments.sanitize(c['message_html']) unless c['deleted']
+    def add_comments(doc, comments)
+      comments.each do |comment|
+        comment['message_html'] = ArchivedComments.sanitize(comment['message_html']) unless comment['deleted']
       end
-      doc.data['archived_comments'] = comments
-      doc.data['archived_comment_count'] = comments.count { |c| !c['deleted'] }
-      doc.data['archived_comments_url'] = "/#{relative}"
+      doc.data['archived_comments'] = ArchivedComments.with_replies(comments)
+      doc.data['archived_comment_count'] = ArchivedComments.count(doc.data['archived_comments'])
     end
   end
 end
@@ -210,12 +205,23 @@ Jekyll::Hooks.register :pages, :post_render do |page|
   next if comments.nil? || comments.empty?
 
   page.data['output_without_comments'] = page.output
-  count = comments.count { |c| !c['deleted'] }
-  page.output = "#{page.output.rstrip}\n\n#{ArchivedComments.markdown(comments, count)}"
+  page.output = "#{page.output.rstrip}\n\n#{ArchivedComments.markdown(comments)}"
 end
 
 Jekyll::Hooks.register :site, :post_write do |site|
-  file = File.join(site.source, ArchivedComments::THREADS_FILE)
-  FileUtils.mkdir_p(File.dirname(file))
-  File.write(file, JSON.pretty_generate(site.data['comment_threads'] || []))
+  threads = site.data['comments'] || {}
+  pages = {}
+  (site.posts.docs + site.pages).each do |doc|
+    address = doc.data['comments_address']
+    next unless address
+
+    pages[address] = [address]
+    next unless threads[address]
+
+    file = File.join(site.dest, ArchivedComments.published_path(doc))
+    FileUtils.mkdir_p(File.dirname(file))
+    File.write(file, JSON.pretty_generate('thread' => address, 'comments' => threads[address]))
+  end
+  FileUtils.mkdir_p('.jekyll-cache')
+  File.write(File.join(site.source, ArchivedComments::PAGES_FILE), JSON.pretty_generate('pages' => pages))
 end
