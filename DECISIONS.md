@@ -101,7 +101,7 @@ The rules were written against 2.5 days of Cloudflare's 404 logs from December 2
 
 `feed.xml` (RSS) and `atom.xml` (Atom) have the 20 latest posts in full, so they can be read in a feed reader. RSS keeps a short summary in `description`, with the post in `content:encoded`. Both use the post's address as its ID, so a reader doesn't show old posts as new.
 
-`_plugins/feed_content.rb` prepares each post, because a feed reader has none of the site's CSS or JavaScript. Links get full addresses, and a video, an album or a photo gallery becomes a link. Images are the originals, not the WebP copies.
+`_plugins/feed_content.rb` prepares each post, because a feed reader has none of the site's CSS or JavaScript. Links get full addresses, and a video or an album becomes a link. Images are the originals, not the WebP copies.
 
 The feeds are templates rather than jekyll-feed, which writes only Atom and leaves videos and relative links as they are. WordPress's old feed addresses are in `_data/redirects.yml`.
 

@@ -36,7 +36,7 @@ Comments aren't in git. To build locally with them, run `COMMENTS_TOKEN=… pyth
 `timeline.md` is plain markdown: a `## year` heading, an optional `### month` heading (end it with `?` when unsure), then one milestone per line, each starting with an emoji. `js/timeline.js` lays those out as a line down the page and draws Greg's Clock above it; `css/timeline.css` styles both. The line and the clock are coloured by where Greg was living, which comes from the `PLACES` list in `js/timeline.js`, so a move needs a line there as well as in `timeline.md`.
 
 ## Includes
-[_includes](https://github.com/gregology/gregology.github.io/tree/master/_includes) contains tools for instagram, youtube, flickr, and generic video players. I have tried to make them as generic as possible with usage examples so they can be used elsewhere. I'm working on my javascript / jekyll skills so please let me know of any improvements.
+[_includes](https://github.com/gregology/gregology.github.io/tree/master/_includes) contains tools for our own albums, images and videos, and for YouTube. I have tried to make them as generic as possible with usage examples so they can be used elsewhere. I'm working on my javascript / jekyll skills so please let me know of any improvements.
 
 ## Office Assistant
 Add `clippy_help` to a page's front matter and the Office Assistant pops up with that message once the page has finished loading. Add `clippy_choices` to ask a question with clickable answers; each answer can have a `reply`, an `animation` and a `url`:
