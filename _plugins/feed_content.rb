@@ -18,7 +18,7 @@ module FeedContent
     doc = Nokogiri::HTML5.fragment(html.to_s)
 
     doc.css('script, style').each(&:remove)
-    doc.css('.video-player').each do |player|
+    doc.css('video-player').each do |player|
       length = player.at_css('.video-player-length')&.text
       link_to_video(player, post_url, length)
     end
@@ -41,7 +41,11 @@ module FeedContent
   private
 
   def link_to_video(element, url, length = nil)
-    link = element.document.create_element('a', "Watch the video#{" (#{length})" if length}", 'href' => url)
+    link_from(element, "Watch the video#{" (#{length})" if length}", url)
+  end
+
+  def link_from(element, text, url)
+    link = element.document.create_element('a', text, 'href' => url)
     if element.ancestors('p').empty?
       paragraph = element.document.create_element('p')
       paragraph.add_child(link)

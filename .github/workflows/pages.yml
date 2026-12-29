@@ -53,6 +53,15 @@ jobs:
           path: _data/comments.json
           key: comments-${{ github.run_id }}
 
+      # The build asks the media service (gregology/media) about the albums, images and videos in
+      # posts. If it can't be reached, the build uses what it said last time, which this keeps.
+      - name: Keep what the media service says
+        uses: actions/cache@v4
+        with:
+          path: .jekyll-cache/media
+          key: media-${{ github.run_id }}
+          restore-keys: media-
+
       - name: Build site
         run: bundle exec jekyll build --trace
 

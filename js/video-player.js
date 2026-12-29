@@ -1,19 +1,17 @@
-// The player for _includes/video_player.html. Until a video is played it's the poster, a play
-// button and its length; then it gets its own controls: play, a seek bar, volume, time,
-// subtitles (when the video has them), a menu for quality and speed, picture-in-picture and
-// fullscreen. Controls hide while it plays and the pointer is still.
+// A video's player. Version 1. Each site serves its own copy of the files in this folder, player/ in
+// gregology/media. AGENTS.md there says what goes inside a <video-player>.
+//
+// Until a video is played it's the poster, a play button and its length. Then it gets its own
+// controls: play, a seek bar, volume, time, subtitles (when the video has them), a menu for quality
+// and speed, picture-in-picture and fullscreen. They hide while it plays and the pointer is still.
 //
 // It streams at the size the connection and screen allow (HLS). Safari, and every browser on
 // iPhone and iPad, plays the playlist itself. Other browsers need hls.js, 120 KB, which loads
-// only when someone points at or touches a video. Browsers with neither play the 720p copy.
-// See DECISIONS.md, "Videos are hosted on R2, not YouTube".
+// only when someone points at or touches a video. Browsers with neither play the fallback copy.
 (function () {
   'use strict';
 
-  var players = document.querySelectorAll('.video-player');
-  if (!players.length) return;
-
-  var HLS_SCRIPT = '/js/hls.light.min.js';
+  var HLS_SCRIPT = new URL('hls.light.min.js', document.currentScript.src).href; // Beside this one
   var HIDE_AFTER_MS = 2500;
   var SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
   var apple = /^Apple/.test(navigator.vendor || '');
@@ -157,7 +155,7 @@
       return loadHls().then(function (Hls) {
         hls = new Hls({ capLevelToPlayerSize: true });
         hls.on(Hls.Events.ERROR, function (event, data) {
-          // Back to the 720p copy rather than a broken player
+          // Back to the fallback copy rather than a broken player
           if (!data.fatal) return;
           var at = video.currentTime;
           hls.destroy();
@@ -171,7 +169,7 @@
           hls.loadSource(video.getAttribute('data-hls'));
           hls.attachMedia(video);
         });
-      }, function () { /* hls.js failed to load: the 720p copy plays instead */ });
+      }, function () { /* hls.js failed to load: the fallback copy plays instead */ });
     }
 
     function play() {
@@ -399,7 +397,7 @@
     document.addEventListener('fullscreenchange', showFullscreen);
     document.addEventListener('webkitfullscreenchange', showFullscreen);
 
-    // --- Keyboard, while focus is in the player (js/post-nav.js leaves the arrow keys to it) ---
+    // --- Keyboard, while focus is in the player ---
     player.addEventListener('keydown', function (event) {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       var key = event.key.toLowerCase();
@@ -418,7 +416,14 @@
       event.preventDefault();
       wake();
     });
+
+    return play;
   }
 
-  for (var i = 0; i < players.length; i++) setUp(players[i]);
+  // One that's added to the page later works too
+  customElements.define('video-player', class extends HTMLElement {
+    connectedCallback() {
+      if (!this.play) this.play = setUp(this); // For the page's own scripts
+    }
+  });
 })();

@@ -2,7 +2,7 @@
 // _layouts/post.html (rel="prev" and rel="next"). See DECISIONS.md, "Arrow keys move between posts".
 //
 // The keys are left alone when they move something else: the caret in the comment form or any other
-// field, a menu, tabs or a dialog (the Office Assistant's), a video player (_includes/video_player.html),
+// field, a menu, tabs or a dialog (the Office Assistant's), a video player (_includes/video.html),
 // or a box that scrolls sideways, such as a wide code block or table. With Alt, Ctrl, Shift or Meta they keep the browser's meaning (Alt+Left
 // is Back).
 //
@@ -20,7 +20,7 @@
 
   var busy = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), ' +
     '[role="dialog"], [role="menu"], [role="menubar"], [role="tablist"], [role="listbox"], ' +
-    '[role="slider"], [role="radiogroup"], [role="grid"], [role="tree"], audio, video, .video-player';
+    '[role="slider"], [role="radiogroup"], [role="grid"], [role="tree"], audio, video, video-player';
 
   function scrollsSideways(element) {
     for (; element && element !== document.body && element !== document.documentElement;
