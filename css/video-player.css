@@ -1,4 +1,4 @@
-/* A video's player. Version 1. See player.js. The page sets the aspect ratio, so the space is held
+/* A video's player. Version 2. See player.js. The page sets the aspect ratio, so the space is held
    before the poster arrives. */
 
 video-player {
@@ -365,11 +365,44 @@ video-player:focus {
   to { transform: rotate(360deg); }
 }
 
-/* Subtitles, in the style of the captions burned into our videos */
-video-player video::cue {
+/* Subtitles, in the style of the captions burned into our videos. They move up while the controls
+   show. */
+.video-player-subtitles {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.video-player-subtitle {
+  max-width: 90%;
+  margin: 0;
+  padding: 0.1em 0.4em;
   background: rgba(0, 0, 0, 0.75);
   color: #FFF;
   font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(14px, 5cqh, 48px);
+  line-height: 1.3;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.video-player-subtitle:last-child {
+  margin-bottom: max(8px, 5cqh);
+  transition: margin 0.15s;
+}
+
+video-player.is-awake .video-player-subtitle:last-child,
+video-player:not(.is-playing) .video-player-subtitle:last-child {
+  margin-bottom: 68px;
+}
+
+video-player:not(.is-started) .video-player-subtitles {
+  display: none;
 }
 
 /* Phones: room for the buttons that matter */

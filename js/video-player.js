@@ -1,4 +1,4 @@
-// A video's player. Version 1. Each site serves its own copy of the files in this folder, player/ in
+// A video's player. Version 2. Each site serves its own copy of the files in this folder, player/ in
 // gregology/media. AGENTS.md there says what goes inside a <video-player>.
 //
 // Until a video is played it's the poster, a play button and its length. Then it gets its own
@@ -7,12 +7,14 @@
 //
 // It streams at the size the connection and screen allow (HLS). Safari, and every browser on
 // iPhone and iPad, plays the playlist itself. Other browsers need hls.js, 120 KB, which loads
-// only when someone points at or touches a video. Browsers with neither play the fallback copy.
+// only when someone points at or touches a video. The fallback copy, one MP4, plays in browsers with
+// neither, and wherever the stream fails.
 (function () {
   'use strict';
 
   var HLS_SCRIPT = new URL('hls.light.min.js', document.currentScript.src).href; // Beside this one
   var HIDE_AFTER_MS = 2500;
+  var STREAM_WITHIN_MS = 8000; // Without a sign of the stream by then, the fallback copy plays
   var SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
   var apple = /^Apple/.test(navigator.vendor || '');
   var mediaSource = window.MediaSource || window.ManagedMediaSource;
@@ -66,6 +68,7 @@
   function loadHls() {
     if (!loading) {
       loading = new Promise(function (resolve, reject) {
+        if (!mediaSource) return reject();
         var script = document.createElement('script');
         script.src = HLS_SCRIPT;
         script.onload = function () { window.Hls && window.Hls.isSupported() ? resolve(window.Hls) : reject(); };
@@ -93,23 +96,16 @@
     var start = player.querySelector('.video-player-start');
     var track = video.textTracks && video.textTracks[0];
     var duration = parseFloat(video.getAttribute('data-duration')) || 0;
+    var stream = video.getAttribute('data-hls');
+    var fallback = video.querySelector('source').src;
     var hls = null;
+    var streaming = true; // Until the stream fails
+    var overdue = null; // The timer for the stream's first sign of life
     var started = false;
     var hideTimer = null;
     var tappedAwake = false;
 
-    if (track) {
-      track.mode = 'hidden';
-      // Three lines up from the bottom, clear of the control bar
-      var lift = function () { for (var c = 0; track.cues && c < track.cues.length; c++) track.cues[c].line = -3; };
-      video.querySelector('track').addEventListener('load', lift);
-      lift();
-    }
-    if (apple && video.canPlayType('application/vnd.apple.mpegurl')) {
-      var fallback = video.querySelector('source');
-      if (fallback) fallback.remove();
-      video.src = video.getAttribute('data-hls');
-    }
+    if (apple && video.canPlayType('application/vnd.apple.mpegurl')) video.src = stream;
 
     // --- The control bar ---
     var bar = el('div', 'video-player-controls');
@@ -126,6 +122,7 @@
     var fullscreenButton = button('video-player-fullscreen', 'Fullscreen (f)', 'fullscreen');
     var menu = el('div', 'video-player-menu', { role: 'menu', hidden: '' });
     var spinner = el('div', 'video-player-spinner', { 'aria-hidden': 'true' });
+    var subtitles = el('div', 'video-player-subtitles', { 'aria-hidden': 'true' });
 
     row.appendChild(playButton);
     row.appendChild(muteButton);
@@ -138,6 +135,7 @@
     row.appendChild(fullscreenButton);
     bar.appendChild(seek);
     bar.appendChild(row);
+    player.appendChild(subtitles);
     player.appendChild(spinner);
     player.appendChild(bar);
     player.appendChild(menu);
@@ -145,53 +143,88 @@
     settingsButton.setAttribute('aria-expanded', 'false');
 
     // --- Streaming ---
-    function warm() { if (!video.src && mediaSource) loadHls().catch(function () {}); }
+    function warm() { if (!video.src) loadHls().catch(function () {}); }
     player.addEventListener('pointerenter', warm, { once: true });
     player.addEventListener('focusin', warm, { once: true });
     player.addEventListener('touchstart', warm, { once: true, passive: true });
 
-    function attachHls() {
-      if (video.src || !mediaSource) return Promise.resolve();
-      return loadHls().then(function (Hls) {
-        hls = new Hls({ capLevelToPlayerSize: true });
-        hls.on(Hls.Events.ERROR, function (event, data) {
-          // Back to the fallback copy rather than a broken player
-          if (!data.fatal) return;
-          var at = video.currentTime;
-          hls.destroy();
-          hls = null;
-          video.src = video.querySelector('source').src;
-          video.currentTime = at;
-          video.play().catch(function () {});
-        });
-        return new Promise(function (resolve) {
-          hls.on(Hls.Events.MANIFEST_PARSED, resolve);
-          hls.loadSource(video.getAttribute('data-hls'));
-          hls.attachMedia(video);
-        });
-      }, function () { /* hls.js failed to load: the fallback copy plays instead */ });
+    // The big play button shows until it's started
+    function setStarted(on) {
+      started = on;
+      player.classList.toggle('is-started', on);
+    }
+
+    function setWaiting(on) {
+      spinner.classList.toggle('is-waiting', on);
+    }
+
+    function stopTimer() {
+      clearTimeout(overdue);
+      overdue = null;
     }
 
     function play() {
-      if (!started) {
-        started = true;
-        player.classList.add('is-started');
-        spinner.classList.add('is-waiting');
-        attachHls().then(function () {
-          video.play().catch(showStart);
-        });
-        return;
+      setStarted(true);
+      if (video.error) loadFallback(); // Another try, from the same place
+      if (!video.readyState) {
+        setWaiting(true);
+        if (streaming && !overdue && !(hls && hls.levels.length)) overdue = setTimeout(fail, STREAM_WITHIN_MS);
       }
-      video.play().catch(function () {});
+      if (video.src) begin();
+      else loadHls().then(attachHls, function () { if (streaming) fail(); });
     }
 
-    // A browser that wouldn't start playing after hls.js loaded gets the button back
-    function showStart() {
-      spinner.classList.remove('is-waiting');
-      player.classList.remove('is-started');
-      started = !!(hls || video.src);
-      start.focus();
+    function begin() {
+      video.play().catch(function (error) {
+        // Browsers can refuse to start a video that nobody pressed play on in this page
+        if (error.name === 'NotAllowedError') showStart();
+      });
     }
+
+    function attachHls(Hls) {
+      if (video.src) return;
+      hls = new Hls({ capLevelToPlayerSize: true });
+      hls.on(Hls.Events.MANIFEST_PARSED, stopTimer);
+      hls.on(Hls.Events.ERROR, function (event, data) {
+        // hls.js tries again by itself, for up to a minute. That's too long before the first picture.
+        if (data.fatal || !video.readyState) fail();
+      });
+      hls.loadSource(stream);
+      hls.attachMedia(video);
+      begin();
+    }
+
+    // What's playing can't go on, or never came
+    function fail() {
+      if (!streaming) return showStart();
+      var playing = !video.paused || overdue;
+      loadFallback();
+      if (!playing) return;
+      setWaiting(true);
+      begin();
+    }
+
+    function loadFallback() {
+      var at = video.currentTime;
+      stopTimer();
+      streaming = false;
+      if (hls) hls.destroy();
+      hls = null;
+      video.src = fallback;
+      video.currentTime = at;
+    }
+
+    function showStart() {
+      stopTimer();
+      setWaiting(false);
+      video.pause();
+      setStarted(false);
+      start.focus({ preventScroll: true });
+    }
+
+    video.addEventListener('loadedmetadata', stopTimer);
+    video.addEventListener('pause', stopTimer);
+    video.addEventListener('error', fail);
 
     function togglePlay() {
       if (video.paused || video.ended) play();
@@ -255,6 +288,7 @@
     showTime();
 
     video.addEventListener('play', function () {
+      setStarted(true);
       setIcon(playButton, 'pause', 'Pause (k)');
       player.classList.add('is-playing');
       wake();
@@ -265,13 +299,12 @@
       player.classList.add('is-awake');
     });
     video.addEventListener('ended', function () { setIcon(playButton, 'replay', 'Play again (k)'); });
-    video.addEventListener('waiting', function () { spinner.classList.add('is-waiting'); });
-    ['playing', 'canplay', 'pause', 'error'].forEach(function (name) {
-      video.addEventListener(name, function () { spinner.classList.remove('is-waiting'); });
+    video.addEventListener('waiting', function () { setWaiting(true); });
+    ['playing', 'canplay', 'pause'].forEach(function (name) {
+      video.addEventListener(name, function () { setWaiting(false); });
     });
 
     seek.addEventListener('input', function () {
-      if (!started) play();
       video.currentTime = parseFloat(seek.value);
       showTime();
     });
@@ -295,14 +328,35 @@
     showVolume();
 
     // --- Subtitles ---
-    function toggleCaptions() {
-      if (!track) return;
-      var on = track.mode !== 'showing';
-      track.mode = on ? 'showing' : 'hidden';
-      captionsButton.setAttribute('aria-pressed', String(on));
-      captionsButton.classList.toggle('is-on', on);
+    // Drawn here rather than by the browser, which would put them behind the controls
+    var showing = false;
+
+    function showSubtitles() {
+      subtitles.textContent = '';
+      for (var i = 0; showing && track.activeCues && i < track.activeCues.length; i++) {
+        subtitles.appendChild(el('div', 'video-player-subtitle')).appendChild(track.activeCues[i].getCueAsHTML());
+      }
     }
-    if (captionsButton) captionsButton.addEventListener('click', toggleCaptions);
+
+    function toggleCaptions() {
+      showing = !showing;
+      captionsButton.setAttribute('aria-pressed', String(showing));
+      captionsButton.classList.toggle('is-on', showing);
+      showSubtitles();
+    }
+
+    if (track) {
+      track.mode = 'hidden';
+      track.addEventListener('cuechange', showSubtitles);
+      captionsButton.addEventListener('click', toggleCaptions);
+      // Picture-in-picture and an iPhone's fullscreen have only the video, so there the browser draws them
+      ['enterpictureinpicture', 'webkitbeginfullscreen'].forEach(function (name) {
+        video.addEventListener(name, function () { track.mode = showing ? 'showing' : 'hidden'; });
+      });
+      ['leavepictureinpicture', 'webkitendfullscreen'].forEach(function (name) {
+        video.addEventListener(name, function () { track.mode = 'hidden'; });
+      });
+    }
 
     // --- Settings: quality and speed ---
     function menuItem(label, checked, choose) {
@@ -374,7 +428,7 @@
     if (pipButton) {
       pipButton.addEventListener('click', function () {
         if (document.pictureInPictureElement === video) document.exitPictureInPicture();
-        else (started ? Promise.resolve() : attachHls()).then(function () { started = true; player.classList.add('is-started'); return video.requestPictureInPicture(); }).catch(function () {});
+        else video.requestPictureInPicture().catch(function () {});
       });
     }
 
