@@ -3,18 +3,6 @@ title: Yellow monsters
 author: Greg
 layout: post
 permalink: /2012/12/yellow-monsters/
-geo_latitude:
-  - 45.5078833
-  - 45.5078833
-  - 45.5078833
-geo_longitude:
-  - -73.5655553
-  - -73.5655553
-  - -73.5655553
-geo_public:
-  - 1
-  - 1
-  - 1
 comments: True
 categories:
   - travel

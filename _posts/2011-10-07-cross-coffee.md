@@ -3,8 +3,6 @@ title: Cross Coffee
 author: Greg
 layout: post
 permalink: /2011/10/cross-coffee/
-wordbooker_extract:
-  - "I've moved to the Kings Cross area and I've noticed a big difference in the quality of coffee so I've started rating the shops on coffee quality alone (my drink of choice is a latte with honey on the side). Then I pushed the info into a Google Map that ..."
 comments: True
 categories:
   - personal

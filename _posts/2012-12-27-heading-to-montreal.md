@@ -3,15 +3,6 @@ title: Heading to Montreal
 author: Greg
 layout: post
 permalink: /2012/12/heading-to-montreal/
-geo_latitude:
-  - 45.44949531555
-  - 45.44949531555
-geo_longitude:
-  - -73.757035732267
-  - -73.757035732267
-geo_public:
-  - 1
-  - 1
 comments: True
 categories:
   - travel
