@@ -2,11 +2,7 @@
 
 <nav class="navbar fixed-top navbar-expand-md navbar-custom">
   <div class="container-fluid">
-      {% if site.title-img %}
-        <a class="navbar-brand navbar-brand-logo" href="{{ site.url }}"><img src="{{ site.title-img }}"/></a>
-      {% else %}
-        <a class="navbar-brand" href="{{ site.url }}">{{ site.title }}</a>
-      {% endif %}
+      <a class="navbar-brand" href="{{ site.url }}">{{ site.title }}</a>
       <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -35,23 +31,13 @@
     </div>
 
 	{% comment %} sizes matches .avatar-container in css/main.css: 50 px wide on phones, 100 px from 768 px {% endcomment %}
-	{% if page.image and (layout.show-avatar or page.show-avatar) %}
 	<div class="avatar-container">
 	  <div class="avatar-img-border">
 	    <a href="{{ site.url }}">
-	      <img class="avatar-img" src="{{ page.image | prepend: site.baseurl | replace: '//', '/' }}" width="100" height="100" sizes="(min-width: 768px) 100px, 50px" alt="{{ site.title }} home" />
+	      <img class="avatar-img" src="{{ page.image | default: site.avatar | prepend: site.baseurl | replace: '//', '/' }}" width="100" height="100" sizes="(min-width: 768px) 100px, 50px" alt="{{ site.title }} home" />
 		</a>
 	  </div>
 	</div>
-	{% elsif site.avatar and (layout.show-avatar or page.show-avatar) %}
-	<div class="avatar-container">
-	  <div class="avatar-img-border">
-	    <a href="{{ site.url }}">
-	      <img class="avatar-img" src="{{ site.avatar | prepend: site.baseurl | replace: '//', '/' }}" width="100" height="100" sizes="(min-width: 768px) 100px, 50px" alt="{{ site.title }} home" />
-		</a>
-	  </div>
-	</div>
-	{% endif %}
 
   </div>
 </nav>

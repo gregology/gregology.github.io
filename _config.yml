@@ -73,12 +73,7 @@ url-pretty: "Gregology.net"
 title-separator: "-"
 
 timezone: "America/Toronto"
-markdown: kramdown
-highlighter: rouge
 permalink: /:year/:month/:title/
-
-kramdown:
-  input: GFM
 
 defaults:
   -
@@ -94,22 +89,14 @@ defaults:
       path: ""
     values:
       layout: "page"
-      show-avatar: true
-
-link-tags: true
 
 exclude:
-  - Gemfile
-  - Gemfile.lock
   - LICENSE
   - README.md
   - DECISIONS.md
-  - CNAME
-  - Vagrantfile
   - "*.md.sig"
   - public_key.asc
   - "public_key_site"
-  - vendor
   - script
   - worker
   - Rakefile

@@ -19,12 +19,6 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} {{ site.title-separator }} {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} {{ site.title-separator }} {{ site.description }} (Atom)" href="{{ site.baseurl }}/atom.xml" />
 
-  {% if layout.common-ext-css %}
-    {% for css in layout.common-ext-css %}
-      {% include ext-css.html css=css %}
-    {% endfor %}
-  {% endif %}
-
   {% if page.comments_address %}
   <!-- Before main.css, which gives it this site's font. See _includes/comments.html -->
   <link rel="stylesheet" href="/css/comments.css" />
@@ -54,12 +48,6 @@
     <link rel="preconnect" href="{{ site.media.files.ours }}" />
     <link rel="stylesheet" href="/css/viewer.css" />
     <script src="/js/photo-album.js" type="module"></script>
-  {% endif %}
-
-  {% if page.ext-css %}
-    {% for css in page.ext-css %}
-      {% include ext-css.html css=css %}
-    {% endfor %}
   {% endif %}
 
   {% if page.css %}
