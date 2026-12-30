@@ -3,7 +3,6 @@ title: "Conch Feast in Spanish Wells, Bahamas (Sailing SV Catsaway) - Ep. 35"
 author: Greg
 layout: post
 permalink: /2018/06/conch-feast-in-spanish-wells-bahamas-sailing-sv-catsaway-ep-35
-published_at: 2018-06-05 01:28:10 UTC
 comments: True
 licence: Creative Commons
 categories:

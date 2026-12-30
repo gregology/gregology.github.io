@@ -4,7 +4,6 @@ description: "36 hours from the Bahamas to Port Canaveral with a cracked heat ex
 author: Greg
 layout: post
 permalink: /2018/05/crossing-the-gulf-stream-sailing-sv-catsaway-ep-39
-published_at: 2018-05-22 01:31:58 UTC
 comments: True
 licence: Creative Commons
 categories:

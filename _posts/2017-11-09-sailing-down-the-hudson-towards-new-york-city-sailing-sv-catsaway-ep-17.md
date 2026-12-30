@@ -3,7 +3,6 @@ title: "Sailing down the Hudson towards New York City (Sailing SV Catsaway) - Ep
 author: Greg
 layout: post
 permalink: /2017/11/sailing-down-the-hudson-towards-new-york-city-sailing-sv-catsaway-ep-17
-published_at: 2017-11-09 21:02:53 UTC
 comments: True
 licence: Creative Commons
 categories:

@@ -3,7 +3,6 @@ title: "Wikileaks and thoughts"
 author: Greg
 layout: post
 permalink: /2010/12/wikileaks-and-thoughts/
-published_at: 2010-12-23 11:30:00 AFT
 comments: True
 licence: Creative Commons
 categories:

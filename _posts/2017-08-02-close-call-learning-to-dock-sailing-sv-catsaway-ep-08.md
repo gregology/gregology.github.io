@@ -3,7 +3,6 @@ title: "Close Call - learning to dock (Sailing SV Catsaway) - Ep. 08"
 author: Greg
 layout: post
 permalink: /2017/08/close-call-learning-to-dock-sailing-sv-catsaway-ep-08
-published_at: 2017-08-02 14:10:26 UTC
 comments: True
 licence: Creative Commons
 categories:

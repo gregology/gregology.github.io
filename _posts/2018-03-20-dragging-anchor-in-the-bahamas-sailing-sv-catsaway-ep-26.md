@@ -3,7 +3,6 @@ title: "Dragging Anchor in the Bahamas (Sailing SV Catsaway) - Ep. 26"
 author: Greg
 layout: post
 permalink: /2018/03/dragging-anchor-in-the-bahamas-sailing-sv-catsaway-ep-26
-published_at: 2018-03-20 02:06:37 UTC
 comments: True
 licence: Creative Commons
 categories:

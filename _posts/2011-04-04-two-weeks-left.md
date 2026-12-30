@@ -3,7 +3,6 @@ title: "Two Weeks Left in Afghanistan"
 author: Greg
 layout: post
 permalink: /2011/04/two-weeks-left/
-published_at: 2011-04-04 21:30:00 AFT
 comments: True
 licence: Creative Commons
 categories:

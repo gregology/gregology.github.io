@@ -3,7 +3,6 @@ title: "Heading home from Afghanistan"
 author: Greg
 layout: post
 permalink: /2011/05/heading-home/
-published_at: 2011-05-08 09:35:00 AEST
 comments: True
 licence: Creative Commons
 categories:

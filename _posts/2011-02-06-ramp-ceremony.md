@@ -5,7 +5,6 @@ image: /wp-content/uploads/2011/02/CPL Richard Atkinson.jpeg
 author: Greg
 layout: post
 permalink: /2011/02/ramp-ceremony/
-published_at: 2011-02-06 15:00:00 AFT
 comments: True
 licence: Creative Commons
 categories:

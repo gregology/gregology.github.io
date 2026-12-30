@@ -3,7 +3,6 @@ title: "Cruising: fixing your boat in exotic places (Sailing SV Catsaway) - Ep. 
 author: Greg
 layout: post
 permalink: /2018/08/cruising-fixing-your-boat-in-exotic-places-sailing-sv-catsaway-ep-38
-published_at: 2018-08-09 20:42:28 UTC
 comments: True
 licence: Creative Commons
 categories:

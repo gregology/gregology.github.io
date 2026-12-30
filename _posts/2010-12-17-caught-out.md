@@ -3,7 +3,6 @@ title: "Caught Out, why it's a bad idea to lie to your mum"
 author: Greg
 layout: post
 permalink: /2010/12/caught-out/
-published_at: 2010-12-17 18:00:00 AFT
 comments: True
 licence: Creative Commons
 categories:

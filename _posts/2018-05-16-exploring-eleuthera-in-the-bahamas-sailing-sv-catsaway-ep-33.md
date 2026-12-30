@@ -3,7 +3,6 @@ title: "Exploring Eleuthera in the Bahamas (Sailing SV Catsaway) - Ep. 33"
 author: Greg
 layout: post
 permalink: /2018/05/exploring-eleuthera-in-the-bahamas-sailing-sv-catsaway-ep-33
-published_at: 2018-05-16 15:46:12 UTC
 comments: True
 licence: Creative Commons
 categories:
