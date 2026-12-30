@@ -3,12 +3,6 @@ title: Favourite pieces at Musée des Beaux-arts Montréal (round 1)
 author: Greg
 layout: post
 permalink: /2012/12/favourite-pieces-at-musee-des-beaux-arts-montreal-round-1/
-geo_latitude:
-  - 45.4984748
-geo_longitude:
-  - -73.5793981
-geo_public:
-  - 1
 comments: True
 categories:
   - travel

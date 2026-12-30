@@ -3,11 +3,6 @@ title: 99 Red Balloons on my Ukulele
 author: Greg
 layout: post
 permalink: /2011/07/99-red-balloons-on-my-ukulele/
-wordbooker_extract:
-  - |
-    httpv://www.youtube.com/watch?v=tGu3Hy_Uga4
-
-    This is a wikijam project if you would like to add to or remix this song in any way :)
 comments: True
 categories:
   - creative

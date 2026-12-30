@@ -6,7 +6,6 @@ layout: post
 permalink: /2026/02/elegant-code-contributions/
 date: 2026-02-05 09:30:00 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

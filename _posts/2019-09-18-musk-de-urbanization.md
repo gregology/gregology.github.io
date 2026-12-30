@@ -7,7 +7,6 @@ layout: post
 permalink: /2019/09/musk-de-urbanization/
 date: 2019-09-18 17:25:27 -0400
 comments: True
-licence: Creative Commons
 categories:
   - philosophy
 tags:

@@ -6,7 +6,6 @@ layout: post
 permalink: /2022/03/trust/
 date: 2022-03-24 10:00:00 -0400
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

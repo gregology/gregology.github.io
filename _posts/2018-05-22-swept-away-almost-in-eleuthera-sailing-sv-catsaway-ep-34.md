@@ -3,9 +3,8 @@ title: "Swept away (almost) in Eleuthera (Sailing SV Catsaway) - Ep. 34"
 author: Greg
 layout: post
 permalink: /2018/05/swept-away-almost-in-eleuthera-sailing-sv-catsaway-ep-34
-published_at: 2018-05-22 17:54:30 UTC
+date: 2018-05-22 17:54:30 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

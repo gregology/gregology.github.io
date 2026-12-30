@@ -7,7 +7,6 @@ redirect_from:
   - /résumé
 comments: False
 signed: True
-licence: Creative Commons
 title: Résumé
 description: "Staff engineer building AI-assisted developer tooling. Python, GCP, LLMs, and infrastructure automation."
 search_terms: [cv, curriculum vitae, career, work history, employment, experience, jobs, hire]

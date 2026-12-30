@@ -3,9 +3,8 @@ title: "A Day on the Intracoastal Waterway (Sailing SV Catsaway) - Ep. 20"
 author: Greg
 layout: post
 permalink: /2018/01/a-day-on-the-intracoastal-waterway-sailing-sv-catsaway-ep-20
-published_at: 2018-01-19 20:12:23 UTC
+date: 2018-01-19 20:12:23 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

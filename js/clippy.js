@@ -7,13 +7,7 @@
  * events, pausing in background tabs, sounds that load after the first user
  * gesture and fail quietly, and question balloons with clickable choices.
  */
-(function (global, factory) {
-	typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('jquery')) :
-	typeof define === 'function' && define.amd ? define(['jquery'], factory) :
-	(global.clippy = factory(global.$));
-}(this, (function ($) { 'use strict';
-
-$ = 'default' in $ ? $['default'] : $;
+window.clippy = (function ($) { 'use strict';
 
 /**************************** Queue ************************************/
 
@@ -1598,4 +1592,4 @@ if (typeof window !== 'undefined') {
 
 return clippy;
 
-})));
+})(window.jQuery);

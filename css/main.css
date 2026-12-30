@@ -149,24 +149,6 @@ hr.small {
   opacity: 1;
 }
 
-.main-content {
-  padding-top: 80px;
-}
-@media only screen and (min-width: 768px) {
-  .main-content {
-    padding-top: 130px;
-  }
-}
-
-.main-explain-area {
-  font-family: 'Open Sans', 'Open Sans fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  padding: 15px inherit;
-}
-
-.hideme {
-  display: none;
-}
-
 ::-moz-selection {
   color: white;
   text-shadow: none;
@@ -239,25 +221,6 @@ img {
 .navbar-custom .navbar-nav li a:hover,
 .navbar-custom .navbar-nav li a:focus {
   color: #0085a1;
-}
-
-.navbar-custom .navbar-brand-logo {
-  padding-top: 0;
-  -webkit-transition: padding .5s ease-in-out;
-  -moz-transition: padding .5s ease-in-out;
-  transition: padding .5s ease-in-out;  
-}
-.navbar-custom .navbar-brand-logo img {
-  height: 50px;
-  -webkit-transition: height .5s ease-in-out;
-  -moz-transition: height .5s ease-in-out;
-  transition: height .5s ease-in-out;
-}
-.navbar-custom.top-nav-short .navbar-brand-logo {
-  padding-top: 5px;
-}
-.navbar-custom.top-nav-short .navbar-brand-logo img {
-  height: 40px;
 }
 
 @media only screen and (min-width: 768px) {
@@ -477,11 +440,6 @@ footer .theme-by {
   font-size: 30px;
   margin-top: 0;
 }
-.post-preview .post-subtitle {
-  margin: 0;
-  font-weight: 300;
-  margin-bottom: 10px;
-}
 .post-preview .post-meta,
 .post-heading .post-meta {
   color: #808080;
@@ -492,27 +450,8 @@ footer .theme-by {
 .post-preview .post-entry {
   font-family: 'Open Sans', 'Open Sans fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
-.post-entry-container {
-  display: inline-block;
-  width: 100%;
-}
 .post-entry {
   width: 100%;
-}
-.post-image {
-  float: right;
-  height: 192px;
-  width: 192px;
-  margin-top: -35px;
-  filter: grayscale(90%);
-}
-.post-image:hover {
-  filter: grayscale(0%);
-}
-.post-image img {
-  border-radius: 100px;
-  height: 192px;
-  width: 192px;
 }
 .post-preview .post-read-more {
   font-weight: 800;
@@ -556,19 +495,6 @@ footer .theme-by {
   }
 }
 
-@media only screen and (max-width: 500px) {
-  .post-image, .post-image img {
-    height: 100px;
-    width: 100px;
-  }
-  
-  .post-image {
-    width: 100%;
-    text-align: center;
-    margin-top: 0;
-    float: left;
-  }
-}
 /* --- Post and page headers --- */
 
 .intro-header {
@@ -586,17 +512,13 @@ footer .theme-by {
   margin-top: 0;
   font-size: 35px;
 }
-.intro-header .page-heading .page-subheading,
-.intro-header .post-heading .post-subheading {
+.intro-header .page-heading .page-subheading {
   font-size: 27px;
   line-height: 1.1;
   display: block;
   font-family: 'Open Sans', 'Open Sans fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-weight: 300;
   margin: 10px 0 0;
-}
-.intro-header .post-heading .post-subheading {
-  margin-bottom: 20px;
 }
 @media only screen and (min-width: 768px) {
   .intro-header {
@@ -608,17 +530,6 @@ footer .theme-by {
   .intro-header .post-heading h1 {
     font-size: 50px;
   }
-}
-
-.caption {
-  text-align: center;
-  font-size: 14px;
-  padding: 10px;
-  font-style: italic;
-  margin: 0;
-  display: block;
-  border-bottom-right-radius: 5px;
-  border-bottom-left-radius: 5px;
 }
 
 /* --- Pager --- */
@@ -754,7 +665,8 @@ pre {
 pre code {
   white-space: pre;
 }
-pre.highlight, .highlight > pre, td.code pre {
+pre.highlight,
+.highlight > pre {
   background: #FAFAFA;
   background-image: linear-gradient(#F9F9F9 50%, #FDFDFD 50%);
   background-repeat: repeat;
@@ -762,23 +674,8 @@ pre.highlight, .highlight > pre, td.code pre {
   background-position: 0px 10px;
   border-left: 7px solid #444;
 }
-code table, code table td, code table th, code table tbody, code table tr,
-td.gutter pre {
-  padding: 0;
-  border: none;
-  background-color: #fff;
-}
 .highlight > pre {
   padding: 0;
-}
-td.code pre {
-  border-width: 0 0 0 2px;
-  border-style: solid;
-  border-color: #444;
-  border-radius: 0;
-}
-td.gutter {
-  padding-top: 3px;
 }
 
 a.skip-nav-link {
@@ -983,9 +880,7 @@ photo-album figcaption {
   max-width: 100%;
 }
 
-.embed-container iframe,
-.embed-container object,
-.embed-container embed {
+.embed-container iframe {
   position: absolute;
   top: 0;
   left: 0;

@@ -7,7 +7,6 @@ permalink: /2017/05/codex-vitae/
 comments: True
 categories:
   - philosophy
-licence: Creative Commons
 search_terms: [life philosophy, personal philosophy, philosophy, principles, values, personal values, worldview, convictions, opinions, forecasts, future, accountability, honesty, honest, living document, manifesto, credo, creed, book of life]
 ---
 

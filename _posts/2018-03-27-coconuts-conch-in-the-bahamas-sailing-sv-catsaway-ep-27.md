@@ -3,9 +3,8 @@ title: "Coconuts & Conch in the Bahamas (Sailing SV Catsaway) - Ep. 27"
 author: Greg
 layout: post
 permalink: /2018/03/coconuts-conch-in-the-bahamas-sailing-sv-catsaway-ep-27
-published_at: 2018-03-27 02:26:43 UTC
+date: 2018-03-27 02:26:43 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

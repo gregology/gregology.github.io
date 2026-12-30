@@ -7,7 +7,6 @@ layout: post
 permalink: /2019/07/social-media-experiment-results/
 date: 2019-07-06 08:41:37 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

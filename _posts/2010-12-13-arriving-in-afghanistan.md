@@ -4,9 +4,8 @@ description: "First journal entry from Tarin Kowt. Settling into deployment life
 author: Greg
 layout: post
 permalink: /2010/12/arriving-in-afghanistan/
-published_at: 2010-12-13 13:00:00 AFT
+date: 2010-12-13 13:00:00 AFT
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

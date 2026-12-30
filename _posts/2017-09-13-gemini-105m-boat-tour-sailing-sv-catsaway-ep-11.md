@@ -3,9 +3,8 @@ title: "Gemini 105M Boat Tour (Sailing SV Catsaway) - Ep. 11"
 author: Greg
 layout: post
 permalink: /2017/09/gemini-105m-boat-tour-sailing-sv-catsaway-ep-11
-published_at: 2017-09-13 21:20:55 UTC
+date: 2017-09-13 21:20:55 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

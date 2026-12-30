@@ -10,7 +10,6 @@ categories:
   - travel
 tags:
   - hong kong
-licence: Creative Commons
 images:
   - image_path: /wp-content/uploads/2016/12/Beautiful Sunrise.jpg
     caption: We were welcomed at 6am with a beautiful Sunrise over Hong Kong Harbour

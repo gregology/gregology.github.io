@@ -6,7 +6,6 @@ layout: post
 permalink: /2023/12/generative-ai-predictions/
 date: 2023-12-27 09:41:25 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

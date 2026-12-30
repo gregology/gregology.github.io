@@ -6,7 +6,6 @@ layout: post
 permalink: /2020/02/my-experience-with-the-australian-dva/
 date: 2020-02-05 15:00:00 -0500
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

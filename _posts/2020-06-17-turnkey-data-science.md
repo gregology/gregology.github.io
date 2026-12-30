@@ -7,7 +7,6 @@ layout: post
 permalink: /2020/06/turnkey-data-science/
 date: 2020-06-17 19:53:00 -0400
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

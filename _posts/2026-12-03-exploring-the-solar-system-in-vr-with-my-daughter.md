@@ -6,7 +6,6 @@ layout: post
 permalink: /2026/12/exploring-the-solar-system-in-vr-with-my-daughter/
 date: 2026-12-03 22:44:08 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

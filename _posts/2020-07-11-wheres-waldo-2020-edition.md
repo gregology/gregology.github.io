@@ -5,7 +5,6 @@ layout: post
 permalink: /2020/07/wheres-waldo/
 date: 2020-07-11 15:34:09 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

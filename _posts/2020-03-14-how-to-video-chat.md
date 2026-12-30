@@ -7,7 +7,6 @@ layout: post
 permalink: /2020/03/how-to-video-chat/
 date: 2020-03-14 12:00:00 -0400
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

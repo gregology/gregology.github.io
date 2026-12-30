@@ -5,7 +5,6 @@ layout: post
 permalink: /2020/06/angel-kitty/
 date: 2020-06-30 18:27:41 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

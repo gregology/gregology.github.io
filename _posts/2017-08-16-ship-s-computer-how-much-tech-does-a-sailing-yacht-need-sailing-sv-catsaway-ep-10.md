@@ -4,9 +4,8 @@ description: "I built a Star Trek-themed ship's computer on a Raspberry Pi with 
 author: Greg
 layout: post
 permalink: /2017/08/ship-s-computer-how-much-tech-does-a-sailing-yacht-need-sailing-sv-catsaway-ep-10
-published_at: 2017-08-16 02:54:45 UTC
+date: 2017-08-16 02:54:45 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

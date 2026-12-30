@@ -7,7 +7,6 @@ layout: post
 permalink: /2018/09/raspberry-pi-time-machine/
 date: 2018-09-03 04:51:05 -0400
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

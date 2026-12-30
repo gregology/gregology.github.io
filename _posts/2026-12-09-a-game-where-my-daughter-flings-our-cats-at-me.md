@@ -6,7 +6,6 @@ layout: post
 permalink: /2026/12/a-game-where-my-daughter-flings-our-cats-at-me/
 date: 2026-12-15 09:00:00 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

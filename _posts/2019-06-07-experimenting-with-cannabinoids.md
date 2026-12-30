@@ -6,7 +6,6 @@ layout: post
 permalink: /2019/06/experimenting-with-cannabinoids/
 date: 2019-06-07 16:02:20 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

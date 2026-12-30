@@ -10,7 +10,7 @@ layout: none
 {%- assign sep = "" -%}
 [
 {%- for post in site.posts %}{{ sep }}
-  {"kind":"post","url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"description":{{ post.description | default: post.subtitle | default: "" | jsonify }},"tags":{{ post.tags | join: " " | jsonify }},"terms":{{ post.search_terms | join: " " | jsonify }},"date":{{ post.date | date: "%b %Y" | jsonify }}}
+  {"kind":"post","url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"description":{{ post.description | default: "" | jsonify }},"tags":{{ post.tags | join: " " | jsonify }},"terms":{{ post.search_terms | join: " " | jsonify }},"date":{{ post.date | date: "%b %Y" | jsonify }}}
   {%- assign sep = "," -%}
 {%- endfor -%}
 {%- for page in pages %}{{ sep }}

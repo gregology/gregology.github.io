@@ -5,7 +5,6 @@ layout: post
 permalink: /2019/01/being-canadian/
 date: 2019-01-01 21:00:00 -0500
 comments: True
-licence: Creative Commons
 categories:
   - philosophy
 tags:

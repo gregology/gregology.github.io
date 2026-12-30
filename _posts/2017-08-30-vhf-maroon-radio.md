@@ -7,7 +7,6 @@ layout: post
 permalink: /2017/08/vhf-maroon-radio/
 date: 2017-08-30 16:01:29 -0400
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

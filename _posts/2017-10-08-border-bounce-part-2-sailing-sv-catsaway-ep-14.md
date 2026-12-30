@@ -3,9 +3,8 @@ title: "Border Bounce part 2 (Sailing SV Catsaway) - Ep. 14"
 author: Greg
 layout: post
 permalink: /2017/10/border-bounce-part-2-sailing-sv-catsaway-ep-14
-published_at: 2017-10-08 23:04:31 UTC
+date: 2017-10-08 23:04:31 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

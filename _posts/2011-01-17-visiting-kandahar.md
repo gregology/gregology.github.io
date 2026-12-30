@@ -3,9 +3,8 @@ title: "Visiting Kandahar"
 author: Greg
 layout: post
 permalink: /2011/01/visiting-kandahar/
-published_at: 2011-01-17 17:30:00 AFT
+date: 2011-01-17 17:30:00 AFT
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

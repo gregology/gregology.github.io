@@ -3,9 +3,8 @@ title: "Erie Canal Part 2 from Little Falls to the Hudson (Sailing SV Catsaway) 
 author: Greg
 layout: post
 permalink: /2017/11/erie-canal-part-2-from-little-falls-to-the-hudson-sailing-sv-catsaway-ep-16
-published_at: 2017-11-09 02:26:28 UTC
+date: 2017-11-09 02:26:28 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

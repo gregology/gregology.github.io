@@ -3,9 +3,8 @@ title: "Visiting a Loyalist Settlement, Hopetown Bahamas (Sailing SV Catsaway) -
 author: Greg
 layout: post
 permalink: /2018/07/visiting-a-loyalist-settlement-hopetown-bahamas-sailing-sv-catsaway-ep-37
-published_at: 2018-07-04 16:47:25 UTC
+date: 2018-07-04 16:47:25 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

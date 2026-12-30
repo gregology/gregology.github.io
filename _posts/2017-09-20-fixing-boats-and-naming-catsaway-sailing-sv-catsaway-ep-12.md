@@ -3,9 +3,8 @@ title: "Fixing boats and naming Catsaway (Sailing SV Catsaway) - Ep. 12"
 author: Greg
 layout: post
 permalink: /2017/09/fixing-boats-and-naming-catsaway-sailing-sv-catsaway-ep-12
-published_at: 2017-09-20 20:42:51 UTC
+date: 2017-09-20 20:42:51 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

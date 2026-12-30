@@ -107,7 +107,7 @@
         try {
             stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY)) || {};
         } catch (e) {
-            stored = {};
+            // storage is blocked, or holds something else: the defaults apply
         }
         var s = $.extend({}, DEFAULTS, stored);
         s.seenTips = Array.isArray(s.seenTips) ? s.seenTips.slice() : [];

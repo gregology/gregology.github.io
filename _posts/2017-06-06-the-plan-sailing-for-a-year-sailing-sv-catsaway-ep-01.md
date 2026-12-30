@@ -4,9 +4,8 @@ description: "Diana and I are spending a year sailing with our two cats. Here's 
 author: Greg
 layout: post
 permalink: /2017/06/the-plan-sailing-for-a-year-sailing-sv-catsaway-ep-01
-published_at: 2017-06-06 00:23:15 UTC
+date: 2017-06-06 00:23:15 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

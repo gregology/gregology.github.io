@@ -5,7 +5,6 @@ layout: post
 permalink: /2017/06/pillion-pooch/
 date: 2017-06-12 19:54:11 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

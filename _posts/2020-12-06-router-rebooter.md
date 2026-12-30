@@ -6,7 +6,6 @@ layout: post
 permalink: /2020/12/router-rebooter/
 date: 2020-12-06 18:12:48 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

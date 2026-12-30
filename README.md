@@ -20,10 +20,9 @@ Publishing is handled by GitHub Actions in `.github/workflows/pages.yml`. Pushin
 2. Fetches every published comment from the comments service ([gregology/comments](https://github.com/gregology/comments), `https://comments.gregology.net`) into `_data/comments.json` with `_tools/comments/comments.py snapshot`. If the service can't be reached, it builds with the last snapshot a run saved in the Actions cache.
 3. Builds the site with `bundle exec jekyll build`.
 4. Shrinks the built site's fonts, CSS, JavaScript and HTML with `_tools/reduce/reduce.mjs` (see `DECISIONS.md`). `rake reduce` does the same locally, to preview what will be deployed; it needs Node 22 and git.
-5. Checks that every link in `_site/llms.txt` resolves to a file under `_site`, failing the build if any don't.
-6. Tests the 404 Worker's rules with `node --test worker/test/*.test.mjs`.
-7. Deploys the generated `_site` folder to Cloudflare with `wrangler deploy`, as the static assets of the `gregology-net` Worker (`wrangler.jsonc`), with `worker/index.js` for requests that match no file. It redirects old and mistyped addresses and otherwise serves the 404 page (see `DECISIONS.md`); `_data/redirects.yml` lists old addresses and removed pages. gregology.net and www.gregology.net are that Worker's custom domains, and a Redirect Rule in the zone sends www to gregology.net. `_headers` sets the headers Cloudflare sends with every file.
-8. Sends the comments service the pages that show a comment form, and tells it the build is live (`comments.py deployment`). From then on the service sends pages only what has changed since.
+5. Tests the 404 Worker's rules with `node --test worker/test/*.test.mjs`.
+6. Deploys the generated `_site` folder to Cloudflare with `wrangler deploy`, as the static assets of the `gregology-net` Worker (`wrangler.jsonc`), with `worker/index.js` for requests that match no file. It redirects old and mistyped addresses and otherwise serves the 404 page (see `DECISIONS.md`); `_data/redirects.yml` lists old addresses and removed pages. gregology.net and www.gregology.net are that Worker's custom domains, and a Redirect Rule in the zone sends www to gregology.net. `_headers` sets the headers Cloudflare sends with every file.
+7. Sends the comments service the pages that show a comment form, and tells it the build is live (`comments.py deployment`). From then on the service sends pages only what has changed since.
 
 The workflow needs three repository secrets: `CLOUDFLARE_API_TOKEN`, a token that can edit Workers scripts and read account settings, `CLOUDFLARE_ACCOUNT_ID`, and `COMMENTS_TOKEN`, this site's token for the comments service.
 

@@ -3,8 +3,6 @@ title: Chocolate Space Soufflé
 author: Greg
 layout: post
 permalink: /2011/08/chocolate-space-souffle/
-extract:
-  - Gravity is useful in keeping ingredients in mixing bowls but not very useful when trying to make a fluffy soufflé. Space chefs will be able to create deserts with densities which would normally collapse like the iron core of a red supergiant during sup ...
 comments: True
 categories:
   - creative

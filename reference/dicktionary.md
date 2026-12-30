@@ -22,12 +22,6 @@ redirect_from:
   - /entertainment/dicktionary/
   - /Entertainment/Dictionary/
   - /entertainment/dictionary/
-related:
-  - vagitionary
-  - menstruationary
-  - sextionary
-kramdown:
-  parse_block_html: true
 clippy_help: It looks like you're writing a cover letter and need euphemisms for penis. May I suggest 'Leader of the sack'.
 ---
 

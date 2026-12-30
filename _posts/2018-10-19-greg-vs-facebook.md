@@ -7,7 +7,6 @@ permalink: /2018/10/greg-vs-facebook/
 date: 2018-10-19 16:09:54 -0400
 comments: True
 chart: True
-licence: Creative Commons
 categories:
   - personal
 tags:

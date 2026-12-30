@@ -1,7 +1,6 @@
 ---
 layout: page
 comments: True
-licence: Creative Commons
 title: Codex Vitae
 signed: True
 subtitle: An exercise in metacognition

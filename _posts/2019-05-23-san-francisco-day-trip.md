@@ -7,7 +7,6 @@ layout: post
 permalink: /2019/05/san-francisco-day-trip/
 date: 2019-05-23 21:38:53 -0700
 comments: True
-licence: Creative Commons
 categories:
   - travel
 tags:

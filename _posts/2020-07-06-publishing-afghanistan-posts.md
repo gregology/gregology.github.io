@@ -6,7 +6,6 @@ layout: post
 permalink: /2020/07/publishing-afghanistan-posts/
 date: 2020-07-06 22:21:05 -0400
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

@@ -3,8 +3,6 @@ title: Art impersonating life impersonating art
 author: Greg
 layout: post
 permalink: /2006/11/art-impersonating-life-impersonating-art/
-wordbooker_options:
-  - 'a:15:{s:23:"wordbook_default_author";s:1:"0";s:23:"wordbook_extract_length";s:3:"256";s:18:"wordbook_attribute";s:31:"Posted a new post on their blog";s:29:"wordbook_republish_time_frame";s:1:"2";s:28:"wordbook_republish_time_obey";s:2:"on";s:29:"wordbooker_status_update_text";s:35:": New blog post :  %title% - %link%";s:19:"wordbook_actionlink";s:3:"300";s:27:"wordbook_search_this_header";s:2:"on";s:20:"wordbook_comment_get";s:2:"on";s:24:"wordbook_comment_approve";s:2:"on";s:21:"wordbook_comment_push";s:2:"on";s:18:"wordbook_page_post";s:4:"-100";s:18:"wordbook_orandpage";s:1:"2";s:21:"wordbook_comment_poll";s:2:"on";s:18:"wordbook_status_id";s:4:"-100";}'
 comments: True
 categories:
   - personal

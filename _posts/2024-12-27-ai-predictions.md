@@ -6,7 +6,6 @@ layout: post
 permalink: /2024/12/ai-predictions/
 date: 2024-12-27 20:00:00 +0800
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

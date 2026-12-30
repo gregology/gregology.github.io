@@ -6,7 +6,6 @@ layout: post
 permalink: /2026/02/400b-parameter-inference-on-a-single-board-computer/
 date: 2026-02-19 21:20:42 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

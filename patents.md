@@ -2,7 +2,6 @@
 title: Invented Patents
 layout: page
 comments: True
-licence: Creative Commons
 description: "Patents I've invented for detecting ML bias and server load balancing during flash sales."
 search_terms: [inventions, inventor, intellectual property, machine learning]
 ---

@@ -3,9 +3,8 @@ title: "Exploring George Town in the Exumas (Sailing SV Catsaway) - Ep. 28"
 author: Greg
 layout: post
 permalink: /2018/04/exploring-george-town-in-the-exumas-sailing-sv-catsaway-ep-28
-published_at: 2018-04-04 16:35:20 UTC
+date: 2018-04-04 16:35:20 UTC
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

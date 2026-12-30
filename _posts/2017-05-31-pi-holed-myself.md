@@ -10,7 +10,6 @@ categories:
 tags:
   - raspberry pi
   - ai
-licence: Creative Commons
 search_terms: [pihole, adblock, adblocker, ad blocker, ad-free, ads, advertising, advertisements, dns server, home network, network, vpn, whitelist, whitelisted, allowlist, s.youtube.com, recommendation engine, algorithm, online tracking, privacy, patreon, content creators, propaganda, manipulation, ethics, isp, mobile apps, web browsing, faster browsing, self-hosted, homelab, troubleshooting, bug, raspberrypi]
 ---
 
