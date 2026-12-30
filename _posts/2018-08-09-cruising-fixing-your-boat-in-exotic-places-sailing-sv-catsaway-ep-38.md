@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/08/cruising-fixing-your-boat-in-exotic-places-sailing-sv-catsaway-ep-38
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

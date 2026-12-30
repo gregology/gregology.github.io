@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/02/sailing-to-the-exumas-in-the-bahamas-sailing-sv-catsaway-ep-23
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

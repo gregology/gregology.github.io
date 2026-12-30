@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/07/pre-journey-preparation-for-our-year-long-trip-sailing-sv-catsaway-ep-06
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

@@ -5,7 +5,6 @@ layout: post
 permalink: /2020/05/online-retreat/
 date: 2020-05-14 20:03:44 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

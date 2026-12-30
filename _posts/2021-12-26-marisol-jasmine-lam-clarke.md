@@ -6,7 +6,6 @@ layout: post
 permalink: /2021/12/marisol-jasmine-lam-clarke/
 date: 2021-12-26 12:00:00 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

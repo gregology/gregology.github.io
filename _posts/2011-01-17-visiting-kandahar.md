@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2011/01/visiting-kandahar/
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

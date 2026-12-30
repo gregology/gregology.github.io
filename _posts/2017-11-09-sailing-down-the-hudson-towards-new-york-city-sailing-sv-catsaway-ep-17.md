@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/11/sailing-down-the-hudson-towards-new-york-city-sailing-sv-catsaway-ep-17
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

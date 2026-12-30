@@ -6,7 +6,6 @@ layout: post
 permalink: /2020/02/biased-bots/
 date: 2020-02-27 17:00:00 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

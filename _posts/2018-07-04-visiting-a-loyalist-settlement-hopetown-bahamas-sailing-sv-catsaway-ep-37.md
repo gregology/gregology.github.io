@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/07/visiting-a-loyalist-settlement-hopetown-bahamas-sailing-sv-catsaway-ep-37
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/06/boat-survey-inspecting-a-gemini-105m-sailing-sv-catsaway-ep-03
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

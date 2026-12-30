@@ -6,7 +6,6 @@ layout: post
 permalink: /2026/11/dashcam-footage-to-3d-driving-game/
 date: 2026-11-04 15:38:04 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

@@ -5,7 +5,6 @@ author: Greg
 layout: post
 permalink: /2010/12/arriving-in-afghanistan/
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

@@ -6,7 +6,6 @@ layout: post
 permalink: /2026/12/making-die-hard-kid-friendly-with-looney-tunes/
 date: 2026-12-08 15:01:41 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

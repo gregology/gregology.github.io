@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/01/a-day-on-the-intracoastal-waterway-sailing-sv-catsaway-ep-20
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

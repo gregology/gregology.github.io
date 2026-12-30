@@ -5,7 +5,6 @@ layout: post
 permalink: /2020/07/better-video-chat/
 date: 2020-07-09 18:02:12 -0400
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

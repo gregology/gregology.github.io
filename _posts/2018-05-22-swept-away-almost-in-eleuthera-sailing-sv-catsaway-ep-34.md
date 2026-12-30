@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/05/swept-away-almost-in-eleuthera-sailing-sv-catsaway-ep-34
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

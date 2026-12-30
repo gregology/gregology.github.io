@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/08/learning-to-sail-upwind-on-a-catamaran-sailing-sv-catsaway-ep-09
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

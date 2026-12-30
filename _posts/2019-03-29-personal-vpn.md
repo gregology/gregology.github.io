@@ -6,7 +6,6 @@ layout: post
 permalink: /2019/03/personal-vpn/
 date: 2019-03-29 16:12:44 -0400
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

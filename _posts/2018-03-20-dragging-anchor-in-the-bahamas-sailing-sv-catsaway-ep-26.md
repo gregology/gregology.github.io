@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/03/dragging-anchor-in-the-bahamas-sailing-sv-catsaway-ep-26
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

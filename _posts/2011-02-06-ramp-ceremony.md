@@ -6,7 +6,6 @@ author: Greg
 layout: post
 permalink: /2011/02/ramp-ceremony/
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

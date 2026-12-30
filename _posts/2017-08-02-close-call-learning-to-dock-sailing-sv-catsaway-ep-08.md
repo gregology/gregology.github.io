@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/08/close-call-learning-to-dock-sailing-sv-catsaway-ep-08
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

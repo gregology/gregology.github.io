@@ -5,7 +5,6 @@ author: Greg
 layout: post
 permalink: /2018/05/crossing-the-gulf-stream-sailing-sv-catsaway-ep-39
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

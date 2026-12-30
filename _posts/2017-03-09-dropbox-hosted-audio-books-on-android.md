@@ -10,7 +10,6 @@ categories:
 tags:
   - android
   - tutorial
-licence: Creative Commons
 search_terms: [audio books, audio book, spoken word, how-to, guide, phone, smartphone, mobile, play store, google play, offline, available offline, sync, cloud storage, backup, folder, directory, root folder, storage, library, settings, no ads, ad-free, stackexchange, bus, buses, busses, commute, commuting, transit]
 ---
 

@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/06/snorkeling-on-a-bahamian-reef-in-the-abacos-sailing-sv-catsaway-ep-36
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

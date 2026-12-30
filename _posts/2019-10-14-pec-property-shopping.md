@@ -5,7 +5,6 @@ layout: post
 permalink: /2019/10/pec-property-shopping/
 date: 2019-10-14 20:39:25 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

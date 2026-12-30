@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/06/conch-feast-in-spanish-wells-bahamas-sailing-sv-catsaway-ep-35
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

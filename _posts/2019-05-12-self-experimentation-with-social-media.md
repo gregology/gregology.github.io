@@ -7,7 +7,6 @@ layout: post
 permalink: /2019/05/self-experimentation-with-social-media/
 date: 2019-05-12 11:55:03 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/04/cat-astrophe-onboard-kitty-emergency-sailing-sv-catsaway-ep-31
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/02/dog-rescue-provisioning-miami-before-our-voyage-sailing-sv-catsaway-ep-22
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

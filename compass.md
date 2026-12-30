@@ -4,7 +4,6 @@ layout: page
 comments: True
 signed: True
 chart: True
-licence: Creative Commons
 description: "I take the Political Compass test every six months and chart the results. So far I'm drifting left."
 search_terms: [politics, political views, ideology, libertarian, left wing, quiz]
 ---

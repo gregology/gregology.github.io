@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/04/long-island-bahamas-sailing-sv-catsaway-ep-30
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

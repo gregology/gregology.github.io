@@ -5,7 +5,6 @@ author: Greg
 layout: post
 permalink: /2017/06/the-plan-sailing-for-a-year-sailing-sv-catsaway-ep-01
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

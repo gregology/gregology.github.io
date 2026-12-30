@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/07/our-first-sail-on-sv-catsaway-sailing-sv-catsaway-ep-07
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

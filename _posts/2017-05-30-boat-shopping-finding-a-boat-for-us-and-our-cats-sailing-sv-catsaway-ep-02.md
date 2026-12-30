@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/05/boat-shopping-finding-a-boat-for-us-and-our-cats-sailing-sv-catsaway-ep-02
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

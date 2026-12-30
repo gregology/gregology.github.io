@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/07/hole-in-the-hull-we-discovered-a-crack-sailing-sv-catsaway-ep-04
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

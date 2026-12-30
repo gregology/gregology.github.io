@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/04/exploring-george-town-in-the-exumas-sailing-sv-catsaway-ep-28
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

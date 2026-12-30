@@ -7,7 +7,6 @@ layout: post
 permalink: /2019/07/cannabinoids-experiment-results/
 date: 2019-07-17 18:21:25 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

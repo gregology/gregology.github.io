@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/11/erie-canal-part-2-from-little-falls-to-the-hudson-sailing-sv-catsaway-ep-16
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/12/sailing-chesapeake-bay-sailing-sv-catsaway-ep-19
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

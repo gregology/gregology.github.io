@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/09/fixing-boats-and-naming-catsaway-sailing-sv-catsaway-ep-12
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

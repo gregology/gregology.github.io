@@ -7,7 +7,6 @@ permalink: /2020/08/democracy/
 date: 2020-08-21 08:23:04 -0400
 comments: True
 chart: True
-licence: Creative Commons
 categories:
   - philosophy
 tags:

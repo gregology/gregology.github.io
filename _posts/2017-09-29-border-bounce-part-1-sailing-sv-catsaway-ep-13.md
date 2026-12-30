@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/09/border-bounce-part-1-sailing-sv-catsaway-ep-13
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

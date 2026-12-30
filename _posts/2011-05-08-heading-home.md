@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2011/05/heading-home/
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

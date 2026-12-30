@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2010/12/toilet-trouble/
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

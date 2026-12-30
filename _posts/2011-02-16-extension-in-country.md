@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2011/02/extension-in-country/
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

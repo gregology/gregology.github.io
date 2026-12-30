@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/09/gemini-105m-boat-tour-sailing-sv-catsaway-ep-11
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

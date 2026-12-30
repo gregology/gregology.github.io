@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/11/sailing-the-new-jersey-coast-and-delaware-bay-sailing-sv-catsaway-ep-18
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

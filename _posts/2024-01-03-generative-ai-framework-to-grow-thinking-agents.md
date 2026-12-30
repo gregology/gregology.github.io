@@ -6,7 +6,6 @@ layout: post
 permalink: /2024/01/generative-ai-framework-to-grow-thinking-agents/
 date: 2024-01-03 23:00:00 -0500
 comments: True
-licence: Creative Commons
 categories:
   - technology
 tags:

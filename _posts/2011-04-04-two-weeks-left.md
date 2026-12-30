@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2011/04/two-weeks-left/
 comments: True
-licence: Creative Commons
 categories:
   - military
 tags:

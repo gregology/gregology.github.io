@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/05/exploring-eleuthera-in-the-bahamas-sailing-sv-catsaway-ep-33
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

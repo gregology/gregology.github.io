@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/07/coming-home-motoring-across-lake-ontario-sailing-sv-catsaway-ep-05
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

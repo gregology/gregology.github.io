@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2017/10/erie-canal-part-1-from-lake-ontario-to-little-falls-sailing-sv-catsaway-ep-15
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

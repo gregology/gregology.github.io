@@ -21,7 +21,6 @@ layout: post
 permalink: PERMALINK
 date: DATE
 comments: True
-licence: Creative Commons
 categories:
   - category
 tags:

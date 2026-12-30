@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/04/george-town-cruising-regatta-sailing-to-long-island-sailing-sv-catsaway-ep-29
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

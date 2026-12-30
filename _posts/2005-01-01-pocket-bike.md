@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2005/01/pocket-bike/
 comments: True
-licence: Creative Commons
 categories:
   - creative
 tags:

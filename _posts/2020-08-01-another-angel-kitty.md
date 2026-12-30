@@ -5,7 +5,6 @@ layout: post
 permalink: /2020/08/another-angel-kitty/
 date: 2020-08-01 17:30:23 -0400
 comments: True
-licence: Creative Commons
 categories:
   - personal
 tags:

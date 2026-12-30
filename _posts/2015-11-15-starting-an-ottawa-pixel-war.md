@@ -5,7 +5,6 @@ layout: post
 permalink: /2015/11/starting-an-ottawa-pixel-war/
 date: 2015-11-15 12:00:00 -0400
 comments: True
-licence: Creative Commons
 categories:
   - creative
 tags:

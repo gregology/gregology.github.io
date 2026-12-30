@@ -5,7 +5,6 @@ author: Greg
 layout: post
 permalink: /2017/08/ship-s-computer-how-much-tech-does-a-sailing-yacht-need-sailing-sv-catsaway-ep-10
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:

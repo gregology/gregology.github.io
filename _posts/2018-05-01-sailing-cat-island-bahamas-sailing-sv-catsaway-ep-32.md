@@ -4,7 +4,6 @@ author: Greg
 layout: post
 permalink: /2018/05/sailing-cat-island-bahamas-sailing-sv-catsaway-ep-32
 comments: True
-licence: Creative Commons
 categories:
   - sailing
 tags:
