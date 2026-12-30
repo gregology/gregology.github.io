@@ -149,15 +149,6 @@ hr.small {
   opacity: 1;
 }
 
-.main-content {
-  padding-top: 80px;
-}
-@media only screen and (min-width: 768px) {
-  .main-content {
-    padding-top: 130px;
-  }
-}
-
 .main-explain-area {
   font-family: 'Open Sans', 'Open Sans fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   padding: 15px inherit;
