@@ -5,6 +5,7 @@ image: /wp-content/uploads/2011/02/CPL Richard Atkinson.jpeg
 author: Greg
 layout: post
 permalink: /2011/02/ramp-ceremony/
+date: 2011-02-06 15:00:00 AFT
 comments: True
 categories:
   - military

@@ -3,6 +3,7 @@ title: "Coming Home - motoring across Lake Ontario (Sailing SV Catsaway) - Ep. 0
 author: Greg
 layout: post
 permalink: /2017/07/coming-home-motoring-across-lake-ontario-sailing-sv-catsaway-ep-05
+date: 2017-07-12 22:47:14 UTC
 comments: True
 categories:
   - sailing

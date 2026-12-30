@@ -3,6 +3,7 @@ title: "Our First Sail on SV Catsaway (Sailing SV Catsaway) - Ep. 07"
 author: Greg
 layout: post
 permalink: /2017/07/our-first-sail-on-sv-catsaway-sailing-sv-catsaway-ep-07
+date: 2017-07-26 01:02:11 UTC
 comments: True
 categories:
   - sailing

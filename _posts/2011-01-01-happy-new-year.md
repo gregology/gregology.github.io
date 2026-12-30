@@ -3,6 +3,7 @@ title: "Happy New Year"
 author: Greg
 layout: post
 permalink: /2011/01/happy-new-year/
+date: 2011-01-01 20:00:00 AFT
 comments: True
 categories:
   - military

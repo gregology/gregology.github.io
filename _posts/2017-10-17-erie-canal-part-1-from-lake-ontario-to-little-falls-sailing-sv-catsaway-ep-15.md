@@ -3,6 +3,7 @@ title: "Erie Canal Part 1 from Lake Ontario to Little Falls (Sailing SV Catsaway
 author: Greg
 layout: post
 permalink: /2017/10/erie-canal-part-1-from-lake-ontario-to-little-falls-sailing-sv-catsaway-ep-15
+date: 2017-10-17 20:32:36 UTC
 comments: True
 categories:
   - sailing

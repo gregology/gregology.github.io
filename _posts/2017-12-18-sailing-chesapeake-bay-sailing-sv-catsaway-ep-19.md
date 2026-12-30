@@ -3,6 +3,7 @@ title: "Sailing Chesapeake Bay! (Sailing SV Catsaway) - Ep. 19"
 author: Greg
 layout: post
 permalink: /2017/12/sailing-chesapeake-bay-sailing-sv-catsaway-ep-19
+date: 2017-12-18 06:04:02 UTC
 comments: True
 categories:
   - sailing

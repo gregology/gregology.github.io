@@ -3,6 +3,7 @@ title: "Sailing Cat Island, Bahamas (Sailing SV Catsaway) - Ep. 32"
 author: Greg
 layout: post
 permalink: /2018/05/sailing-cat-island-bahamas-sailing-sv-catsaway-ep-32
+date: 2018-05-01 21:54:25 UTC
 comments: True
 categories:
   - sailing

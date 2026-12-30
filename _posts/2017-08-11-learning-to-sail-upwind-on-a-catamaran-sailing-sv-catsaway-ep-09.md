@@ -3,6 +3,7 @@ title: "Learning to Sail Upwind on a Catamaran (Sailing SV Catsaway) - Ep. 09"
 author: Greg
 layout: post
 permalink: /2017/08/learning-to-sail-upwind-on-a-catamaran-sailing-sv-catsaway-ep-09
+date: 2017-08-11 12:32:49 UTC
 comments: True
 categories:
   - sailing

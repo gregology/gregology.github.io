@@ -3,6 +3,7 @@ title: "Extension in Country"
 author: Greg
 layout: post
 permalink: /2011/02/extension-in-country/
+date: 2011-02-16 20:00:00 AFT
 comments: True
 categories:
   - military

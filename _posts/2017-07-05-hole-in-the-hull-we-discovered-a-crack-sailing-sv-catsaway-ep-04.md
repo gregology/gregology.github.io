@@ -3,6 +3,7 @@ title: "Hole in the Hull - we discovered a crack (Sailing SV Catsaway) - Ep. 04"
 author: Greg
 layout: post
 permalink: /2017/07/hole-in-the-hull-we-discovered-a-crack-sailing-sv-catsaway-ep-04
+date: 2017-07-05 22:51:27 UTC
 comments: True
 categories:
   - sailing

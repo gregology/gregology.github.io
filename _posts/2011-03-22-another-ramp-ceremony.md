@@ -5,6 +5,7 @@ image: /wp-content/uploads/2011/03/Sapper Jamie Larcombe.jpeg
 author: Greg
 layout: post
 permalink: /2011/03/another-ramp-ceremony/
+date: 2011-03-22 02:15:00 AFT
 comments: True
 categories:
   - military

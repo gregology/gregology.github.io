@@ -3,6 +3,7 @@ title: "Snorkeling on a Bahamian Reef in the Abacos (Sailing SV Catsaway) - Ep. 
 author: Greg
 layout: post
 permalink: /2018/06/snorkeling-on-a-bahamian-reef-in-the-abacos-sailing-sv-catsaway-ep-36
+date: 2018-06-20 15:02:48 UTC
 comments: True
 categories:
   - sailing

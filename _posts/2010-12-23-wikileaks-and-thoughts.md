@@ -3,6 +3,7 @@ title: "Wikileaks and thoughts"
 author: Greg
 layout: post
 permalink: /2010/12/wikileaks-and-thoughts/
+date: 2010-12-23 11:30:00 AFT
 comments: True
 categories:
   - military

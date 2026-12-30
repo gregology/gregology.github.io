@@ -3,6 +3,7 @@ title: "Boat Survey - inspecting a Gemini 105M (Sailing SV Catsaway) - Ep. 03"
 author: Greg
 layout: post
 permalink: /2017/06/boat-survey-inspecting-a-gemini-105m-sailing-sv-catsaway-ep-03
+date: 2017-06-13 02:27:49 UTC
 comments: True
 categories:
   - sailing

@@ -3,6 +3,7 @@ title: "Sailing the New Jersey Coast and Delaware Bay! (Sailing SV Catsaway) - E
 author: Greg
 layout: post
 permalink: /2017/11/sailing-the-new-jersey-coast-and-delaware-bay-sailing-sv-catsaway-ep-18
+date: 2017-11-21 16:31:36 UTC
 comments: True
 categories:
   - sailing

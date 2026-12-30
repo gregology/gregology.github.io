@@ -3,6 +3,7 @@ title: "Sailing the Exumas in the Bahamas (Sailing SV Catsaway) - Ep. 24"
 author: Greg
 layout: post
 permalink: /2018/03/sailing-the-exumas-in-the-bahamas-sailing-sv-catsaway-ep-24
+date: 2018-03-05 18:12:22 UTC
 comments: True
 categories:
   - sailing

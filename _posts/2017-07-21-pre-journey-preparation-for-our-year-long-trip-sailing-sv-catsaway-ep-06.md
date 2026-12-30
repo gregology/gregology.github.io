@@ -3,6 +3,7 @@ title: "Pre-journey Preparation for our year long trip (Sailing SV Catsaway) - E
 author: Greg
 layout: post
 permalink: /2017/07/pre-journey-preparation-for-our-year-long-trip-sailing-sv-catsaway-ep-06
+date: 2017-07-21 02:44:18 UTC
 comments: True
 categories:
   - sailing

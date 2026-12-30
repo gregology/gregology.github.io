@@ -3,6 +3,7 @@ title: "George Town Cruising Regatta & sailing to Long Island (Sailing SV Catsaw
 author: Greg
 layout: post
 permalink: /2018/04/george-town-cruising-regatta-sailing-to-long-island-sailing-sv-catsaway-ep-29
+date: 2018-04-11 01:25:43 UTC
 comments: True
 categories:
   - sailing

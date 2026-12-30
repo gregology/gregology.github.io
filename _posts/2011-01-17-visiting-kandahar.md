@@ -3,6 +3,7 @@ title: "Visiting Kandahar"
 author: Greg
 layout: post
 permalink: /2011/01/visiting-kandahar/
+date: 2011-01-17 17:30:00 AFT
 comments: True
 categories:
   - military

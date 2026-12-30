@@ -3,6 +3,7 @@ title: "Boat Shopping - finding a boat for us and our cats (Sailing SV Catsaway)
 author: Greg
 layout: post
 permalink: /2017/05/boat-shopping-finding-a-boat-for-us-and-our-cats-sailing-sv-catsaway-ep-02
+date: 2017-05-30 02:49:31 UTC
 comments: True
 categories:
   - sailing
