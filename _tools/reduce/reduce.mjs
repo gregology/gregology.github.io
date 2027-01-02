@@ -9,8 +9,9 @@
 // to fetch jQuery's source. Anything that goes wrong stops it with an error, so a deploy fails
 // rather than going out half reduced.
 //
-// 1. Fonts: each font file is cut down to the characters the site uses. The full files move to
-//    fonts/full/ and stay declared, so a character the cut-down files lack, such as one in a
+// 1. Fonts: each font file is cut down to the characters the site uses, with the ones few pages
+//    use in a file of their own, and Lora's regular and bold in separate files. The full files move
+//    to fonts/full/ and stay declared, so a character the cut-down files lack, such as one in a
 //    comment loaded after the page, still draws in the same font. See reduceFonts.
 // 2. Libraries: Bootstrap's JavaScript is rebuilt with only the components in BOOTSTRAP, and
 //    jQuery without the modules in JQUERY.exclude. Unlike fonts and CSS, what a script uses
@@ -53,6 +54,22 @@ const JQUERY = { version: '3.8.0', exclude: ['ajax', 'wrap', 'exports/amd'] };
 // as timeline.js builds their names ('--chapter-' + name).
 const KEEP_CLASSES = [/^show$/, /^collapsing$/, /^collapse$/, /^collapsed$/];
 
+// Fonts whose file holds a range of weights, but which the site only uses at these. Each weight gets
+// its own file, so a page with no bold text doesn't download bold. Text at any other weight is drawn
+// at the nearest of these. Open Sans isn't here: most pages use three or more of its weights, which
+// are smaller in one file.
+const SPLIT_WEIGHTS = { Lora: [400, 700] };
+
+// A character on fewer than this share of pages goes in a separate file, which only the pages that
+// use it download. ASCII, dashes, curly quotes and … never do, so ordinary English text is always
+// drawn from one file.
+const COMMON_SHARE = 0.02;
+const ALWAYS_COMMON = /[\x20-\x7E\u2013\u2014\u2018\u2019\u201C\u201D\u2026]/;
+
+// The OpenType features the fonts keep: the ones browsers apply to all Latin text, and tnum, for the
+// stylesheets' tabular-nums. Any other font-variant or font-feature-settings needs its feature here.
+const FONT_FEATURES = ['ccmp', 'locl', 'mark', 'mkmk', 'rlig', 'liga', 'clig', 'calt', 'kern', 'tnum'];
+
 const site = path.resolve(process.argv[2] || '_site');
 const inSite = (...parts) => path.join(site, ...parts);
 
@@ -80,9 +97,12 @@ function sizes() {
 
 // Every character the site can show: the text of its pages, and of the JSON and scripts that put
 // text on the page (search results, the Office Assistant's speech), with CSS's content strings.
-// Both cases of every letter are kept, as CSS can change case (text-transform).
+// Both cases of every letter are kept, as CSS can change case (text-transform). `common` is
+// ALWAYS_COMMON and the characters in the text of at least COMMON_SHARE of the pages.
 function siteCharacters() {
   const chars = new Set();
+  const pagesWith = new Map();
+  let pages = 0;
   const add = text => { for (const c of text) chars.add(c); };
   const unescapeHex = (text, pattern) =>
     text.replace(pattern, (_, hex) => { try { return String.fromCodePoint(parseInt(hex, 16)); } catch { return ''; } });
@@ -92,6 +112,8 @@ function siteCharacters() {
     const text = fs.readFileSync(file, 'utf8');
     if (file.endsWith('.html')) {
       add(decodeHTML(text));
+      pages++;
+      for (const c of new Set(visibleText(text))) pagesWith.set(c, (pagesWith.get(c) ?? 0) + 1);
     } else if (file.endsWith('.json')) {
       try { add(JSON.stringify(JSON.parse(text))); } catch { add(text); }
     } else if (file.endsWith('.js')) {
@@ -101,6 +123,18 @@ function siteCharacters() {
       add(unescapeHex(text, /\\([0-9a-fA-F]{1,6})\s?/g));
     }
   }
+  const isCommon = c => ALWAYS_COMMON.test(c) || (pagesWith.get(c) ?? 0) >= pages * COMMON_SHARE;
+  return { used: bothCases(chars), common: bothCases([...chars].filter(isCommon)) };
+}
+
+// The text in a page's body, near enough for counting which characters pages show.
+function visibleText(html) {
+  return decodeHTML(html.slice(Math.max(html.indexOf('<body'), 0))
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '')
+    .replace(/<[^>]*>/g, ' '));
+}
+
+function bothCases(chars) {
   const points = new Set();
   for (const c of chars) {
     for (const form of [c, c.toUpperCase(), c.toLowerCase()]) {
@@ -132,42 +166,63 @@ function formatRange(points) {
   return spans.join(', ');
 }
 
-// css/fonts.css (written by _tools/fonts/update.py) gets two rules per file: the full file, with
-// its range, and after it the cut-down file with only the site's characters. For a character in
+// css/fonts.css (written by _tools/fonts/update.py) gets rules for the full files, each with its
+// range, and after them the cut-down files with only the site's characters. For a character in
 // both, a browser uses the rule declared last, so it only downloads a full file for a character
-// the cut-down one lacks. Cut-down files keep their names, as _includes/head.html preloads two.
+// the cut-down ones lack. It only looks for that character in rules with the same weight, so a
+// font in SPLIT_WEIGHTS has a rule per weight for its full file too. Of the files one is cut into,
+// the one with the first weight and the common characters keeps its name, as _includes/head.html
+// preloads two.
 async function reduceFonts() {
   const cssFile = inSite('css', 'fonts.css');
   const css = fs.readFileSync(cssFile, 'utf8');
   const faces = [...css.matchAll(/(\/\*[^*]*\*\/\s*)?@font-face\s*\{([^}]*)\}/g)];
   if (!faces.length) throw new Error('found no @font-face rules in css/fonts.css');
 
-  const used = siteCharacters();
+  const { used, common } = siteCharacters();
   fs.mkdirSync(inSite('fonts', 'full'));
   const full = [];
   const cut = [];
   for (const [, comment = '', body] of faces) {
-    const name = body.match(/url\(\/fonts\/([^)]+\.woff2)\)/)?.[1];
+    const name = body.match(/url\(\/fonts\/([^)]+)\.woff2\)/)?.[1];
     const range = body.match(/unicode-range:\s*([^;]+);/)?.[1];
-    if (!name || !range) throw new Error(`a rule in css/fonts.css has no /fonts/ file or unicode-range: ${body.trim()}`);
+    const family = body.match(/font-family:\s*'([^']+)';/)?.[1];
+    const weights = body.match(/font-weight:\s*([^;]+);/)?.[1];
+    if (!name || !range || !family || !weights) {
+      throw new Error(`a rule in css/fonts.css has no /fonts/ file, unicode-range, font-family or font-weight: ${body.trim()}`);
+    }
+    const split = SPLIT_WEIGHTS[family];
+    const [lightest, heaviest] = weights.split(' ').map(Number);
+    if (split?.some(weight => !(weight >= lightest && weight <= heaviest))) {
+      throw new Error(`${name}.woff2 has weights ${weights}, not all of ${split.join(', ')}`);
+    }
+    const rule = (weight, file, points) => `${comment}@font-face {${body
+      .replace(/font-weight:\s*[^;]+;/, `font-weight: ${weight};`)
+      .replace(`/fonts/${name}.woff2`, `/fonts/${file}.woff2`)
+      .replace(/unicode-range:\s*[^;]+;/, `unicode-range: ${points};`)}}\n`;
 
-    const file = inSite('fonts', name);
-    const original = fs.readFileSync(file);
-    fs.writeFileSync(inSite('fonts', 'full', name), original);
-    full.push(`${comment}@font-face {${body.replace(`/fonts/${name}`, `/fonts/full/${name}`)}}\n`);
+    const original = fs.readFileSync(inSite('fonts', `${name}.woff2`));
+    fs.renameSync(inSite('fonts', `${name}.woff2`), inSite('fonts', 'full', `${name}.woff2`));
+    for (const weight of split ?? [weights]) full.push(rule(weight, `full/${name}`, range));
 
     const keep = [...parseRange(range)].filter(point => used.has(point));
-    if (!keep.length) {
-      fs.rmSync(file);
-      continue;
+    const groups = [keep.filter(point => common.has(point)), keep.filter(point => !common.has(point))].filter(points => points.length);
+    for (const [w, weight] of (split ?? [weights]).entries()) {
+      for (const [g, points] of groups.entries()) {
+        const file = name + (w ? `-${weight}` : '') + (g ? '-rare' : '');
+        fs.writeFileSync(inSite('fonts', `${file}.woff2`), await subsetFont(original, String.fromCodePoint(...points), {
+          targetFormat: 'woff2',
+          keepFeatures: FONT_FEATURES,
+          variationAxes: split && { wght: weight },
+        }));
+        cut.push(rule(weight, file, formatRange(points)));
+      }
     }
-    fs.writeFileSync(file, await subsetFont(original, String.fromCodePoint(...keep), { targetFormat: 'woff2' }));
-    cut.push(`${comment}@font-face {${body.replace(/unicode-range:\s*[^;]+;/, `unicode-range: ${formatRange(keep)};`)}}\n`);
   }
   fs.writeFileSync(cssFile,
     '/* The full fonts, for characters the cut-down files below lack. */\n' + full.join('\n') +
     '\n/* Cut down to the characters the site uses (_tools/reduce/reduce.mjs). */\n' + cut.join('\n'));
-  console.log(`Fonts: ${cut.length} of ${faces.length} files cut down to the ${used.size} characters the site uses`);
+  console.log(`Fonts: ${faces.length} files cut down to the ${used.size} characters the site uses, as ${cut.length} files`);
 }
 
 /**************************** Libraries ************************************/
@@ -373,11 +428,16 @@ function inlineStyles() {
 
 /**************************** Checks ************************************/
 
+// The files every page preloads (_includes/head.html), from the home page.
+function preloads() {
+  const html = fs.readFileSync(inSite('index.html'), 'utf8');
+  return [...html.matchAll(/<link rel="preload" href="(\/[^"]+)"/g)].map(([, href]) => href);
+}
+
 // Every page preloads two font files by name, so they must still exist. And a browser treats a
 // rule whose unicode-range it can't read as covering every character, so check each one.
 function checkOutput() {
-  const html = fs.readFileSync(inSite('index.html'), 'utf8');
-  for (const [, href] of html.matchAll(/<link rel="preload" href="(\/[^"]+)"/g)) {
+  for (const href of preloads()) {
     if (!fs.existsSync(inSite(href))) throw new Error(`index.html preloads ${href}, which the reduced site doesn't have`);
   }
   const span = 'U\\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?';
@@ -387,23 +447,23 @@ function checkOutput() {
   }
 }
 
-// Sizes before and after, gzipped as GitHub Pages sends them. The fonts are one line: a page only
-// downloads the few its text needs.
+// Sizes before and after, gzipped as GitHub Pages sends them. The fonts are two lines, all of them
+// and the two every page preloads: a page only downloads the few its text needs.
 function report(before, html) {
   const after = sizes();
   const kb = bytes => `${(bytes / 1024).toFixed(1).padStart(6)} KB`;
-  const fonts = [0, 0, 0];
+  const fontSize = (found, test) => [...found].reduce((sum, [file, size]) =>
+    sum + (/^fonts\/[^/]+\.woff2$/.test(file) && test(file) ? size.gzip : 0), 0);
   for (const [file, was] of before) {
     const now = after.get(file) ?? { gzip: 0 };
-    if (file.startsWith('fonts/') && file.endsWith('.woff2')) {
-      fonts[0] += was.gzip;
-      fonts[1] += now.gzip;
-      fonts[2] += 1;
-    } else if (now.gzip !== was.gzip) {
+    if (!file.startsWith('fonts/') && now.gzip !== was.gzip) {
       console.log(`  ${file.padEnd(32)} ${kb(was.gzip)} -> ${kb(now.gzip)}`);
     }
   }
-  console.log(`  ${`fonts/ (${fonts[2]} files)`.padEnd(32)} ${kb(fonts[0])} -> ${kb(fonts[1])}, with the full files in fonts/full/`);
+  const preloaded = preloads();
+  for (const [label, test] of [['fonts/', () => true], ['fonts/ (the two preloaded)', file => preloaded.includes(`/${file}`)]]) {
+    console.log(`  ${label.padEnd(32)} ${kb(fontSize(before, test))} -> ${kb(fontSize(after, test))}`);
+  }
   console.log(`  ${`HTML (${html.pages} pages)`.padEnd(32)} ${kb(html.gzip[0])} -> ${kb(html.gzip[1])}` +
     `, or ${kb(html.bytes[0]).trim()} -> ${kb(html.bytes[1]).trim()} uncompressed`);
 }
